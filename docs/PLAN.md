@@ -1,0 +1,27 @@
+# Plan
+
+## Fase 1: Motoren (nå)
+- [x] Lese Google Shopping XML og CSV
+- [x] Kjenne igjen løpesko, bredde, kjønn og merke
+- [x] EU størrelser, også 42 2/3
+- [x] Pris per dag og søk sortert etter kroner spart
+- [ ] Publisherkonto hos Awin og Adtraction
+- [ ] Fem ekte butikker inn i `config/butikker.js`
+- [ ] Kjøre i en uke og se hva som feiler
+
+## Fase 2: Siden
+- Enkel side: velg størrelse, se treff, trykk videre til butikken
+- Størrelser lagres bare i nettleseren, ingen konto
+- GitHub Actions kjører `npm run hent` hver natt
+- US og UK størrelser via merkenes egne tabeller
+
+## Fase 3: Prishistorikk og varsler
+- «Lavest på 30 dager» og «Prisen falt» på kortene (motoren har det allerede)
+- Følg en vare og få varsel når prisen faller
+
+## Fase 4: Ut til folk
+- Løpeklubben og Strava, sider per merke for Google
+- Mål klikk videre til butikk
+
+## Senere
+- «Skoene mine» fra Strava for å følge prisen på favorittmodellene

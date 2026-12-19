@@ -1,0 +1,5 @@
+aw_product_id,parent_product_id,product_name,brand_name,merchant_category,Fashion:suitable_for,Fashion:size,rrp_price,search_price,aw_deep_link,merchant_image_url,in_stock
+B-1-44,B-1,"Saucony Triumph 23, herre",Saucony,Løpesko,Herre,44,2400,1800,https://eksempel-b.no/triumph-23,https://eksempel-b.no/b/triumph.jpg,1
+B-2-44,B-2,Adidas Adizero Evo SL Dame,adidas Performance,Løpesko,Dame,44,1800,1200,https://eksempel-b.no/evo-sl,,1
+B-3-10,B-3,Nike Pegasus 41 Herre,Nike,Løpesko,Herre,US 10,1700,1300,https://eksempel-b.no/pegasus-41,,1
+B-4-44,B-4,Brooks Ghost 16 Herre,Brooks,Løpesko,Herre,44,1900,1900,https://eksempel-b.no/ghost-16,,1

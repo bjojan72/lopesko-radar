@@ -1,0 +1,73 @@
+// Gjør en rå feedlinje om til en ren vare med felles felter.
+// Alle ordlister ligger i data/ordlister.js, så de kan utvides uten å røre koden.
+
+import { tolkStorrelse } from './storrelse.js';
+import { LOPESKO_ORD, IKKE_LOPESKO_ORD, BRED_ORD, SMAL_ORD, MERKE_ALIAS, KJONN_ORD } from '../../data/ordlister.js';
+
+export function normaliserVare(raa, butikk) {
+  const tittel = rydd(raa.tittel);
+  const merke = normaliserMerke(raa.merke, tittel);
+  const tekst = `${tittel} ${raa.kategori ?? ''}`.toLowerCase();
+  const { eu, raa: storrelseRaa } = tolkStorrelse(raa.storrelse);
+
+  const pris = tilKroner(raa.salgspris) ?? tilKroner(raa.pris);
+  const forpris = tilKroner(raa.pris);
+
+  return {
+    vareId: `${butikk.id}:${raa.id}`,
+    butikk: butikk.id,
+    gruppe: raa.gruppe ? `${butikk.id}:${raa.gruppe}` : `${butikk.id}:${raa.id}`,
+    tittel,
+    merke,
+    kjonn: finnKjonn(raa.kjonn, tekst),
+    bredde: finnBredde(tekst),
+    erLopesko: erLopesko(tekst),
+    storrelseEu: eu,
+    storrelseRaa,
+    pris,
+    forpris: forpris && pris && forpris > pris ? forpris : pris,
+    lenke: raa.lenke ?? '',
+    bilde: raa.bilde ?? '',
+  };
+}
+
+export function erLopesko(tekst) {
+  const t = tekst.toLowerCase();
+  if (IKKE_LOPESKO_ORD.some((o) => t.includes(o))) return false;
+  return LOPESKO_ORD.some((o) => t.includes(o));
+}
+
+export function finnBredde(tekst) {
+  const t = ` ${tekst.toLowerCase()} `;
+  if (BRED_ORD.some((o) => t.includes(o))) return 'bred';
+  if (SMAL_ORD.some((o) => t.includes(o))) return 'smal';
+  return 'normal';
+}
+
+export function finnKjonn(felt, tekst) {
+  const f = `${felt ?? ''} ${tekst}`.toLowerCase();
+  for (const [kjonn, ord] of Object.entries(KJONN_ORD)) {
+    if (ord.some((o) => f.includes(o))) return kjonn;
+  }
+  return 'ukjent';
+}
+
+export function normaliserMerke(merke, tittel) {
+  const m = rydd(merke) || rydd(tittel).split(' ')[0];
+  const nokkel = m.toLowerCase();
+  return MERKE_ALIAS[nokkel] ?? m;
+}
+
+// "1 299,00 NOK", "1299.00 NOK", "1299" blir 1299. Ukjent blir null.
+export function tilKroner(verdi) {
+  if (verdi == null || verdi === '') return null;
+  const s = String(verdi).replace(/[^\d.,]/g, '').replace(/\s/g, '');
+  if (!s) return null;
+  const normal = s.includes(',') && !s.includes('.') ? s.replace(',', '.') : s.replace(/,/g, '');
+  const n = Math.round(Number(normal));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function rydd(s) {
+  return String(s ?? '').replace(/\s+/g, ' ').trim();
+}

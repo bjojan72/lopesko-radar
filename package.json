@@ -1,0 +1,13 @@
+{
+  "name": "lopesko-radar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finner laveste pris på løpesko i din størrelse i norske nettbutikker.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "hent": "node --no-warnings src/hent.js",
+    "sok": "node --no-warnings src/sok.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Eksempeldata for testene. Prisene er oppdiktet. -->
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+<channel>
+<title>Eksempelbutikk A</title>
+<item>
+  <g:id>A-100-44</g:id>
+  <g:item_group_id>A-100</g:item_group_id>
+  <g:title>HOKA Clifton 9 Herre</g:title>
+  <g:brand>Hoka One One</g:brand>
+  <g:product_type>Sko &gt; Løpesko</g:product_type>
+  <g:gender>male</g:gender>
+  <g:size>44</g:size>
+  <g:price>2399.00 NOK</g:price>
+  <g:sale_price>1299.00 NOK</g:sale_price>
+  <g:link>https://eksempel-a.no/clifton-9</g:link>
+  <g:image_link>https://eksempel-a.no/bilde/clifton.jpg</g:image_link>
+  <g:availability>in stock</g:availability>
+</item>
+<item>
+  <g:id>A-100-43</g:id>
+  <g:item_group_id>A-100</g:item_group_id>
+  <g:title>HOKA Clifton 9 Herre</g:title>
+  <g:brand>Hoka One One</g:brand>
+  <g:product_type>Sko &gt; Løpesko</g:product_type>
+  <g:gender>male</g:gender>
+  <g:size>42 2/3</g:size>
+  <g:price>2399.00 NOK</g:price>
+  <g:sale_price>1299.00 NOK</g:sale_price>
+  <g:link>https://eksempel-a.no/clifton-9</g:link>
+  <g:availability>in stock</g:availability>
+</item>
+<item>
+  <g:id>A-200-44</g:id>
+  <g:item_group_id>A-200</g:item_group_id>
+  <g:title>ASICS Gel-Nimbus 26 Wide Herre</g:title>
+  <g:brand>ASICS</g:brand>
+  <g:product_type>Sko</g:product_type>
+  <g:gender>male</g:gender>
+  <g:size>EU 44</g:size>
+  <g:price>2199.00 NOK</g:price>
+  <g:sale_price>1499.00 NOK</g:sale_price>
+  <g:link>https://eksempel-a.no/nimbus-26-wide</g:link>
+  <g:availability>in stock</g:availability>
+</item>
+<item>
+  <g:id>A-300-44</g:id>
+  <g:item_group_id>A-300</g:item_group_id>
+  <g:title>Pegasus løpesokker 3-pk</g:title>
+  <g:brand>Nike</g:brand>
+  <g:product_type>Sokker</g:product_type>
+  <g:size>44</g:size>
+  <g:price>199.00 NOK</g:price>
+  <g:availability>in stock</g:availability>
+</item>
+<item>
+  <g:id>A-400-44</g:id>
+  <g:item_group_id>A-400</g:item_group_id>
+  <g:title>Saucony Endorphin Speed 4 Herre</g:title>
+  <g:brand>Saucony</g:brand>
+  <g:gender>male</g:gender>
+  <g:size>44</g:size>
+  <g:price>2299.00 NOK</g:price>
+  <g:availability>out of stock</g:availability>
+</item>
+</channel>
+</rss>
