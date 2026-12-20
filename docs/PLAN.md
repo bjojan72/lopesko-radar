@@ -31,4 +31,9 @@
 ## Navn (20. desember 2026)
 - Favoritt: **Skoop** (sko + scoop, uttales «skup»). Arbeidsnavnet «Løpesko radar» byttes før lansering.
 - skoop.no er registrert av et annet firma og ikke i bruk. Tilbud om kjøp er sendt, venter på svar.
-- Reserve: skoopet.no var ledig hos Domeneshop.
+- Reserve: skoopet.no var ledig hos Domeneshop. skooper.no er lagt i handlekurven (verbet «skooper inn tilbud»).
+
+## Senere: KI-agenten «Skoop»
+En agent på siden eller i en app som heter Skoop, og som svarer på vanlig språk:
+«finn en stabil løpesko i 44 under 1 500 kr», «si fra når Clifton 10 faller under 1 200 kr i min størrelse»,
+«hva ligner på skoene jeg har nå, men bredere?». Vent til vi har ekte priser, prishistorikk og trafikk, fordi hvert spørsmål koster penger.
