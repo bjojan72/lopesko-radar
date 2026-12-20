@@ -16,6 +16,7 @@ Kandidater funnet i Adtraction (Products > Feeds, Norway). Ikke søkt ennå: kan
 | Outnorth NO | Awin | ja | Ja, stor friluftsbutikk | Søkt 20. desember 2026, venter |
 | adidas NO | Awin | ja | Ja, merkets egen butikk | Søkt 20. desember 2026, venter |
 
+Awin-ID: Outnorth NO 18620, adidas NO 77032. Awin MCP er koblet til Claude, så status kan sjekkes direkte.
 Awin: konto registrert 20. desember 2026 som Comparison Engine, sektorene Shoes, Sportswear og Sports Equipment, region Norge. Outnorth NO: EPC 4,72 kr, konvertering 4,2 prosent, utbetaling etter cirka 90 dager. adidas NO: EPC 1,04 kr, utbetaling etter cirka 61 dager.
 Søk hos Awin Norge på sport, sko, Zalando, Boozt og Nike ga ingen andre løpeskobutikker (Zalando og Boozt finnes ikke der).
 
