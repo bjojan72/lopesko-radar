@@ -37,3 +37,13 @@
 En agent på siden eller i en app som heter Skoop, og som svarer på vanlig språk:
 «finn en stabil løpesko i 44 under 1 500 kr», «si fra når Clifton 10 faller under 1 200 kr i min størrelse»,
 «hva ligner på skoene jeg har nå, men bredere?». Vent til vi har ekte priser, prishistorikk og trafikk, fordi hvert spørsmål koster penger.
+
+## Retning: løping er nisjen (20. desember 2026)
+
+Vi lanserer med løpesko, fordi størrelsesfilteret og rabatten i kroner er der vi slår de brede prisjegerne. Løping er nisjen hele veien. Utvidelser i rekkefølge når skosiden har trafikk:
+
+1. Løpeklær (samme størrelseslogikk, nye ordlister).
+2. Løpeutstyr: klokker, hodelykter, vester, broddsko.
+3. Sportsernæring, kosttilskudd og vitaminer for løpere. Krever egne regler i ordlistene, og ingen helsepåstander på siden.
+
+Navnet tåler dette: Skoop skooper inn alt en løper trenger. Mottoet nevner drømmeskoene og kan byttes når klær kommer.
