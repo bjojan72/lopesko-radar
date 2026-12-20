@@ -10,6 +10,7 @@ export const LOPESKO_ORD = [
   'endorphin', 'triumph', 'kinvara', 'ghost', 'glycerin', 'adizero', 'ultraboost',
   'wave rider', 'wave inspire', 'fresh foam', 'fuelcell', 'cloudmonster', 'cloudsurfer',
   'tecton', 'peregrine', 'hyperion',
+  'supernova', 'adistar', 'evo sl', 'agravic', 'duramo', 'runfalcon', 'solarglide', 'solarboost',
 ];
 
 // Ord som betyr at det ikke er en sko, selv om et modellnavn finnes i tittelen.
