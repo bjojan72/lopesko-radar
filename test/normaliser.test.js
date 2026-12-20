@@ -75,3 +75,14 @@ test('Adtraction feed (format fra Sportshopen NO) leses riktig', () => {
   assert.equal(barnesko.kjonn, 'barn');
   assert.ok(!barnesko.erLopesko);
 });
+
+test('Løpeshop: size_system avgjør om størrelsen er EU', () => {
+  const eu = normaliserVare({ id: '1', tittel: 'ASICS Novablast 5', storrelse: '44', storrelsessystem: 'EU', pris: '1999' }, { id: 'l' });
+  const us = normaliserVare({ id: '2', tittel: 'ASICS Novablast 5', storrelse: '10', storrelsessystem: 'US', pris: '1999' }, { id: 'l' });
+  assert.equal(eu.storrelseEu, 44);
+  assert.equal(us.storrelseEu, null);
+  assert.equal(us.storrelseRaa, 'US 10');
+  assert.equal(finnKjonn('female', 'lipati tee'), 'dame');
+  assert.equal(finnKjonn('male', 'lipati tee'), 'herre');
+  assert.ok(erLopesko('sko - løbesko - herre'));
+});

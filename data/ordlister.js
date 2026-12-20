@@ -2,7 +2,7 @@
 // Alt med små bokstaver. Utvid fritt, testene viser om noe brekker.
 
 export const LOPESKO_ORD = [
-  'løpesko', 'loepesko', 'running shoe', 'running shoes', 'trail running', 'terrengløp',
+  'løpesko', 'loepesko', 'løbesko', 'loebesko', 'running shoe', 'running shoes', 'trail running', 'terrengløp',
   'løpe sko', 'road running',
   // Kjente løpemodeller, for butikker som ikke skriver "løpesko" i tittelen
   'pegasus', 'vomero', 'invincible', 'clifton', 'bondi', 'mach', 'speedgoat', 'cielo',

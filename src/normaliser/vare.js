@@ -8,7 +8,11 @@ export function normaliserVare(raa, butikk) {
   const tittel = rydd(raa.tittel);
   const merke = normaliserMerke(raa.merke, tittel);
   const tekst = `${tittel} ${raa.kategori ?? ''}`.toLowerCase();
-  const { eu, raa: storrelseRaa } = tolkStorrelse(raa.storrelse);
+  // Noen feeds sier selv hvilket system størrelsen er i (Løpeshop: size_system = EU).
+  const ikkeEu = raa.storrelsessystem && !/^eu$/i.test(raa.storrelsessystem.trim());
+  const { eu, raa: storrelseRaa } = ikkeEu
+    ? { eu: null, raa: `${raa.storrelsessystem} ${raa.storrelse ?? ''}`.trim() }
+    : tolkStorrelse(raa.storrelse);
 
   const pris = tilKroner(raa.salgspris) ?? tilKroner(raa.pris);
   const forpris = tilKroner(raa.pris);

@@ -14,6 +14,7 @@ const KOLONNER = {
   kategori: ['merchant_category', 'category_name', 'product_type', 'category'],
   kjonn: ['fashion:suitable_for', 'gender', 'suitable_for'],
   storrelse: ['fashion:size', 'size'],
+  storrelsessystem: ['size_system'],
   pris: ['rrp_price', 'originalprice', 'product_price_old', 'price', 'search_price'],
   salgspris: ['search_price', 'sale_price', 'store_price', 'price'],
   lenke: ['aw_deep_link', 'trackingurl', 'deep_link', 'tracking_url', 'producturl', 'link', 'url'],
