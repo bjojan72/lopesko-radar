@@ -8,6 +8,7 @@ Kandidater funnet i Adtraction (Products > Feeds, Norway). Ikke søkt ennå: kan
 |---|---|---|---|---|
 | Løpeshop NO | Adtraction | ukjent | Ja, ren løpebutikk | Ikke søkt |
 | Piggsko.no | Adtraction | ukjent | Ja, vinterløpesko med pigger | Ikke søkt |
+| Icebug NO | Adtraction | ukjent | Ja, merkets egen butikk, løpesko med pigger | Ikke søkt |
 | Sportshopen NO | Adtraction | 102 427 | Trolig, stor sportsbutikk | Ikke søkt |
 | Sportproffen NO | Adtraction | 887 | Må sjekkes | Ikke søkt |
 | Sporttema NO | Adtraction | 789 | Må sjekkes | Ikke søkt |
