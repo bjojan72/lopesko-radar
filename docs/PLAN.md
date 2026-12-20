@@ -27,3 +27,8 @@
 ## Senere
 - Idé: kosttilskudd og sportsernæring for løpere (MM Sports NO har feed). Ikke før løpeskoene virker.
 - «Skoene mine» fra Strava for å følge prisen på favorittmodellene
+
+## Navn (20. desember 2026)
+- Favoritt: **Skoop** (sko + scoop, uttales «skup»). Arbeidsnavnet «Løpesko radar» byttes før lansering.
+- skoop.no er registrert av et annet firma og ikke i bruk. Tilbud om kjøp er sendt, venter på svar.
+- Reserve: skoopet.no var ledig hos Domeneshop.
