@@ -30,5 +30,5 @@ Det vi lærte av Ånden:
 - Ingen ekte butikker koblet til ennå.
 
 ## Neste steg
-Jan Rune lager konto hos Adtraction og Awin, søker om løpebutikkene og sender navnene på dem som godkjenner.
+Konto hos Adtraction og Awin er laget. Adtraction-kanalen venter på godkjenning, og deretter søkes Løpeshop, Sportshopen, Piggsko og Icebug. Hos Awin er det søkt om Outnorth NO. Neste: se gjennom Awin-lista (Norge, Product Feed: Yes) etter flere butikker med løpesko.
 Feed URL med nøkkel limes aldri inn i chat eller kode, de legges i miljøvariabler.

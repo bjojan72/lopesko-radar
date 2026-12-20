@@ -13,6 +13,9 @@ Kandidater funnet i Adtraction (Products > Feeds, Norway). Ikke søkt ennå: kan
 | Sportproffen NO | Adtraction | 887 | Må sjekkes | Ikke søkt |
 | Sporttema NO | Adtraction | 789 | Må sjekkes | Ikke søkt |
 | Skogstad Sport NO | Adtraction | 5 feeds, 5 460 totalt | Lite trolig, mest klær | Ikke søkt |
+| Outnorth NO | Awin | ja | Ja, stor friluftsbutikk | Søkt 20. desember 2026, venter |
+
+Awin: konto registrert 20. desember 2026 som Comparison Engine, sektorene Shoes, Sportswear og Sports Equipment, region Norge. Outnorth NO: EPC 4,72 kr, konvertering 4,2 prosent, utbetaling etter cirka 90 dager.
 
 ## Funn fra forhåndsvisning av feed (20. desember 2026)
 - Sportshopen NO: forhåndsvisningen viser bare et utdrag (søk på Nike, ASICS og Hoka ga null treff).
