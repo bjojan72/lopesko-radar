@@ -18,7 +18,8 @@
 
 ## Fase 3: Prishistorikk og varsler
 - «Lavest på 30 dager» og «Prisen falt» på kortene (motoren har det allerede)
-- Følg en vare og få varsel når prisen faller
+- Følg en vare og få varsel når prisen faller (se «Prisvarsel» under)
+- Egen side per skomodell med laveste pris per størrelse og prisgraf, laget hver natt. Grunnlaget for både Google og varsler.
 
 ## Fase 4: Ut til folk
 - Lanseringsdagen: fjern `<meta name="robots" content="noindex, nofollow">` fra index.html. Søkesiden skal fortsatt ha noindex.
@@ -47,3 +48,14 @@ Vi lanserer med løpesko, fordi størrelsesfilteret og rabatten i kroner er der 
 3. Sportsernæring, kosttilskudd og vitaminer for løpere. Krever egne regler i ordlistene, og ingen helsepåstander på siden.
 
 Navnet tåler dette: Skoop skooper inn alt en løper trenger. Mottoet nevner drømmeskoene og kan byttes når klær kommer.
+
+## Prisvarsel (ønsket 20. desember 2026)
+
+Brukeren velger merke, modell, størrelse og en terskel («under 1 200 kr»), og får e-post når en butikk har skoen i den størrelsen under terskelen.
+
+- Kontrollen kjøres i den nattlige jobben, rett etter at prisene er hentet. Ett varsel per treff, ikke nytt varsel før prisen har vært over terskelen igjen.
+- E-postadresser er personopplysninger: de skal aldri ligge i repoet. De lagres i en liten database utenfor GitHub (for eksempel Cloudflare D1 eller Supabase, begge har gratisnivå).
+- Utsending via en europeisk e-posttjeneste med gratisnivå (for eksempel Brevo), avsender på skooper.no.
+- Krav: dobbel bekreftelse av e-post, avmeldingslenke i hver e-post, personvernerklæring på siden, sletting av varsler som er avmeldt.
+- Varselet lenker rett til butikken med sporingslenke, så varsler er også den beste kilden til provisjon.
+- Forutsetning: modellsidene, slik at «merke + modell» er en fast identitet på tvers av butikker.
