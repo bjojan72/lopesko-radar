@@ -100,3 +100,23 @@ test('Icebug: UK størrelser gjøres om med merkets tabell', () => {
   const annet = normaliserVare({ id: 'y', tittel: 'Ukjent sko', merke: 'Annet', storrelse: '9.5', pris: '1' }, { id: 'i' });
   assert.equal(annet.storrelseEu, null, 'merker uten tabell gjettes ikke');
 });
+
+// Ekte format fra Adtraction (desember 2026): kjønn og størrelse ligger i Extras-kolonnen.
+test('Adtraction Extras pakkes ut, og «Løping - Sko» er løpesko', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { lesCsv } = await import('../src/feeds/csv.js');
+  const { normaliserVare } = await import('../src/normaliser/vare.js');
+  const rader = lesCsv(readFileSync(new URL('./fixtures/adtraction-extras.csv', import.meta.url), 'utf8'));
+  assert.equal(rader.length, 3, 'varen som ikke er på lager skal bort');
+  const butikk = { id: 'outdoorexperten' };
+  const [timp, meindl, tee] = rader.map((r) => normaliserVare(r, butikk));
+  assert.equal(timp.erLopesko, true);
+  assert.equal(timp.storrelseEu, 44.5);
+  assert.equal(timp.kjonn, 'herre');
+  assert.equal(timp.gruppe, 'outdoorexperten:9001');
+  assert.equal(timp.pris, 1392);
+  assert.equal(timp.forpris, 2099);
+  assert.equal(meindl.erLopesko, false);
+  assert.equal(meindl.kjonn, 'dame');
+  assert.equal(tee.erLopesko, false);
+});

@@ -1,0 +1,5 @@
+SKU,Name,Description,Category,Price,Shipping,Currency,Instock,ProductUrl,ImageUrl,TrackingUrl,Brand,OriginalPrice,Ean,ManufacturerArticleNumber,Extras
+A1,Altra M Timp 6 Blck/Turbulence/Grn Gecko,Terrengsko,Løping - Sko,1392,0,NOK,yes,https://example.no/timp,https://example.no/timp.jpg,,Altra,2099,0196000000001,,"{gender#male}{condition#new}{item_group_id#9001}{size#44,5}"
+A2,Altra M Timp 6 Blck/Turbulence/Grn Gecko,Terrengsko,Løping - Sko,1392,0,NOK,no,https://example.no/timp,https://example.no/timp.jpg,,Altra,2099,0196000000002,,"{gender#male}{condition#new}{item_group_id#9001}{size#45}"
+A3,Meindl Island Lady MFS Active,Tursko,Dame - Støvler,4699,0,NOK,yes,https://example.no/meindl,https://example.no/meindl.jpg,,Meindl,4699,4033157590182,,"{gender#female}{item_group_id#137890}{size#38}"
+A4,Lipati Not For Running SS Tee L,T-skjorte,apparel - løbe t-shirts - løbetrøjer,299,79,NOK,yes,https://example.no/tee,https://example.no/tee.jpg,,Lipati,299,5744004285364,,"{gender#male}{size_system#EU}{item_group_id#36082}{size#L}"

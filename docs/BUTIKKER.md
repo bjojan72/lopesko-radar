@@ -35,3 +35,12 @@ Andre nettverk å sjekke: Awin, Daisycon, Adrecord, Tradedoubler.
 
 ## Skanning med MCP (20. desember 2026)
 Adtraction Norge, kategoriene Sport & Outdoors og Fashion med feed, ble søkt gjennom på «løpesko» og «Hoka». Sportshopen har Hoka i feeden (forhåndsvisningen viste bare et utdrag). Jakt & Friluft hadde null treff. Awin Norge (55 programmer vi ikke er med i) har ingen flere med løpesko.
+
+## Ekte feedformat (sett via Adtraction MCP 20. desember 2026)
+- Kolonner: SKU, Name, Description, Category, Price, Shipping, Currency, Instock, ProductUrl, ImageUrl, TrackingUrl, Brand, OriginalPrice, Ean, ManufacturerArticleNumber, Extras.
+- Extras holder resten som `{gender#male}{size#44,5}{size_system#EU}{item_group_id#9001}`. Koden pakker dette ut (src/feeds/csv.js, lesExtras).
+- Price er salgspris, OriginalPrice er førpris.
+- Outdoorexperten: løpesko ligger i kategorien «Løping - Sko», størrelser i EU med komma (44,5), kjønn male/female.
+- Løpeshop: kategorier på dansk («apparel - løbe t-shirts»), size_system EU.
+- Skistart: size_system står som EU på alt, også ski i cm. Løpeskoenes kategori er ikke sett ennå.
+- Sportshopen: eksempel på løpesko er ikke sett ennå (søket ga for mange treff).

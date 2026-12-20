@@ -4,12 +4,15 @@
 export const LOPESKO_ORD = [
   'løpesko', 'loepesko', 'løbesko', 'loebesko', 'running shoe', 'running shoes', 'trail running', 'terrengløp',
   'løpe sko', 'road running',
+  // Kategorier der ordet «løpesko» ikke står (Outdoorexperten: «Løping - Sko»)
+  'løping - sko', 'løping > sko', 'running - shoes', 'running > shoes',
   // Kjente løpemodeller, for butikker som ikke skriver "løpesko" i tittelen
   'pegasus', 'vomero', 'invincible', 'clifton', 'bondi', 'mach', 'speedgoat', 'cielo',
   'gel-nimbus', 'gel-kayano', 'novablast', 'superblast', 'sonicblast', 'cumulus',
   'endorphin', 'triumph', 'kinvara', 'ghost', 'glycerin', 'adizero', 'ultraboost',
   'wave rider', 'wave inspire', 'fresh foam', 'fuelcell', 'cloudmonster', 'cloudsurfer',
   'tecton', 'peregrine', 'hyperion',
+  'timp', 'lone peak', 'olympus', 'experience flow', 'torin', 'vanish',
   'supernova', 'adistar', 'evo sl', 'agravic', 'duramo', 'runfalcon', 'solarglide', 'solarboost',
 ];
 

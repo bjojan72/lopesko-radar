@@ -3,7 +3,8 @@
 
 // Adtraction (sett i Sportshopen NO sin feed, desember 2026):
 //   SKU, Name, Category ("- no-no - barn - sko - fritid"), Price, OriginalPrice,
-//   Instock (yes/no), ProductUrl, TrackingUrl, ImageUrl, Brand, Ean, gender, size, item_group_id
+//   Instock (yes/no), ProductUrl, TrackingUrl, ImageUrl, Brand, Ean, Extras.
+//   Extras holder gender, size, size_system og item_group_id (sett i Løpeshop, Outdoorexperten og Skistart).
 // Awin: aw_product_id, product_name, search_price, rrp_price, aw_deep_link osv.
 // Navnene sammenlignes uten å bry seg om store og små bokstaver.
 const KOLONNER = {
@@ -27,19 +28,28 @@ export function lesCsv(tekst) {
   const rader = parseCsv(tekst);
   if (rader.length < 2) return [];
   const hode = rader[0].map((h) => h.trim().toLowerCase());
-  const indeks = {};
-  for (const [felt, navn] of Object.entries(KOLONNER)) {
-    indeks[felt] = navn.map((n) => hode.indexOf(n)).find((i) => i >= 0);
-  }
   return rader
     .slice(1)
     .filter((r) => r.length > 1)
     .map((r) => {
+      const celler = {};
+      hode.forEach((h, i) => { if (r[i] != null && r[i] !== '') celler[h] = r[i]; });
+      // Adtraction pakker ekstra felter i én kolonne: {gender#male}{size#44,5}{size_system#EU}
+      for (const [k, verdi] of Object.entries(lesExtras(celler.extras))) celler[k] ??= verdi;
       const v = {};
-      for (const [felt, i] of Object.entries(indeks)) v[felt] = i == null || r[i] === '' ? undefined : r[i];
+      for (const [felt, navn] of Object.entries(KOLONNER)) v[felt] = navn.map((n) => celler[n]).find((x) => x != null);
       return v;
     })
     .filter((v) => v.id && !['0', 'no', 'false', 'out of stock'].includes(String(v.tilgjengelig ?? '').toLowerCase()));
+}
+
+// "{gender#male}{size#44,5}" blir { gender: 'male', size: '44,5' }.
+export function lesExtras(tekst) {
+  const ut = {};
+  for (const [, k, verdi] of String(tekst ?? '').matchAll(/\{([^#{}]+)#([^{}]*)\}/g)) {
+    if (verdi.trim() !== '') ut[k.trim().toLowerCase()] = verdi.trim();
+  }
+  return ut;
 }
 
 // Liten CSV parser som tåler komma og linjeskift inne i anførselstegn.
