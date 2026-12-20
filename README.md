@@ -33,9 +33,13 @@ Uten ekte feeds bruker den eksempeldata i `test/fixtures`.
 
 ## Legge til en ekte butikk
 
-1. Hent feed URL fra Awin eller Adtraction.
-2. Legg den i en miljøvariabel, aldri i koden: `export FEED_OUTNORTH="https://..."`
-3. Legg til en linje i `config/butikker.js` med `kilde: process.env.FEED_OUTNORTH`.
-4. Kjør `npm run hent` og se hvor mange løpesko og ukjente størrelser du får.
+Feedlenkene inneholder en personlig nøkkel. De legges aldri i koden eller i chatten.
+
+1. Kopier feedlenken fra Adtraction (Products > Feeds) eller Awin.
+2. På GitHub: Settings > Secrets and variables > Actions > New repository secret.
+3. Navnet står i `config/butikker.js`, for eksempel `FEED_LOPESHOP`. Lim inn lenken som verdi.
+4. Gå til Actions > Hent priser > Run workflow for å teste med en gang.
+
+Jobben kjører også av seg selv hver natt. Den lagrer prisene i `data/priser.db` og oppdaterer søkesiden.
 
 Neste steg står i [docs/PLAN.md](docs/PLAN.md).

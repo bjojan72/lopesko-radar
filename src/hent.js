@@ -49,6 +49,9 @@ function iDag() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const db = apneDb();
-  await hentAlle({ db });
+  if (!alleButikker.length) {
+    console.log('Ingen feeds er satt opp ennå (se config/butikker.js). Ingenting å hente.');
+  } else {
+    await hentAlle({ db: apneDb() });
+  }
 }

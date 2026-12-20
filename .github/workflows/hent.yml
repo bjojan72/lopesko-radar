@@ -1,0 +1,38 @@
+# Henter feedene hver natt, lagrer dagens priser og oppdaterer søkesiden.
+# Feedlenkene legges inn som hemmeligheter: Settings > Secrets and variables > Actions.
+name: Hent priser
+
+on:
+  schedule:
+    - cron: '17 3 * * *'   # hver natt kl 04:17 norsk vintertid
+  workflow_dispatch:        # kan også startes for hånd fra Actions-fanen
+
+permissions:
+  contents: write
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Hent feeds
+        env:
+          FEED_LOPESHOP: ${{ secrets.FEED_LOPESHOP }}
+          FEED_SPORTSHOPEN: ${{ secrets.FEED_SPORTSHOPEN }}
+          FEED_PIGGSKO: ${{ secrets.FEED_PIGGSKO }}
+          FEED_ICEBUG: ${{ secrets.FEED_ICEBUG }}
+          FEED_OUTNORTH: ${{ secrets.FEED_OUTNORTH }}
+        run: |
+          npm run hent
+          npm run eksport
+      - name: Lagre priser og oppdatert søkeside
+        run: |
+          git config user.name "Løpesko radar"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/priser.db sok/tilbud.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Priser $(date -u +%F)"
+          git push

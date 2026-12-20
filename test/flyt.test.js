@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { apneDb } from '../src/db.js';
 import { hentAlle } from '../src/hent.js';
 import { sok } from '../src/sok.js';
-import { butikker } from '../config/butikker.js';
+import { butikker } from './fixtures/butikker.js';
 
 const stille = () => {};
 

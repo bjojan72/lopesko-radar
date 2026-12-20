@@ -1,24 +1,19 @@
-// Butikkene vi henter fra. Én linje per feed.
+// Ekte butikker. Én linje per feed.
 //
-// format: "google-xml" (Google Shopping, vanlig hos Adtraction og mange butikker)
-//         "csv"        (Awin og andre CSV feeds, kolonnenavn mappes i src/feeds/csv.js)
-// kilde:  en URL (https://...) eller en lokal fil (relativ til prosjektmappen)
+// format: "csv" (Adtraction og Awin) eller "google-xml" (Google Shopping)
+// kilde:  feedlenken. Den inneholder en personlig nøkkel og ligger derfor
+//         ALDRI her, men som en hemmelighet (secret) på GitHub, med navnet i env.
 //
-// Feed URL fra Awin og Adtraction inneholder din personlige nøkkel.
-// Legg dem derfor i miljøvariabler, aldri rett i denne filen:
-//   kilde: process.env.FEED_OUTNORTH
+// En butikk uten feedlenke hoppes over. Slik kan listen stå klar før godkjenningen.
 
-export const butikker = [
-  {
-    id: 'eksempel-a',
-    navn: 'Eksempelbutikk A',
-    format: 'google-xml',
-    kilde: 'test/fixtures/eksempel-a.xml',
-  },
-  {
-    id: 'eksempel-b',
-    navn: 'Eksempelbutikk B',
-    format: 'csv',
-    kilde: 'test/fixtures/eksempel-b.csv',
-  },
+const alle = [
+  { id: 'lopeshop', navn: 'Løpeshop', format: 'csv', env: 'FEED_LOPESHOP' },
+  { id: 'sportshopen', navn: 'Sportshopen', format: 'csv', env: 'FEED_SPORTSHOPEN' },
+  { id: 'piggsko', navn: 'Piggsko.no', format: 'csv', env: 'FEED_PIGGSKO' },
+  { id: 'icebug', navn: 'Icebug', format: 'csv', env: 'FEED_ICEBUG' },
+  { id: 'outnorth', navn: 'Outnorth', format: 'csv', env: 'FEED_OUTNORTH' },
 ];
+
+export const butikker = alle
+  .map((b) => ({ ...b, kilde: process.env[b.env] }))
+  .filter((b) => b.kilde);

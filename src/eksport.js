@@ -63,6 +63,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     await hentAlle({ db, butikker });
     const d = await eksporter(db, 'sok/tilbud.json', { butikker, demo: true });
     console.log(`Demo: ${d.tilbud.length} modeller skrevet til sok/tilbud.json`);
+  } else if (!alleButikker.length) {
+    console.log('Ingen feeds er satt opp ennå. Søkesiden beholder eksempeldataene.');
   } else {
     const d = await eksporter(apneDb());
     console.log(`${d.tilbud.length} modeller skrevet til sok/tilbud.json (${d.dato})`);
