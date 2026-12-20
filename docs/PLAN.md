@@ -21,6 +21,7 @@
 - Følg en vare og få varsel når prisen faller
 
 ## Fase 4: Ut til folk
+- Lanseringsdagen: fjern `<meta name="robots" content="noindex, nofollow">` fra index.html. Søkesiden skal fortsatt ha noindex.
 - Løpeklubben og Strava, sider per merke for Google
 - Mål klikk videre til butikk
 
@@ -30,8 +31,7 @@
 
 ## Navn (20. desember 2026)
 - Favoritt: **Skoop** (sko + scoop, uttales «skup»). Valgt 20. desember 2026, og sidene er oppdatert.
-- skoop.no er registrert av et annet firma og ikke i bruk. Tilbud om kjøp er sendt, venter på svar.
-- Reserve: skoopet.no var ledig hos Domeneshop. skooper.no er kjøpt (ordre 1204108) (verbet «skooper inn tilbud»).
+- Adressen er skooper.no (verbet «skooper inn tilbud»).
 
 ## Senere: KI-agenten «Skoop»
 En agent på siden eller i en app som heter Skoop, og som svarer på vanlig språk:
