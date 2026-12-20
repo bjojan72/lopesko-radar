@@ -13,6 +13,8 @@ const alle = [
   { id: 'icebug', navn: 'Icebug', format: 'csv', env: 'FEED_ICEBUG' },
   { id: 'outnorth', navn: 'Outnorth', format: 'csv', env: 'FEED_OUTNORTH' },
   { id: 'adidas', navn: 'adidas', format: 'csv', env: 'FEED_ADIDAS' },
+  { id: 'outdoorexperten', navn: 'Outdoorexperten', format: 'csv', env: 'FEED_OUTDOOREXPERTEN' },
+  { id: 'skistart', navn: 'Skistart', format: 'csv', env: 'FEED_SKISTART' },
 ];
 
 export const butikker = alle
