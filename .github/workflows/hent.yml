@@ -26,6 +26,7 @@ jobs:
           FEED_PIGGSKO: ${{ secrets.FEED_PIGGSKO }}
           FEED_ICEBUG: ${{ secrets.FEED_ICEBUG }}
           FEED_OUTNORTH: ${{ secrets.FEED_OUTNORTH }}
+          FEED_ADIDAS: ${{ secrets.FEED_ADIDAS }}
         run: |
           npm run hent
           npm run eksport

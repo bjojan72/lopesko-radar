@@ -12,6 +12,7 @@ const alle = [
   { id: 'piggsko', navn: 'Piggsko.no', format: 'csv', env: 'FEED_PIGGSKO' },
   { id: 'icebug', navn: 'Icebug', format: 'csv', env: 'FEED_ICEBUG' },
   { id: 'outnorth', navn: 'Outnorth', format: 'csv', env: 'FEED_OUTNORTH' },
+  { id: 'adidas', navn: 'adidas', format: 'csv', env: 'FEED_ADIDAS' },
 ];
 
 export const butikker = alle
