@@ -2,6 +2,7 @@
 // Alle ordlister ligger i data/ordlister.js, så de kan utvides uten å røre koden.
 
 import { tolkStorrelse } from './storrelse.js';
+import { STORRELSESTABELLER } from '../../data/storrelsestabeller.js';
 import { LOPESKO_ORD, IKKE_LOPESKO_ORD, BRED_ORD, SMAL_ORD, MERKE_ALIAS, KJONN_ORD } from '../../data/ordlister.js';
 
 export function normaliserVare(raa, butikk) {
@@ -13,6 +14,7 @@ export function normaliserVare(raa, butikk) {
   const { eu, raa: storrelseRaa } = ikkeEu
     ? { eu: null, raa: `${raa.storrelsessystem} ${raa.storrelse ?? ''}`.trim() }
     : tolkStorrelse(raa.storrelse);
+  const fraTabell = eu == null ? fraMerketsTabell(merke, raa.storrelse, raa.storrelsessystem) : null;
 
   const pris = tilKroner(raa.salgspris) ?? tilKroner(raa.pris);
   const forpris = tilKroner(raa.pris);
@@ -26,13 +28,25 @@ export function normaliserVare(raa, butikk) {
     kjonn: finnKjonn(raa.kjonn, tekst),
     bredde: finnBredde(tekst),
     erLopesko: erLopesko(tekst),
-    storrelseEu: eu,
-    storrelseRaa,
+    storrelseEu: eu ?? fraTabell?.eu ?? null,
+    storrelseRaa: fraTabell?.raa ?? storrelseRaa,
     pris,
     forpris: forpris && pris && forpris > pris ? forpris : pris,
     lenke: raa.lenke ?? '',
     bilde: raa.bilde ?? '',
   };
+}
+
+// Gjør om en bar størrelse som "7.5" med merkets egen tabell, hvis vi har en.
+// Står det et annet system i feeden enn tabellen gjelder for, gjør vi ingenting.
+export function fraMerketsTabell(merke, storrelse, system) {
+  const tabell = STORRELSESTABELLER[String(merke ?? '').toLowerCase()];
+  if (!tabell) return null;
+  if (system && system.trim().toUpperCase() !== tabell.system) return null;
+  const s = String(storrelse ?? '').trim().replace(',', '.').replace(new RegExp(`^${tabell.system}\\s*`, 'i'), '');
+  if (!/^\d{1,2}(\.5)?$/.test(s)) return null;
+  const eu = tabell.tilEu[Number(s)];
+  return eu ? { eu, raa: `${eu} (${tabell.system} ${s})` } : null;
 }
 
 export function erLopesko(tekst) {

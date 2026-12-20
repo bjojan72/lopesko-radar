@@ -86,3 +86,17 @@ test('Løpeshop: size_system avgjør om størrelsen er EU', () => {
   assert.equal(finnKjonn('male', 'lipati tee'), 'herre');
   assert.ok(erLopesko('sko - løbesko - herre'));
 });
+
+test('Icebug: UK størrelser gjøres om med merkets tabell', () => {
+  const v = (storrelse, system) => normaliserVare({ id: 'x', tittel: 'Icebug Pytho 6', merke: 'Icebug', storrelse, storrelsessystem: system, pris: '1799' }, { id: 'i' });
+  assert.equal(v('9.5').storrelseEu, 44);
+  assert.equal(v('9.5').storrelseRaa, '44 (UK 9.5)');
+  assert.equal(v('5.5').storrelseEu, 39, 'tabellen hopper fra 38 til 39');
+  assert.equal(v('13').storrelseEu, 48);
+  assert.equal(v('UK 10').storrelseEu, 45);
+  assert.equal(v('44').storrelseEu, 44, 'EU størrelser rører vi ikke');
+  assert.equal(v('9', 'US').storrelseEu, null, 'tabellen gjelder UK, ikke US');
+  assert.equal(v('12.5').storrelseEu, null, 'finnes ikke i tabellen, gjettes ikke');
+  const annet = normaliserVare({ id: 'y', tittel: 'Ukjent sko', merke: 'Annet', storrelse: '9.5', pris: '1' }, { id: 'i' });
+  assert.equal(annet.storrelseEu, null, 'merker uten tabell gjettes ikke');
+});
