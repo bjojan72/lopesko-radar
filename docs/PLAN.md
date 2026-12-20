@@ -10,6 +10,7 @@
 - [ ] Kjøre i en uke og se hva som feiler
 
 ## Fase 2: Siden
+- [x] Søkeside i sok/ med eksempeldata (npm run demo), valg lagres i nettleseren
 - Enkel side: velg størrelse, se treff, trykk videre til butikken
 - Størrelser lagres bare i nettleseren, ingen konto
 - GitHub Actions kjører `npm run hent` hver natt
