@@ -44,10 +44,15 @@ export function finnBredde(tekst) {
   return 'normal';
 }
 
+// Tittel og kategori ("- no-no - barn - sko") er mer til å stole på enn kjønnsfeltet,
+// som noen butikker setter til «unisex» på alt. Derfor sjekkes teksten først.
 export function finnKjonn(felt, tekst) {
-  const f = `${felt ?? ''} ${tekst}`.toLowerCase();
-  for (const [kjonn, ord] of Object.entries(KJONN_ORD)) {
-    if (ord.some((o) => f.includes(o))) return kjonn;
+  const rekkefolge = ['barn', 'dame', 'herre', 'unisex'];
+  for (const kilde of [` ${tekst} `, ` ${felt ?? ''} `]) {
+    const f = kilde.toLowerCase();
+    for (const kjonn of rekkefolge) {
+      if (KJONN_ORD[kjonn].some((o) => f.includes(o))) return kjonn;
+    }
   }
   return 'ukjent';
 }

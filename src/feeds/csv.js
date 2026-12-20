@@ -1,25 +1,31 @@
 // Leser CSV feeds (Awin og lignende).
 // Kolonnenavnene varierer mellom nettverk, så vi prøver flere navn per felt.
 
+// Adtraction (sett i Sportshopen NO sin feed, desember 2026):
+//   SKU, Name, Category ("- no-no - barn - sko - fritid"), Price, OriginalPrice,
+//   Instock (yes/no), ProductUrl, TrackingUrl, ImageUrl, Brand, Ean, gender, size, item_group_id
+// Awin: aw_product_id, product_name, search_price, rrp_price, aw_deep_link osv.
+// Navnene sammenlignes uten å bry seg om store og små bokstaver.
 const KOLONNER = {
-  id: ['aw_product_id', 'merchant_product_id', 'product_id', 'id', 'sku'],
+  id: ['aw_product_id', 'merchant_product_id', 'product_id', 'sku', 'id'],
   gruppe: ['item_group_id', 'parent_product_id', 'product_group'],
-  tittel: ['product_name', 'title', 'name'],
+  tittel: ['product_name', 'name', 'title'],
   merke: ['brand_name', 'brand'],
   kategori: ['merchant_category', 'category_name', 'product_type', 'category'],
-  kjonn: ['Fashion:suitable_for', 'gender', 'suitable_for'],
-  storrelse: ['Fashion:size', 'size'],
-  pris: ['rrp_price', 'product_price_old', 'price', 'search_price'],
-  salgspris: ['search_price', 'sale_price', 'store_price'],
-  lenke: ['aw_deep_link', 'deep_link', 'tracking_url', 'link', 'url'],
-  bilde: ['merchant_image_url', 'aw_image_url', 'image_url', 'image'],
-  tilgjengelig: ['in_stock', 'stock_status', 'availability'],
+  kjonn: ['fashion:suitable_for', 'gender', 'suitable_for'],
+  storrelse: ['fashion:size', 'size'],
+  pris: ['rrp_price', 'originalprice', 'product_price_old', 'price', 'search_price'],
+  salgspris: ['search_price', 'sale_price', 'store_price', 'price'],
+  lenke: ['aw_deep_link', 'trackingurl', 'deep_link', 'tracking_url', 'producturl', 'link', 'url'],
+  bilde: ['merchant_image_url', 'aw_image_url', 'imageurl', 'image_url', 'image'],
+  tilgjengelig: ['in_stock', 'instock', 'stock_status', 'availability'],
+  ean: ['ean', 'gtin', 'product_gtin'],
 };
 
 export function lesCsv(tekst) {
   const rader = parseCsv(tekst);
   if (rader.length < 2) return [];
-  const hode = rader[0].map((h) => h.trim());
+  const hode = rader[0].map((h) => h.trim().toLowerCase());
   const indeks = {};
   for (const [felt, navn] of Object.entries(KOLONNER)) {
     indeks[felt] = navn.map((n) => hode.indexOf(n)).find((i) => i >= 0);
@@ -29,7 +35,7 @@ export function lesCsv(tekst) {
     .filter((r) => r.length > 1)
     .map((r) => {
       const v = {};
-      for (const [felt, i] of Object.entries(indeks)) v[felt] = i == null ? undefined : r[i];
+      for (const [felt, i] of Object.entries(indeks)) v[felt] = i == null || r[i] === '' ? undefined : r[i];
       return v;
     })
     .filter((v) => v.id && !['0', 'no', 'false', 'out of stock'].includes(String(v.tilgjengelig ?? '').toLowerCase()));

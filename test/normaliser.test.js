@@ -52,3 +52,26 @@ test('priser i ulike format blir hele kroner', () => {
   assert.equal(tilKroner('kr 2 399'), 2399);
   assert.equal(tilKroner(''), null);
 });
+
+import { readFileSync } from 'node:fs';
+import { lesCsv } from '../src/feeds/csv.js';
+import { normaliserVare } from '../src/normaliser/vare.js';
+
+test('Adtraction feed (format fra Sportshopen NO) leses riktig', () => {
+  const varer = lesCsv(readFileSync('test/fixtures/adtraction.csv', 'utf8'));
+  assert.equal(varer.length, 2, 'utsolgt størrelse (Instock=no) hoppes over');
+
+  const clifton = normaliserVare(varer[1], { id: 'ad' });
+  assert.equal(clifton.pris, 1499);
+  assert.equal(clifton.forpris, 2199);
+  assert.equal(clifton.merke, 'HOKA');
+  assert.equal(clifton.storrelseEu, 44);
+  assert.equal(clifton.kjonn, 'herre', 'kjønn fra kategorien slår feltet «unisex»');
+  assert.ok(clifton.erLopesko);
+  assert.equal(clifton.lenke, 'https://spor.eksempel.no/t?x=1', 'sporingslenken brukes når den finnes');
+
+  const barnesko = normaliserVare(varer[0], { id: 'ad' });
+  assert.equal(barnesko.storrelseEu, null, 'amerikanske barnestørrelser som 11C gjettes ikke');
+  assert.equal(barnesko.kjonn, 'barn');
+  assert.ok(!barnesko.erLopesko);
+});
