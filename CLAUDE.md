@@ -13,3 +13,9 @@ Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er et ar
 - En butikk som feiler skal aldri stoppe de andre.
 - Respekter robots.txt og bruk feeds før skraping.
 - Planen ligger i `docs/PLAN.md`. Hold fase 1 smal.
+
+## Design
+- Eget uttrykk fra løpebanen: banerød #C9432A, hvite banelinjer, Barlow Condensed til tall og titler, Barlow til tekst.
+- Størrelser vises som startnummer, treff som en resultatliste med plassering.
+- Kopier aldri utseendet til andre tjenester (for eksempel Ånden på norwaydeals.no). Like enkelt, men vårt eget.
+- Lys og mørk modus, test på 390 px bredde før publisering.

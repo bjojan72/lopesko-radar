@@ -5,63 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Søk · Løpesko radar</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#F6F7F4; --ink:#14202B; --soft:#4A5662; --line:#DDE2DA; --brand:#0F3D3E;
-    --accent:#D4F36B; --save:#B4461F; --card:#fff; --on:#E6F0EC; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-    font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width:980px; margin:0 auto; padding:0 16px; }
-  header { background:var(--brand); color:#fff; }
-  header .wrap { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; }
-  .logo { font-weight:900; font-size:19px; color:#fff; text-decoration:none; display:flex; gap:8px; align-items:center; }
-  .demo { background:var(--accent); color:var(--brand); font-weight:800; font-size:12px; padding:3px 9px; border-radius:99px; }
-  .panel { background:var(--card); border-radius:18px; padding:14px; margin:14px 0; }
-  .rad { display:flex; flex-wrap:wrap; gap:7px; }
-  .lbl { font-weight:800; font-size:14px; margin:10px 0 7px; color:var(--soft); }
-  .lbl:first-child { margin-top:0; }
-  button.chip { font:inherit; font-weight:700; font-size:15px; background:#fff; color:var(--ink);
-    border:2px solid var(--line); border-radius:99px; padding:6px 13px; min-width:46px; cursor:pointer; }
-  button.chip[aria-pressed="true"] { border-color:var(--brand); background:var(--on); color:var(--brand); }
-  .topp { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:6px 2px 10px; }
-  .topp h1 { font-size:20px; margin:0; }
-  .topp span { color:var(--soft); font-size:14px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(165px, 1fr)); gap:10px; padding-bottom:40px; }
-  .card { background:var(--card); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:3px;
-    color:inherit; text-decoration:none; border:1px solid transparent; }
-  .card:hover { border-color:var(--line); }
-  .pct { align-self:flex-start; background:var(--save); color:#fff; font-weight:800; font-size:13px; padding:2px 9px; border-radius:99px; }
-  .pris { font-size:21px; font-weight:900; margin-top:6px; }
-  .pris s { display:block; font-size:13px; font-weight:500; color:var(--soft); }
-  .spar { color:var(--save); font-weight:800; }
-  .navn { font-weight:600; margin-top:2px; }
-  .str { color:var(--brand); font-weight:700; font-size:14px; }
-  .meta { color:var(--soft); font-size:14px; }
-  .tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
-  .tag { background:#EEF7D2; color:#3D5200; font-size:12px; font-weight:700; border-radius:6px; padding:1px 7px; }
-  .tom { background:var(--card); border-radius:16px; padding:22px; color:var(--soft); grid-column:1 / -1; }
-  footer { color:var(--soft); font-size:13px; padding:0 2px 40px; }
+  :root {
+    color-scheme: light dark;
+    --bane: #C9432A; --bane-mork: #A63520;
+    --bg: light-dark(#F3F1EC, #121315); --kort: light-dark(#FFFFFF, #1C1E21);
+    --ink: light-dark(#16181D, #F1F0EC); --soft: light-dark(#5B5F66, #A7AAB0);
+    --linje: light-dark(#E2DFD8, #2C2F33); --valgt: light-dark(#16181D, #F1F0EC); --valgt-tekst: light-dark(#fff, #16181D);
+    --tall: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Barlow, system-ui, sans-serif; overflow-x: clip; }
+  a { color: inherit; }
+
+  /* Toppen: et stykke løpebane med hvite banelinjer */
+  .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
+  .bane svg.linjer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bane .inn { position: relative; max-width: 1100px; margin: 0 auto; padding: 14px 16px 22px; }
+  .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo { font: 800 24px/1 var(--tall); letter-spacing: .2px; text-decoration: none; }
+  .demo { font: 600 13px/1 Barlow, sans-serif; background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 4px; }
+  .bane h1 { font: 800 clamp(34px, 8vw, 52px)/1.02 var(--tall); margin: 22px 0 4px; }
+  .bane p { margin: 0; opacity: .92; }
+
+  .inn2 { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  .velger { background: var(--kort); border-radius: 6px; padding: 16px; margin-top: -2px; box-shadow: 0 1px 0 var(--linje); }
+  .lbl { font-weight: 600; font-size: 14px; color: var(--soft); margin: 14px 0 8px; }
+  .lbl:first-child { margin-top: 0; }
+  .rad { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Valg som tekstknapper med understrek, ikke piller */
+  .fane { font: 600 16px/1 Barlow, sans-serif; background: none; border: 0; border-bottom: 3px solid transparent;
+    color: var(--soft); padding: 8px 2px 9px; margin-right: 12px; cursor: pointer; min-height: 40px; }
+  .fane[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--bane); }
+
+  /* Størrelser som startnummer, med sikkerhetsnåler i hjørnene */
+  .lapp { position: relative; font: 800 22px/1 var(--tall); width: 52px; height: 46px; border-radius: 3px;
+    border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); cursor: pointer; }
+  .lapp::before, .lapp::after { content: ""; position: absolute; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--linje); }
+  .lapp::before { left: 5px; } .lapp::after { right: 5px; }
+  .lapp[aria-pressed="true"] { background: var(--valgt); color: var(--valgt-tekst); border-color: var(--valgt); }
+  .lapp[aria-pressed="true"]::before, .lapp[aria-pressed="true"]::after { background: var(--bane); }
+  button:focus-visible { outline: 3px solid var(--bane); outline-offset: 2px; }
+
+  .resultat { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 22px 2px 10px; flex-wrap: wrap; }
+  .resultat h2 { font: 800 28px/1.05 var(--tall); margin: 0; }
+  .resultat span { color: var(--soft); font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; padding-bottom: 32px; }
+
+  /* Kortet: én rad som en resultatliste, plassering til venstre */
+  .kort { display: grid; grid-template-columns: 38px 1fr auto; gap: 4px 12px; align-items: start;
+    background: var(--kort); border-radius: 6px; padding: 14px 14px 14px 10px; text-decoration: none; color: inherit;
+    border-left: 5px solid var(--bane); }
+  .kort:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .plass { font: 800 26px/1 var(--tall); color: var(--soft); text-align: center; padding-top: 2px; }
+  .modell { font-weight: 600; line-height: 1.3; }
+  .butikk { color: var(--soft); font-size: 14px; }
+  .str { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .str span { font: 600 14px/1 var(--tall); border: 1px solid var(--linje); border-radius: 2px; padding: 4px 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { font-size: 13px; font-weight: 600; color: var(--bane); }
+  .pris { text-align: right; }
+  .pris b { display: block; font: 800 28px/1 var(--tall); }
+  .pris s { display: block; color: var(--soft); font-size: 14px; margin-top: 3px; }
+  .pris .spar { display: inline-block; margin-top: 6px; background: var(--bane); color: #fff; font: 800 16px/1 var(--tall); padding: 4px 7px; border-radius: 2px; }
+  .tom { background: var(--kort); border-radius: 6px; padding: 22px; color: var(--soft); grid-column: 1 / -1; }
+  footer { color: var(--soft); font-size: 13px; padding: 0 2px 40px; max-width: 70ch; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="logo" href="../">Løpesko radar</a>
-    <span class="demo" id="demo" hidden>Eksempeldata</span>
+<header class="bane">
+  <svg class="linjer" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6">
+      <path d="M-10 60 C 140 60, 260 80, 420 150"/><path d="M-10 90 C 140 90, 250 110, 420 185"/>
+      <path d="M-10 120 C 140 120, 240 140, 420 220"/><path d="M-10 150 C 140 150, 230 170, 420 255"/>
+    </g>
+  </svg>
+  <div class="inn">
+    <div class="topplinje"><a class="logo" href="../">Løpesko radar</a><span class="demo" id="demo" hidden>Eksempeldata</span></div>
+    <h1 id="tittel">Laveste pris i din størrelse</h1>
+    <p id="antall">Velg størrelse, så rangerer vi etter kroner spart.</p>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="panel" aria-label="Din størrelse">
-    <div class="lbl">Hvem</div>
+<main class="inn2">
+  <section class="velger" aria-label="Din størrelse">
+    <div class="lbl">Sko for</div>
     <div class="rad" id="kjonn"></div>
-    <div class="lbl">Størrelse (velg én eller flere)</div>
+    <div class="lbl">Størrelse, velg én eller flere</div>
     <div class="rad" id="storrelser"></div>
     <div class="lbl">Passform</div>
     <div class="rad" id="bredde"></div>
   </section>
 
-  <div class="topp"><h1 id="tittel">Laveste priser</h1><span id="antall"></span></div>
+  <div class="resultat"><h2 id="overskrift">Resultatliste</h2><span>Størst besparelse øverst</span></div>
   <div class="grid" id="grid"></div>
 
   <footer>
@@ -71,29 +113,24 @@
 </main>
 
 <script>
-(() => {
+{
   const LAGRING = 'lopesko-radar:valg';
   const KJONN = [['herre', 'Herre'], ['dame', 'Dame']];
   const STORRELSER = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
   const BREDDE = [['', 'Alle'], ['normal', 'Normal'], ['bred', 'Bred']];
   const kr = (n) => n.toLocaleString('nb-NO') + ' kr';
   const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   let valg = { kjonn: 'herre', str: [], bredde: '' };
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
   let data = { tilbud: [] };
+  const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
 
-  function lagre() { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} }
-
-  function knapper(el, liste, erPa, klikk) {
-    el.innerHTML = '';
-    for (const [verdi, tekst] of liste) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = tekst;
-      b.setAttribute('aria-pressed', String(erPa(verdi)));
-      b.onclick = () => { klikk(verdi); lagre(); tegn(); };
-      el.appendChild(b);
-    }
+  function knapper(el, klasse, liste, erPa, klikk) {
+    el.innerHTML = liste.map(([v, t], i) =>
+      `<button type="button" class="${klasse}" data-i="${i}" aria-pressed="${erPa(v)}">${esc(t)}</button>`).join('');
+    el.querySelectorAll('button').forEach((b) => b.onclick = () => { klikk(liste[b.dataset.i][0]); lagre(); tegn(); });
   }
 
   // Samme regel som motoren: en tredjedel opp eller ned teller som din størrelse.
@@ -101,7 +138,7 @@
 
   function treff() {
     return data.tilbud
-      .filter((t) => !valg.kjonn || t.kjonn === valg.kjonn || t.kjonn === 'unisex' || t.kjonn === 'ukjent')
+      .filter((t) => !valg.kjonn || [valg.kjonn, 'unisex', 'ukjent'].includes(t.kjonn))
       .filter((t) => !valg.bredde || t.bredde === valg.bredde)
       .map((t) => {
         const str = valg.str.length ? t.str.filter((s) => passer(s.eu)) : t.str;
@@ -113,45 +150,38 @@
       .sort((a, b) => b.spart - a.spart || a.pris - b.pris);
   }
 
-  function kort(t) {
-    const a = document.createElement('a');
-    a.className = 'card'; a.href = t.lenke; a.target = '_blank'; a.rel = 'noopener sponsored';
-    const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
+  function kort(t, i) {
     const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform'].filter(Boolean);
-    a.innerHTML = `
-      ${pct ? `<span class="pct">−${pct} %</span>` : ''}
-      <div class="pris">${kr(t.pris)}${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s>` : ''}</div>
-      ${t.spart > 0 ? `<div class="spar">Spar ${kr(t.spart)}</div>` : ''}
-      <div class="navn"></div>
-      <div class="str">Str ${t.str.map((s) => s.t).join(' · ')}</div>
-      <div class="meta"></div>
-      ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}`;
-    a.querySelector('.navn').textContent = t.tittel;
-    a.querySelector('.meta').textContent = t.butikk;
-    return a;
+    const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
+    return `<a class="kort" href="${esc(t.lenke)}" target="_blank" rel="noopener sponsored">
+      <div class="plass">${i + 1}</div>
+      <div>
+        <div class="modell">${esc(t.tittel)}</div>
+        <div class="butikk">${esc(t.butikk)}${pct ? ` · ${pct} % rabatt` : ''}</div>
+        <div class="str">${t.str.map((s) => `<span>${esc(s.t)}</span>`).join('')}</div>
+        ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}
+      </div>
+      <div class="pris"><b>${kr(t.pris)}</b>${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s><span class="spar">−${kr(t.spart)}</span>` : ''}</div>
+    </a>`;
   }
 
   function tegn() {
-    knapper($('kjonn'), KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
-    knapper($('storrelser'), STORRELSER.map((s) => [s, String(s)]), (v) => valg.str.includes(v),
+    knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
+    knapper($('storrelser'), 'lapp', STORRELSER.map((s) => [s, String(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
-    knapper($('bredde'), BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
+    knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
 
     const liste = treff();
-    $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.join(' og ')}` : 'Laveste priser';
-    $('antall').textContent = `${liste.length} modeller · størst besparelse først`;
-    const grid = $('grid'); grid.innerHTML = '';
-    if (!liste.length) {
-      grid.innerHTML = '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>';
-    }
-    for (const t of liste) grid.appendChild(kort(t));
+    $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.join(' og ')}` : 'Laveste pris i din størrelse';
+    $('antall').textContent = valg.str.length ? `${liste.length} modeller funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
+    $('grid').innerHTML = liste.length ? liste.map(kort).join('')
+      : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>';
   }
 
-  fetch('tilbud.json').then((r) => r.json()).then((d) => {
-    data = d; $('demo').hidden = !d.demo; tegn();
-  }).catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente tilbudene. Prøv igjen litt senere.</div>'; });
+  fetch('tilbud.json').then((r) => r.json()).then((d) => { data = d; $('demo').hidden = !d.demo; tegn(); })
+    .catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente tilbudene. Prøv igjen litt senere.</div>'; });
   tegn();
-})();
+}
 </script>
 </body>
 </html>

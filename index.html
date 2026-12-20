@@ -5,138 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Løpesko radar – laveste pris på løpesko i din størrelse</title>
 <meta name="description" content="Løpesko radar finner laveste pris på løpesko i norske nettbutikker, bare i din størrelse, sortert etter hvor mange kroner du sparer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F6F7F4; --ink: #14202B; --soft: #4A5662; --line: #DDE2DA;
-    --brand: #0F3D3E; --accent: #D4F36B; --save: #B4461F; --card: #fff;
+    color-scheme: light dark;
+    --bane: #C9432A; --bane-mork: #A63520;
+    --bg: light-dark(#F3F1EC, #121315); --kort: light-dark(#FFFFFF, #1C1E21);
+    --ink: light-dark(#16181D, #F1F0EC); --soft: light-dark(#5B5F66, #A7AAB0); --linje: light-dark(#E2DFD8, #2C2F33);
+    --tall: "Barlow Condensed", "Arial Narrow", sans-serif;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { background: var(--brand); color: #fff; }
-  header .wrap { padding-top: 22px; padding-bottom: 56px; }
-  .logo { font-weight: 900; font-size: 22px; letter-spacing: -.3px; display: flex; align-items: center; gap: 10px; }
-  .logo svg { flex: none; }
-  .badge { display: inline-block; margin-top: 36px; background: var(--accent); color: var(--brand);
-    font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 99px; }
-  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.1; margin: 14px 0 14px; letter-spacing: -.8px; }
-  .lead { font-size: 19px; color: #CFE0DC; max-width: 600px; margin: 0; }
-  section { padding: 44px 0 8px; }
-  h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -.3px; }
-  .demo { margin-top: -36px; background: var(--card); border-radius: 20px; padding: 18px;
-    box-shadow: 0 10px 30px rgba(20,32,43,.10); }
-  .demo .q { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .chip { border: 2px solid var(--line); border-radius: 99px; padding: 5px 13px; font-weight: 700; font-size: 15px; }
-  .chip.on { border-color: var(--brand); background: #E6F0EC; color: var(--brand); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
-  .card { border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
-  .pct { display: inline-block; background: var(--save); color: #fff; font-weight: 800; font-size: 13px;
-    padding: 2px 9px; border-radius: 99px; }
-  .price { font-size: 24px; font-weight: 900; margin-top: 8px; }
-  .price s { font-size: 15px; font-weight: 500; color: var(--soft); margin-left: 6px; }
-  .spar { color: var(--save); font-weight: 800; }
-  .name { margin: 4px 0 6px; font-weight: 600; }
-  .meta { color: var(--soft); font-size: 14px; }
-  .tag { display: inline-block; background: #EEF7D2; color: #3D5200; font-size: 13px; font-weight: 700;
-    border-radius: 6px; padding: 1px 7px; margin-top: 6px; }
-  .note { color: var(--soft); font-size: 14px; margin: 12px 2px 0; }
-  .steps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-  .step { background: var(--card); border-radius: 16px; padding: 16px; }
-  .step b { display: block; font-size: 18px; margin-bottom: 4px; }
-  .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-    background: var(--accent); color: var(--brand); font-weight: 900; margin-bottom: 8px; }
-  .box { background: var(--card); border-radius: 16px; padding: 18px 20px; margin-bottom: 12px; }
-  .box p { margin: 0; color: var(--soft); }
-  .box h3 { margin: 0 0 6px; font-size: 18px; }
-  ul { margin: 0; padding-left: 20px; color: var(--soft); }
-  li { margin: 4px 0; }
-  footer { margin-top: 44px; border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--soft); font-size: 14px; }
-  a { color: var(--brand); font-weight: 700; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Barlow, system-ui, sans-serif; overflow-x: clip; }
+  .inn { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+  .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
+  .bane svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bane .inn { position: relative; padding-top: 18px; padding-bottom: 72px; }
+  .logo { font: 800 26px/1 var(--tall); }
+  .status { display: inline-block; margin-top: 44px; background: #fff; color: var(--bane-mork); font-weight: 600; font-size: 14px; padding: 5px 10px; border-radius: 4px; }
+  h1 { font: 800 clamp(44px, 10vw, 84px)/.98 var(--tall); margin: 14px 0 16px; max-width: 12ch; }
+  .lead { font-size: 19px; max-width: 34em; margin: 0 0 24px; opacity: .95; }
+  .knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #16181D; color: #fff;
+    font: 800 20px/1 var(--tall); text-decoration: none; border-radius: 4px; }
+  .knapp:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* Utdrag av en resultatliste som bildet på forsiden */
+  .liste { margin-top: -44px; position: relative; display: grid; gap: 8px; }
+  .rad { display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 12px; background: var(--kort); border-radius: 6px;
+    padding: 14px 14px 14px 10px; border-left: 5px solid var(--bane); box-shadow: 0 1px 0 var(--linje); }
+  .plass { font: 800 26px/1 var(--tall); color: var(--soft); text-align: center; }
+  .rad .navn { font-weight: 600; }
+  .rad .info { color: var(--soft); font-size: 14px; }
+  .rad .pris { text-align: right; }
+  .rad .pris b { display: block; font: 800 28px/1 var(--tall); }
+  .rad .spar { display: inline-block; margin-top: 6px; background: var(--bane); color: #fff; font: 800 16px/1 var(--tall); padding: 4px 7px; border-radius: 2px; }
+  .note { color: var(--soft); font-size: 14px; margin: 8px 2px 0; }
+
+  section { padding-top: 56px; }
+  h2 { font: 800 clamp(30px, 5vw, 40px)/1.05 var(--tall); margin: 0 0 18px; }
+  .etapper { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .etappe { background: var(--kort); border-radius: 6px; padding: 18px; }
+  .etappe .nr { font: 800 44px/1 var(--tall); color: var(--bane); }
+  .etappe b { display: block; font-size: 19px; margin: 6px 0 4px; }
+  .etappe p, .tekst p, li { color: var(--soft); margin: 0; }
+  .to { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .tekst { background: var(--kort); border-radius: 6px; padding: 18px 20px; }
+  .tekst h3 { margin: 0 0 8px; font-size: 19px; }
+  ul { margin: 0; padding-left: 20px; } li { margin: 5px 0; }
+  footer { margin-top: 64px; border-top: 1px solid var(--linje); padding: 22px 0 44px; color: var(--soft); font-size: 14px; }
+  footer a { color: var(--ink); font-weight: 600; }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="logo">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="#D4F36B" stroke-width="2.5"/>
-        <circle cx="16" cy="16" r="8" fill="none" stroke="#D4F36B" stroke-width="2" opacity=".6"/>
-        <path d="M16 16 L27 9" stroke="#D4F36B" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="16" cy="16" r="2.5" fill="#D4F36B"/>
-      </svg>
-      Løpesko radar
-    </div>
-    <span class="badge">Under utvikling · lansering våren 2027</span>
-    <h1>Laveste pris på løpesko.<br>Bare i din størrelse.</h1>
-    <p class="lead">Løpesko radar ser gjennom norske nettbutikker hver dag og viser løpeskoene som finnes i din størrelse, sortert etter hvor mange kroner du sparer.</p>
+<header class="bane">
+  <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="1.4">
+      <path d="M-10 120 C 160 120, 280 150, 420 250"/><path d="M-10 150 C 160 150, 270 180, 420 285"/>
+      <path d="M-10 180 C 160 180, 260 210, 420 320"/><path d="M-10 210 C 160 210, 250 240, 420 355"/>
+      <path d="M-10 240 C 160 240, 240 270, 420 390"/>
+    </g>
+  </svg>
+  <div class="inn">
+    <div class="logo">Løpesko radar</div>
+    <span class="status">Under utvikling · lansering våren 2027</span>
+    <h1>Riktig løpesko. Riktig størrelse. Laveste pris.</h1>
+    <p class="lead">Vi ser gjennom norske nettbutikker hver dag og rangerer løpeskoene som finnes i din størrelse etter hvor mange kroner du sparer.</p>
+    <a class="knapp" href="sok/">Prøv søket</a>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="demo" aria-label="Eksempel på et søk">
-    <div class="q">
-      <span class="chip on">Herre</span><span class="chip on">43</span><span class="chip on">44</span><span class="chip">Bred passform</span>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <span class="pct">−46 %</span>
-        <div class="price">1 299 kr<s>2 399 kr</s></div>
-        <div class="spar">Spar 1 100 kr</div>
-        <div class="name">Løpesko, demping</div>
-        <div class="meta">Str 42 2/3 · 44 · Butikk A</div>
-        <span class="tag">Lavest på 30 dager</span>
-      </div>
-      <div class="card">
-        <span class="pct">−32 %</span>
-        <div class="price">1 499 kr<s>2 199 kr</s></div>
-        <div class="spar">Spar 700 kr</div>
-        <div class="name">Løpesko, bred passform</div>
-        <div class="meta">Str 44 · Butikk B</div>
-        <span class="tag">Prisen falt</span>
-      </div>
-    </div>
-    <p class="note">Eksempel på hvordan et søk vil se ut. Prisene er ikke ekte. <a href="sok/">Prøv søket med eksempeldata</a>.</p>
+<main class="inn">
+  <div class="liste" aria-label="Eksempel på en resultatliste">
+    <div class="rad"><div class="plass">1</div><div><div class="navn">Dempet løpesko, herre</div><div class="info">Str 44 · Butikk A · lavest på 30 dager</div></div><div class="pris"><b>1 299 kr</b><span class="spar">−1 100 kr</span></div></div>
+    <div class="rad"><div class="plass">2</div><div><div class="navn">Løpesko med bred passform, herre</div><div class="info">Str 44 · Butikk B · prisen falt</div></div><div class="pris"><b>1 499 kr</b><span class="spar">−700 kr</span></div></div>
   </div>
+  <p class="note">Eksempel. Prisene er ikke ekte.</p>
 
   <section>
-    <h2>Slik skal det virke</h2>
-    <div class="steps">
-      <div class="step"><span class="num">1</span><b>Velg størrelsen din</b>Én gang. Ingen konto, størrelsen lagres bare på din egen telefon.</div>
-      <div class="step"><span class="num">2</span><b>Se hvor du sparer mest</b>Løpesko i din størrelse fra flere norske butikker, med prishistorikk så du ser om tilbudet er ekte.</div>
-      <div class="step"><span class="num">3</span><b>Kjøp rett hos butikken</b>Du betaler butikkens egen pris. Kjøp, levering og retur skjer hos dem.</div>
+    <h2>Slik virker det</h2>
+    <div class="etapper">
+      <div class="etappe"><div class="nr">1</div><b>Velg størrelsen din</b><p>Én gang. Ingen konto. Valget lagres bare på din egen telefon.</p></div>
+      <div class="etappe"><div class="nr">2</div><b>Se hvor du sparer mest</b><p>Løpesko i din størrelse fra flere norske butikker, med prishistorikk så du ser om tilbudet er ekte.</p></div>
+      <div class="etappe"><div class="nr">3</div><b>Kjøp rett hos butikken</b><p>Du betaler butikkens egen pris. Kjøp, levering og retur skjer hos dem.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Hvorfor bare løpesko?</h2>
-    <div class="box">
-      <p>Løpere vet hvilken størrelse og passform de trenger, men leter i mange butikker for å finne den på salg. Løpesko radar gjør én ting godt: finner løpeskoen din i riktig størrelse til lavest pris. Med tid kommer passform, bredde og størrelser på tvers av merker.</p>
-    </div>
+    <h2>Bare løpesko, med vilje</h2>
+    <div class="tekst"><p>Løpere vet hvilken størrelse og passform de trenger, men leter i mange butikker for å finne den på salg. Løpesko radar gjør én ting godt: finner løpeskoen din i riktig størrelse til lavest pris. Størrelser fra ulike merker regnes om til samme skala, så 44 betyr 44 uansett merke.</p></div>
   </section>
 
   <section>
     <h2>For butikker</h2>
-    <div class="box">
-      <h3>Vi sender løpere rett til varen hos dere</h3>
-      <ul>
-        <li>Produktdata hentes fra produktfeeds via affiliatenettverk som Adtraction og Awin.</li>
-        <li>Rekkefølgen avgjøres bare av pris og besparelse i kroner. Plassering kan ikke kjøpes.</li>
-        <li>Kjøpet skjer i deres butikk, på deres vilkår.</li>
-        <li>Feil pris, størrelse eller bilde rettes raskt når dere sier fra.</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3>Åpenhet om lenker</h3>
-      <p>Lenkene til butikkene kan være affiliatelenker. Kjøper du noe, kan Løpesko radar få en liten provisjon fra butikken. Det koster deg ingenting, og det påvirker aldri rekkefølgen.</p>
+    <div class="to">
+      <div class="tekst"><h3>Vi sender løpere rett til varen hos dere</h3>
+        <ul>
+          <li>Produktdata hentes fra produktfeeds via affiliatenettverk som Adtraction og Awin.</li>
+          <li>Rekkefølgen avgjøres bare av pris og besparelse i kroner. Plassering kan ikke kjøpes.</li>
+          <li>Kjøpet skjer i deres butikk, på deres vilkår.</li>
+          <li>Feil pris, størrelse eller bilde rettes raskt når dere sier fra.</li>
+        </ul>
+      </div>
+      <div class="tekst"><h3>Åpenhet om lenker</h3>
+        <p>Lenkene til butikkene kan være affiliatelenker. Kjøper du noe, kan Løpesko radar få en liten provisjon fra butikken. Det koster deg ingenting, og det påvirker aldri rekkefølgen.</p>
+      </div>
     </div>
   </section>
 
   <section>
     <h2>Personvern</h2>
-    <div class="box">
-      <p>Ingen konto, ingen informasjonskapsler for sporing og ingen reklame. Størrelsene dine ligger bare i nettleseren din.</p>
-    </div>
+    <div class="tekst"><p>Ingen konto, ingen informasjonskapsler for sporing og ingen reklame. Størrelsene dine ligger bare i nettleseren din.</p></div>
   </section>
 
   <footer>
