@@ -29,9 +29,9 @@
 - «Skoene mine» fra Strava for å følge prisen på favorittmodellene
 
 ## Navn (20. desember 2026)
-- Favoritt: **Skoop** (sko + scoop, uttales «skup»). Arbeidsnavnet «Løpesko radar» byttes før lansering.
+- Favoritt: **Skoop** (sko + scoop, uttales «skup»). Valgt 20. desember 2026, og sidene er oppdatert.
 - skoop.no er registrert av et annet firma og ikke i bruk. Tilbud om kjøp er sendt, venter på svar.
-- Reserve: skoopet.no var ledig hos Domeneshop. skooper.no er lagt i handlekurven (verbet «skooper inn tilbud»).
+- Reserve: skoopet.no var ledig hos Domeneshop. skooper.no er kjøpt (ordre 1204108) (verbet «skooper inn tilbud»).
 
 ## Senere: KI-agenten «Skoop»
 En agent på siden eller i en app som heter Skoop, og som svarer på vanlig språk:

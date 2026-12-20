@@ -1,6 +1,8 @@
-# Løpesko radar (arbeidsnavn)
+# Skoop
 
-Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er et arbeidsnavn, det endelige navnet bestemmes før lansering. Alt innhold og all kommunikasjon er på norsk.
+Tidligere arbeidsnavn: Løpesko radar. Domene: skooper.no (registrert 20. desember 2026). Repoet heter fortsatt lopesko-radar.
+
+Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er Skoop. Alt innhold og all kommunikasjon er på norsk.
 
 ## Arbeidsflyt
 - `npm test` etter hver endring. Ingen avhengigheter, bare Node 22.5 eller nyere.

@@ -37,7 +37,7 @@ export async function hentAlle({ db, butikker = alleButikker, dato = iDag(), log
 async function lesKilde(kilde) {
   if (!kilde) throw new Error('mangler kilde (sjekk miljøvariabelen)');
   if (/^https?:\/\//.test(kilde)) {
-    const svar = await fetch(kilde, { headers: { 'user-agent': 'lopesko-radar/0.1' } });
+    const svar = await fetch(kilde, { headers: { 'user-agent': 'skoop/0.1' } });
     if (!svar.ok) throw new Error(`HTTP ${svar.status}`);
     return svar.text();
   }

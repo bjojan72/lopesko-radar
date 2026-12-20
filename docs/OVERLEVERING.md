@@ -23,7 +23,7 @@ Det vi lærte av Ånden:
   forbudt å bruke dataene i KI modeller). Merke og modell fra Strava kan brukes til å følge prisen
   på favorittskoene.
 - Prosjektet holdes helt atskilt fra Leave Only Bubbles og Idétanken.
-- «Løpesko radar» er et arbeidsnavn.
+- Navnet er Skoop (tidligere arbeidsnavn «Løpesko radar»). Domene: skooper.no.
 
 ## Status
 - Fase 1 motor ferdig med eksempeldata og 11 grønne tester (se README).

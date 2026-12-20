@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Søk · Løpesko radar</title>
+<title>Søk · Skoop</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +87,7 @@
     </g>
   </svg>
   <div class="inn">
-    <div class="topplinje"><a class="logo" href="../">Løpesko radar</a><span class="demo" id="demo" hidden>Eksempeldata</span></div>
+    <div class="topplinje"><a class="logo" href="../">Skoop</a><span class="demo" id="demo" hidden>Eksempeldata</span></div>
     <h1 id="tittel">Laveste pris i din størrelse</h1>
     <p id="antall">Velg størrelse, så rangerer vi etter kroner spart.</p>
   </div>
@@ -107,14 +107,16 @@
   <div class="grid" id="grid"></div>
 
   <footer>
-    Lenkene kan være affiliatelenker. Kjøper du noe, kan Løpesko radar få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.
+    Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.
     Valgene dine lagres bare i denne nettleseren.
   </footer>
 </main>
 
 <script>
 {
-  const LAGRING = 'lopesko-radar:valg';
+  const LAGRING = 'skoop:valg';
+  // Tidligere navn: valg lagret under det gamle navnet flyttes over.
+  try { const gammel = localStorage.getItem('lopesko-radar:valg'); if (gammel && !localStorage.getItem(LAGRING)) localStorage.setItem(LAGRING, gammel); } catch {}
   const KJONN = [['herre', 'Herre'], ['dame', 'Dame']];
   const STORRELSER = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
   const BREDDE = [['', 'Alle'], ['normal', 'Normal'], ['bred', 'Bred']];

@@ -1,4 +1,6 @@
-# Løpesko radar (arbeidsnavn)
+# Skoop
+
+Tidligere arbeidsnavn: Løpesko radar. Domene: skooper.no.
 
 Finner laveste pris på løpesko i din størrelse i norske nettbutikker, sortert etter hvor mange kroner du sparer.
 
