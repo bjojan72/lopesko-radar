@@ -1,4 +1,4 @@
-# Løpesko radar
+# Løpesko radar (arbeidsnavn)
 
 Finner laveste pris på løpesko i din størrelse i norske nettbutikker, sortert etter hvor mange kroner du sparer.
 
