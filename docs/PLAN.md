@@ -24,4 +24,5 @@
 - Mål klikk videre til butikk
 
 ## Senere
+- Idé: kosttilskudd og sportsernæring for løpere (MM Sports NO har feed). Ikke før løpeskoene virker.
 - «Skoene mine» fra Strava for å følge prisen på favorittmodellene
