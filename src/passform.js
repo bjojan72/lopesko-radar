@@ -46,7 +46,7 @@ const HALV_MM = 4.2;
 /** Fotlengden størrelsen er laget for, eller null hvis vi mangler merkets tabell. */
 export function fotlengde(merke, eu, kjonn) {
   const m = FOTLENGDE[merke?.toLowerCase()];
-  if (!m || m.ikkeIOmregner) return null;
+  if (!m) return null;
   if (kjonn === 'dame' && m?.bareHerre) return null; // gjetter ikke dame fra herretabell
   const tabell = (kjonn === 'dame' && m?.dame) || m?.mm;
   if (!tabell) return null;
@@ -71,13 +71,15 @@ export function modellAvvik(merke, modell = '', kjonn) {
 export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
   const fot = minSko?.fotMm ?? fotlengde(minSko?.merke, minSko?.str, kjonn);
   const tabell = FOTLENGDE[malMerke?.toLowerCase()];
-  if (fot == null || !tabell || tabell.ikkeIOmregner || (kjonn === 'dame' && tabell.bareHerre)) return null;
+  if (fot == null || !tabell || (kjonn === 'dame' && tabell.bareHerre)) return null;
   const halve = (minSko.passform === 'liten' ? 1 : minSko.passform === 'stor' ? -1 : 0)
     - modellAvvik(minSko.merke, minSko.modell, kjonn) + modellAvvik(malMerke, modell, kjonn);
   const mal = fot + halve * HALV_MM;
   const [eu, mm] = Object.entries((kjonn === 'dame' && tabell.dame) || tabell.mm).map(([k, v]) => [Number(k), v])
     .reduce((best, x) => (Math.abs(x[1] - mal) < Math.abs(best[1] - mal) - 0.01 ? x : best));
-  return { eu: Math.round(eu * 100) / 100, mm, kilde: tabell.kilde };
+  // Anslag når enten skoen brukeren har eller merket det regnes til mangler offisiell fotlengde.
+  const anslag = Boolean(tabell.anslag || (minSko?.fotMm == null && FOTLENGDE[minSko?.merke?.toLowerCase()]?.anslag));
+  return { eu: Math.round(eu * 100) / 100, mm, kilde: tabell.kilde, anslag };
 }
 
 /** Nærmeste størrelse i et merke for en målt fotlengde i millimeter. */
@@ -86,7 +88,10 @@ export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
   return storrelseIMerke({ fotMm: mm, passform: 'passe' }, malMerke, { modell, kjonn });
 }
 
-export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).filter((m) => !FOTLENGDE[m].ikkeIOmregner);
+export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
+
+/** Visningsnavn for merkene i omregneren. */
+export const MERKENAVN = { adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', 'new balance': 'New Balance', nike: 'Nike' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {

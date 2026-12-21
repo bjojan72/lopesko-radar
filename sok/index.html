@@ -177,7 +177,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, visEu, breddeForFot } from '../src/passform.js';
+import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -240,16 +240,17 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   function dinStr(t) {
     if (!valg.minSko && !valg.fotCm) return '';
     const merke = String(t.merke ?? '').toLowerCase();
-    let eu = null;
+    let eu = null, ca = '';
     if (MERKER_MED_TABELL.includes(merke)) {
       const r = valg.fotCm ? storrelseForFot(valg.fotCm * 10, merke, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, merke, { kjonn: valg.kjonn });
       eu = r?.eu ?? null;
+      if (r?.anslag) ca = 'ca. ';
     }
     const a = valg.minSko && anbefaling(valg.minSko);
     const str = eu != null ? visEu(eu) : a ? visStr(a.str) : null;
     if (str == null) return '';
     const bred = a?.bredde === 'bred' ? (t.bredde === 'bred' ? '' : ' · se etter Wide-utgave') : '';
-    return `<div class="dinstr">Din størrelse her: <b>${esc(str)}</b>${esc(bred)}</div>`;
+    return `<div class="dinstr">Din størrelse her: <b>${eu != null ? ca : ''}${esc(str)}</b>${esc(bred)}</div>`;
   }
 
   function kort(t, i) {
@@ -339,7 +340,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     $('ms-svar').textContent = a
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren. Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.`
       : '';
-    const navn = (m) => ({ adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
+    const navn = (m) => MERKENAVN[m] ?? m;
     const fotMm = valg.fotCm ? valg.fotCm * 10 : null;
     const rader = (fotMm || valg.minSko) && MERKER_MED_TABELL
       .map((m) => [m, fotMm ? storrelseForFot(fotMm, m, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })])
@@ -354,9 +355,9 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     $('ms-merker').innerHTML = rader?.length
       ? `<table><caption class="lbl" style="text-align:left">Din størrelse i andre merker</caption>
          <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th>${visBredde ? '<th>Bredde</th>' : ''}</tr>
-         ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td>${visBredde ? `<td>${esc(bredde(m, r) || 'Mangler tabell')}</td>` : ''}</tr>`).join('')}</table>
-         <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller. Flere merker kommer.</p>`
-      : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig offisielle tabeller for adidas, Hoka og Nike. Flere merker kommer.</p>' : '');
+         ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td>${visBredde ? `<td>${esc(bredde(m, r) || 'Mangler tabell')}</td>` : ''}</tr>`).join('')}</table>
+         <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller.${rader.some(([, r]) => r.anslag) ? ' «ca.» er et anslag: Asics og New Balance oppgir ikke fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.' : ''} Flere merker kommer.</p>`
+      : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig tabeller for adidas, Asics, Hoka, New Balance og Nike. Flere merker kommer.</p>' : '');
   }
   function bruk() {
     if (!ms.passform) return;

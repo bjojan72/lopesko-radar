@@ -191,7 +191,7 @@
   <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
 <script type="module">
-import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, visEu } from './src/passform.js';
+import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -201,7 +201,7 @@ const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Bal
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
 const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', ...(valg.minSko || {}) };
 if (valg.kjonn) p.kjonn = valg.kjonn;
-const NAVN = { adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', nike: 'Nike' };
+const NAVN = MERKENAVN;
 
 function knapper(el, liste, aktiv, velg) {
   el.innerHTML = liste.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${aktiv(v)}">${esc(t)}</button>`).join('');
@@ -218,12 +218,14 @@ function tegn() {
   if (!a) {
     $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
   } else {
-    const andre = MERKER_MED_TABELL
+    const treff = MERKER_MED_TABELL
       .map((m) => [m, storrelseIMerke({ merke: p.merke, str: p.str, passform: p.passform }, m, { kjonn: p.kjonn })])
-      .filter(([m, r]) => r && m !== p.merke.toLowerCase())
-      .map(([m, r]) => `${esc(NAVN[m] || m)} ${esc(visEu(r.eu))}`);
+      .filter(([m, r]) => r && m !== p.merke.toLowerCase());
+    const andre = treff.map(([m, r]) => `${esc(NAVN[m] || m)} ${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}`);
+    const anslag = treff.some(([, r]) => r.anslag);
     $('p-svar').innerHTML = `<div>Din størrelse: <span class="str">${esc(visStr(a.str))}</span>${a.bredde ? ' <b>· bred passform</b>' : ''}</div>`
       + (andre.length ? `<p class="merker">I andre merker: ${andre.join(' · ')}</p>` : '')
+      + (anslag ? '<p class="merker" style="font-size:13px">«ca.» er et anslag. Asics og New Balance oppgir ikke fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.</p>' : '')
       + '<p class="merker" style="font-size:13px">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>';
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');

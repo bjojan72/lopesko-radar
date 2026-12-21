@@ -96,15 +96,24 @@ test('adidas: offisiell fotlengde, EU 44 er laget for 27,1 cm', async () => {
   assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'adidas').eu, 44);
 });
 
-test('Asics holdes utenfor omregneren fordi CM ser ut til å være skolengde', async () => {
-  const { fotlengde, storrelseIMerke, MERKER_MED_TABELL } = await import('../src/passform.js');
-  assert.equal(MERKER_MED_TABELL.includes('asics'), false);
-  assert.equal(fotlengde('asics', 43.5), null);
-  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'asics'), null);
+test('Asics: anslag fra US-størrelsen, ikke fra CM-kolonnen', async () => {
+  const { fotlengde, storrelseIMerke } = await import('../src/passform.js');
+  // Asics 43,5 er US 9,5, som etter Brannock er laget for 26,7 cm (CM-kolonnen sier 27,5).
+  assert.equal(fotlengde('asics', 43.5), 266.7);
+  const adidas = storrelseIMerke({ merke: 'Asics', str: 43.5, passform: 'passe' }, 'adidas');
+  assert.ok(Math.abs(adidas.eu - (43 + 1 / 3)) < 0.01); // ikke 44 2/3, som CM mot heel-toe ville gitt
+  assert.equal(adidas.anslag, true);
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'asics').anslag, true);
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'adidas').anslag, false);
+  // Ingen dametabell for Asics ennå, så vi gjetter ikke.
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 40, passform: 'passe' }, 'asics', { kjonn: 'dame' }), null);
 });
 
-test('New Balance lagres, men er utenfor omregneren', async () => {
-  const { MERKER_MED_TABELL, fotlengde } = await import('../src/passform.js');
-  assert.equal(MERKER_MED_TABELL.includes('new balance'), false);
-  assert.equal(fotlengde('New Balance', 44), null);
+test('New Balance: anslag fra US-størrelsen for herre og dame', async () => {
+  const { fotlengde, storrelseIMerke } = await import('../src/passform.js');
+  assert.equal(fotlengde('New Balance', 42.5), 262.5); // US 9
+  assert.equal(fotlengde('New Balance', 40, 'dame'), 245.5); // dame US 8,5 = herre US 7
+  const r = storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'new balance');
+  assert.equal(r.eu, 44); // Hoka 44 er 272 mm, New Balance US 10 er 270,9 mm
+  assert.equal(r.anslag, true);
 });

@@ -2,17 +2,26 @@
 // Bare offisielle tall. Tredjepartstabeller spriker med opptil 1 cm og brukes ikke.
 // Brukes av størrelsesomregneren i src/passform.js.
 
+import { STORRELSESTABELLER } from './storrelsestabeller.js';
+
+// Anslått fotlengde for merker som ikke oppgir den selv. Amerikanske størrelser bygger på Brannock-standarden:
+// herre US = 3 × fotlengde i tommer − 22. Formelen treffer de offisielle fotlengdene til Nike, adidas og Hoka
+// innenfor 1,5 mm (US 9: 26,25 cm mot 26,2, 26,3 og 26,4). `dameTillegg` er hvor mye dame-US ligger over herre-US
+// hos merket (1,5 hos New Balance). Resultatet er et anslag og merkes slik i omregneren.
+function fraUs(tilEu, dameTillegg) {
+  return Object.fromEntries(Object.entries(tilEu)
+    .map(([us, eu]) => [eu, Math.round(((Number(us) - dameTillegg + 22) / 3) * 254) / 10]));
+}
+
 export const FOTLENGDE = {
   'new balance': {
-    // Kilde: newbalance.com «Size & Width Guide», «Length (cm)», sjekket 21.12.2026.
-    // Lengden følger den japanske størrelsesskalaen (US 9 = 27 cm), slik Asics gjør, og ligger 6–8 mm over
-    // fotlengden hos Hoka, Nike og adidas. Lagres, men holdes utenfor omregneren som Asics.
-    kilde: 'New Balance sin offisielle størrelsestabell',
-    ikkeIOmregner: true,
-    mm: {
-      36: 220, 37: 225, 37.5: 230, 38: 235, 38.5: 240, 39.5: 245, 40: 250, 40.5: 255, 41.5: 260, 42: 265,
-      42.5: 270, 43: 275, 44: 280, 44.5: 285, 45: 290, 45.5: 295, 46.5: 300, 47: 305, 47.5: 310, 48.5: 315, 49: 320,
-    },
+    // New Balance oppgir bare «Length (cm)», som er den japanske størrelsen (US 9 = 27 cm) med tåplass bakt inn,
+    // ikke foten skoen er laget for. Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs).
+    // Kilde for US og EU: newbalance.com «Size & Width Guide», sjekket 21.12.2026.
+    kilde: 'New Balance sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    mm: fraUs(STORRELSESTABELLER['new balance'].tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER['new balance'].tilEuDame, 1.5),
     // Fotbredde i mm for Standard D, Wide 2E og X-Wide 4E, herre. Samme kilde, «Find your width».
     bredde: {
       38.5: [97, 101, 104], 39.5: [98, 102, 105], 40: [99, 103, 106], 40.5: [100, 104, 107], 41.5: [101, 105, 108],
@@ -22,19 +31,14 @@ export const FOTLENGDE = {
     },
   },
   asics: {
-    // Kilde: asics.com «ASICS Size Guide», Men's Shoes Size Chart, kolonnen CM. Sjekket 21.12.2026.
-    // Asics ber kunden måle foten fra hæl til tå og sammenligne målet med denne tabellen,
-    // Men andre kilder sier at man skal legge 1–1,5 cm til fotmålet før man leser tabellen,
-    // og da er CM skolengde, ikke fotlengde. Gir over en størrelse for mye mot Hoka og adidas.
-    // Holdes derfor utenfor omregneren (ikkeIOmregner) til «Passet skoen?»-data viser hvordan den slår ut.
-    kilde: 'Asics sin offisielle størrelsestabell',
+    // Asics oppgir bare kolonnen CM, som er den japanske størrelsen (US 9 = 27 cm). Asics Australia ber kunden
+    // legge 1–1,5 cm til fotmålet før tabellen leses, så CM er ikke fotlengden. Fotlengden er derfor et ANSLAG
+    // fra merkets egen US-størrelse (se fraUs). Asics sin egen regel gir en fot som er 2–7 mm kortere enn anslaget.
+    // Kilde for US og EU: asics.com «ASICS Size Guide», Men's Shoes Size Chart, sjekket 21.12.2026.
+    kilde: 'Asics sin US-størrelse og Brannock-standarden',
+    anslag: true,
     bareHerre: true,
-    ikkeIOmregner: true,
-    mm: {
-      36: 225, 37: 230, 37.5: 235, 38: 240, 39: 245, 39.5: 250, 40: 252.5, 40.5: 255, 41.5: 260, 42: 265,
-      42.5: 270, 43.5: 275, 44: 280, 44.5: 282.5, 45: 285, 46: 290, 46.5: 295, 47: 300, 48: 305,
-      48.5: 307.5, 49: 310, 49.5: 315, 50.5: 320,
-    },
+    mm: fraUs(STORRELSESTABELLER.asics.tilEu, 0),
   },
   adidas: {
     // Kilde: adidas.com «Size Guide», Men's and women's adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
@@ -89,10 +93,6 @@ export const FOTLENGDE = {
     },
   },
 };
-
-// Asics er ikke med ennå. Tabellen deres har en CM-kolonne (US 9 = 27 cm), men det ser ut til å være
-// den japanske skostørrelsen og ikke fotlengden: Nike har samme tall (US 9 = 27) og skriver at det
-// ikke er fotlengden. Hokas fotlengde for US 9 er 26,4 cm. Avklares før Asics legges inn.
 
 // Modeller som er kortere eller lengre enn merkets vanlige størrelse, i halve størrelser.
 // Positivt tall: modellen er kort, gå opp. Gjelder modellnavn som inneholder teksten.
