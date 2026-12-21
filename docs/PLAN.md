@@ -60,3 +60,9 @@ Brukeren velger merke, modell, størrelse og en terskel («under 1 200 kr»), og
 - Krav: dobbel bekreftelse av e-post, avmeldingslenke i hver e-post, personvernerklæring på siden, sletting av varsler som er avmeldt.
 - Varselet lenker rett til butikken med sporingslenke, så varsler er også den beste kilden til provisjon.
 - Forutsetning: modellsidene, slik at «merke + modell» er en fast identitet på tvers av butikker.
+
+## Butikkvalg og kundetilfredshet (21. desember 2026)
+
+- [x] Fem billigste butikker per sko kan foldes ut i søket, med pris med eller uten frakt.
+- [x] «Skjul» på en butikk fjerner den fra alle treff. Huskes bare i nettleseren.
+- Senere, etter lansering og med trafikk: søke Trustpilot om tilgang og vise TrustScore per butikk. To veier: Data Solutions (Display API, venteliste, pris avtales) eller Syndication Partner Program for sammenligningstjenester. Krever at scoren vises etter Trustpilots regler med lenke tilbake. Ikke hente data fra Trustpilot-sidene uten avtale.

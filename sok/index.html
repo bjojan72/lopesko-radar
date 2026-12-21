@@ -85,6 +85,11 @@
   .flere li > span { display: flex; flex-direction: column; }
   .flere .liten { color: var(--soft); font-size: 13px; }
   .kjop { white-space: nowrap; font: 800 17px/1 var(--tall); text-decoration: none; background: var(--ink); color: var(--kort); padding: 8px 10px; border-radius: 3px; }
+  .knapper { display: flex; align-items: center; gap: 8px; }
+  .skjul { background: none; border: 0; color: var(--soft); font: 600 13px/1 Barlow, sans-serif; cursor: pointer; padding: 8px 4px; text-decoration: underline; }
+  .skjulte { color: var(--soft); font-size: 14px; margin: -4px 2px 10px; }
+  .skjulte:empty { display: none; }
+  .skjulte button { background: none; border: 0; padding: 0; color: var(--bane); font: 600 14px/1.4 Barlow, sans-serif; cursor: pointer; text-decoration: underline; }
   .tom { background: var(--kort); border-radius: 6px; padding: 22px; color: var(--soft); grid-column: 1 / -1; }
   footer { color: var(--soft); font-size: 13px; padding: 0 2px 40px; max-width: 70ch; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -118,6 +123,7 @@
   </section>
 
   <div class="resultat"><h2 id="overskrift">Resultatliste</h2><span>Størst besparelse øverst</span></div>
+  <p class="skjulte" id="skjulte" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 
   <footer>
@@ -139,7 +145,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let valg = { kjonn: 'herre', str: [], bredde: '', frakt: false };
+  let valg = { kjonn: 'herre', str: [], bredde: '', frakt: false, skjult: [] };
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
   let data = { tilbud: [] };
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
@@ -155,7 +161,7 @@
 
   // De billigste butikkene for skoen i valgte størrelser, så man kan velge butikk selv.
   function butikkliste(t) {
-    return (t.butikker ?? []).map((b) => {
+    return (t.butikker ?? []).filter((b) => !valg.skjult.includes(b.navn)).map((b) => {
       const str = valg.str.length ? b.str.filter((s) => passer(s.eu)) : b.str;
       if (!str.length) return null;
       const best = str.reduce((a, c) => (sum(c) < sum(a) ? c : a));
@@ -175,6 +181,7 @@
         const str = valg.str.length ? t.str.filter((s) => passer(s.eu)) : t.str;
         if (!str.length) return null;
         const liste = butikkliste(t);
+        if (t.butikker && !liste.length) return null; // alle butikkene som har skoen er skjult
         const best = liste[0] ?? { ...str.reduce((a, c) => (sum(c) < sum(a) ? c : a)), navn: t.butikk };
         best.total ??= sum(best);
         return { ...t, str, liste, pris: best.pris, forpris: best.forpris ?? t.forpris, frakt: best.frakt, total: best.total,
@@ -197,10 +204,11 @@
       </div>
       ${(() => {
         const liste = t.liste;
-        if (liste.length < 2) return '';
-        return `<details class="flere"><summary>Se de ${liste.length} billigste butikkene</summary><ol>${liste.map((b) => `
+        if (liste.length < 1 || (liste.length < 2 && !t.butikker?.length)) return '';
+        return `<details class="flere"><summary>${liste.length > 1 ? `Se de ${liste.length} billigste butikkene` : 'Se butikken'}</summary><ol>${liste.map((b) => `
           <li><span><b>${esc(b.navn)}</b><span class="liten">Str. ${b.str.map((s) => esc(s.t)).join(', ')}${valg.frakt ? ` · ${fraktTekst(b.frakt)}` : ''}</span></span>
-            <a class="kjop" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">${kr(b.total)} ›</a></li>`).join('')}</ol></details>`;
+            <span class="knapper"><button type="button" class="skjul" data-butikk="${esc(b.navn)}" aria-label="Skjul ${esc(b.navn)}">Skjul</button>
+            <a class="kjop" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">${kr(b.total)} ›</a></span></li>`).join('')}</ol></details>`;
       })()}
       <a class="pris" href="${esc(t.lenke)}" target="_blank" rel="noopener sponsored" aria-label="Til ${esc(t.butikk)}"><b>${kr(t.total)}</b>${valg.frakt ? `<span class="frakt">${fraktTekst(t.frakt)}</span>` : ''}${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s><span class="spar">−${kr(t.spart)}</span>` : ''}<span class="tilbutikk">Til butikk ›</span></a>
     </div>`;
@@ -216,9 +224,20 @@
     const liste = treff();
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.join(' og ')}` : 'Laveste pris i din størrelse';
     $('antall').textContent = valg.str.length ? `${liste.length} modeller funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
+    $('skjulte').innerHTML = valg.skjult.length
+      ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
+    if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
     $('grid').innerHTML = liste.length ? liste.map(kort).join('')
       : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>';
   }
+
+  // «Skjul» på en butikk gjelder alle skoene, og huskes i denne nettleseren.
+  $('grid').addEventListener('click', (e) => {
+    const knapp = e.target.closest('button.skjul');
+    if (!knapp) return;
+    valg.skjult = [...new Set([...valg.skjult, knapp.dataset.butikk])];
+    lagre(); tegn();
+  });
 
   fetch('tilbud.json').then((r) => r.json()).then((d) => { data = d; $('demo').hidden = !d.demo; tegn(); })
     .catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente tilbudene. Prøv igjen litt senere.</div>'; });
