@@ -78,3 +78,12 @@ test('målt fotlengde gir størrelse i hvert merke', () => {
   assert.equal(storrelseForFot(272, 'Nike').eu, 44);
   assert.equal(storrelseForFot(50, 'Hoka'), null);
 });
+
+import { breddeForFot } from '../src/passform.js';
+test('fotbredde gir riktig bredde hos Hoka', () => {
+  assert.equal(breddeForFot('Hoka', 44, 102).bredde, 'normal');
+  assert.equal(breddeForFot('Hoka', 44, 108).bredde, 'bred');
+  assert.equal(breddeForFot('Hoka', 44, 112).bredde, 'ekstra bred');
+  assert.equal(breddeForFot('Hoka', 40, 99, 'dame').bredde, 'bred');
+  assert.equal(breddeForFot('Nike', 44, 108), null);
+});

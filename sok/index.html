@@ -104,7 +104,8 @@
   .minsko .svar:empty { display: none; }
   .minsko table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
   .minsko th, .minsko td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--linje); }
-  .minsko td.str { font: 800 20px/1 var(--tall); }
+  .minsko td { vertical-align: middle; }
+  .minsko td.str { font-family: var(--tall); font-weight: 800; font-size: 20px; }
   .minsko .kilde { color: var(--soft); font-size: 13px; margin: 8px 0 0; }
 </style>
 </head>
@@ -134,7 +135,8 @@
     <div class="lbl">Hvordan passer de?</div>
     <div class="rad" id="ms-passform"></div>
     <p class="svar" id="ms-svar" aria-live="polite"></p>
-    <div class="felt"><label>Eller skriv inn fotlengden din (cm)<input id="ms-fot" type="number" inputmode="decimal" step="0.1" min="18" max="34" placeholder="for eksempel 27,2"></label></div>
+    <div class="felt"><label>Eller skriv inn fotlengden din (cm)<input id="ms-fot" type="number" inputmode="decimal" step="0.1" min="18" max="34" placeholder="for eksempel 27,2"></label>
+      <label>Fotbredde (cm), valgfritt<input id="ms-bredde" type="number" inputmode="decimal" step="0.1" min="7" max="14" placeholder="for eksempel 10,8"></label></div>
     <p class="kilde"><a href="../guide/mal-foten/">Slik måler du foten</a></p>
     <div id="ms-merker"></div>
   </details>
@@ -161,7 +163,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, visEu } from '../src/passform.js';
+import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, visEu, breddeForFot } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -291,10 +293,16 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
       .map((m) => [m, fotMm ? storrelseForFot(fotMm, m, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })])
       .filter(([, r]) => r);
     if (valg.fotCm && document.activeElement !== $('ms-fot')) $('ms-fot').value = valg.fotCm;
+    if (valg.breddeCm && document.activeElement !== $('ms-bredde')) $('ms-bredde').value = valg.breddeCm;
+    const bredde = (m, r) => {
+      const b = valg.breddeCm && breddeForFot(m, r.eu, valg.breddeCm * 10, valg.kjonn);
+      return b ? b.bredde[0].toUpperCase() + b.bredde.slice(1) : '';
+    };
+    const visBredde = rader?.some(([m, r]) => bredde(m, r));
     $('ms-merker').innerHTML = rader?.length
       ? `<table><caption class="lbl" style="text-align:left">Din størrelse i andre merker</caption>
-         <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th></tr>
-         ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td></tr>`).join('')}</table>
+         <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th>${visBredde ? '<th>Bredde</th>' : ''}</tr>
+         ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td>${visBredde ? `<td>${esc(bredde(m, r) || 'Mangler tabell')}</td>` : ''}</tr>`).join('')}</table>
          <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller. Flere merker kommer.</p>`
       : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig offisielle tabeller for Hoka og Nike. Flere merker kommer.</p>' : '');
   }
@@ -308,6 +316,10 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   $('ms-fot').oninput = (e) => {
     const cm = Number(String(e.target.value).replace(',', '.'));
     valg.fotCm = cm >= 18 && cm <= 34 ? cm : null; lagre(); tegnMinSko();
+  };
+  $('ms-bredde').oninput = (e) => {
+    const cm = Number(String(e.target.value).replace(',', '.'));
+    valg.breddeCm = cm >= 7 && cm <= 14 ? cm : null; lagre(); tegnMinSko();
   };
   $('ms-merke').onchange = (e) => { ms.merke = e.target.value; if (ms.passform) { bruk(); lagre(); tegn(); } };
   $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); if (ms.passform) { bruk(); lagre(); tegn(); } };

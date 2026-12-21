@@ -93,3 +93,21 @@ export function visEu(n) {
   if (Math.abs(rest - 2 / 3) < 0.02) return `${hel} 2/3`;
   return visStr(Math.round(n * 2) / 2);
 }
+
+const BREDDENAVN = ['normal', 'bred', 'ekstra bred'];
+
+/**
+ * Hvilken bredde hos merket som passer en målt fotbredde, for en gitt EU-størrelse.
+ * Velger bredden som ligger nærmest, og den bredeste ved likt. Null når merket mangler tabell.
+ */
+export function breddeForFot(merke, eu, breddeMm, kjonn) {
+  const m = FOTLENGDE[merke?.toLowerCase()];
+  const tabell = (kjonn === 'dame' && m?.breddeDame) || m?.bredde;
+  if (!tabell || !Number.isFinite(breddeMm)) return null;
+  const [n, rad] = Object.entries(tabell).map(([k, v]) => [Number(k), v])
+    .reduce((best, x) => (Math.abs(x[0] - eu) < Math.abs(best[0] - eu) ? x : best));
+  if (Math.abs(n - eu) > 0.34) return null;
+  let valgt = 0;
+  rad.forEach((mm, i) => { if (Math.abs(mm - breddeMm) <= Math.abs(rad[valgt] - breddeMm)) valgt = i; });
+  return { bredde: BREDDENAVN[valgt], mm: rad[valgt] };
+}
