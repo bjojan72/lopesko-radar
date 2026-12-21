@@ -3,6 +3,17 @@
 // Brukes av størrelsesomregneren i src/passform.js.
 
 export const FOTLENGDE = {
+  adidas: {
+    // Kilde: adidas.com «Size Guide», Men's and women's adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
+    // Samme tabell for herre og dame. JP-raden er skostørrelse, ikke fotlengde, og brukes ikke.
+    kilde: 'adidas sin offisielle størrelsestabell',
+    mm: {
+      36: 221, [36 + 2 / 3]: 225, [37 + 1 / 3]: 229, 38: 233, [38 + 2 / 3]: 238, [39 + 1 / 3]: 242, 40: 246,
+      [40 + 2 / 3]: 250, [41 + 1 / 3]: 255, 42: 259, [42 + 2 / 3]: 263, [43 + 1 / 3]: 267, 44: 271, [44 + 2 / 3]: 276,
+      [45 + 1 / 3]: 280, 46: 284, [46 + 2 / 3]: 288, [47 + 1 / 3]: 293, 48: 297, [48 + 2 / 3]: 301, [49 + 1 / 3]: 305,
+      50: 310, [50 + 2 / 3]: 314,
+    },
+  },
   nike: {
     // Kilde: nike.com/size-fit/mens-footwear, «Foot Length (in)», omregnet til mm. Sjekket 21.12.2026.
     // Nike skriver selv at CM-tallet på esken ikke er fotlengden.

@@ -102,6 +102,15 @@
   .minsko select { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 4px; padding: 0 10px; min-width: 130px; }
   .minsko .svar { margin: 10px 0 0; font-weight: 600; }
   .minsko .svar:empty { display: none; }
+  .profil { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #16181D; color: #fff; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; }
+  .profil[hidden] { display: none; }
+  .profil .lbl2 { font-size: 13px; opacity: .75; }
+  .profil b { font: 800 22px/1.1 var(--tall); display: block; }
+  .profil button { min-height: 40px; padding: 0 14px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 4px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; }
+  .minsko.start { border-left-color: #16181D; }
+  .minsko.start summary { font: 800 22px/1.15 var(--tall); }
+  .dinstr { margin-top: 6px; font-size: 14px; color: var(--ink); }
+  .dinstr b { font: 800 17px/1 var(--tall); }
   .minsko table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
   .minsko th, .minsko td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--linje); }
   .minsko td { vertical-align: middle; }
@@ -126,8 +135,12 @@
 </header>
 
 <main class="inn2">
+  <div class="profil" id="profil" hidden aria-live="polite">
+    <div><span class="lbl2">Din fot</span><b id="profil-tekst"></b><span class="lbl2" id="profil-sko"></span></div>
+    <button type="button" id="profil-endre">Endre</button>
+  </div>
   <details class="minsko" id="minsko">
-    <summary>Finn størrelsen din ut fra løpesko du har</summary>
+    <summary id="ms-tittel">Finn størrelsen din ut fra løpesko du har</summary>
     <p class="hjelp">Fortell oss om et par du løper i nå. Da regner vi ut hvilken størrelse og passform du bør se etter.</p>
     <div class="felt">
       <label>Merke<select id="ms-merke"></select></label>
@@ -223,6 +236,22 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
       .sort((a, b) => b.spart - a.spart || a.total - b.total);
   }
 
+  // «Din størrelse her»: fra merkets egen tabell når vi har den, ellers anbefalingen.
+  function dinStr(t) {
+    if (!valg.minSko && !valg.fotCm) return '';
+    const merke = String(t.merke ?? '').toLowerCase();
+    let eu = null;
+    if (MERKER_MED_TABELL.includes(merke)) {
+      const r = valg.fotCm ? storrelseForFot(valg.fotCm * 10, merke, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, merke, { kjonn: valg.kjonn });
+      eu = r?.eu ?? null;
+    }
+    const a = valg.minSko && anbefaling(valg.minSko);
+    const str = eu != null ? visEu(eu) : a ? visStr(a.str) : null;
+    if (str == null) return '';
+    const bred = a?.bredde === 'bred' ? (t.bredde === 'bred' ? '' : ' · se etter Wide-utgave') : '';
+    return `<div class="dinstr">Din størrelse her: <b>${esc(str)}</b>${esc(bred)}</div>`;
+  }
+
   function kort(t, i) {
     const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform'].filter(Boolean);
     const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
@@ -232,6 +261,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
         <a class="modell" href="../sko/${encodeURIComponent(t.side)}/">${esc(t.tittel)}</a>
         <div class="butikk">${esc(t.butikk)}${pct ? ` · ${pct} % rabatt` : ''}${t.antallButikker > 1 ? ` · <a href="../sko/${encodeURIComponent(t.side)}/">${t.antallButikker} butikker</a>` : ''}</div>
         <div class="str">${t.str.map((s) => `<span>${esc(s.t)}</span>`).join('')}</div>
+        ${dinStr(t)}
         ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}
       </div>
       ${(() => {
@@ -246,8 +276,24 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     </div>`;
   }
 
+  function tegnProfil() {
+    const a = valg.minSko && anbefaling(valg.minSko);
+    const har = Boolean(a || valg.fotCm);
+    $('profil').hidden = !har;
+    $('minsko').classList.toggle('start', !har);
+    $('ms-tittel').textContent = har ? 'Endre skoen din eller fotmålet' : 'Start her: hvilken løpesko bruker du nå?';
+    if (!har) { if (!tegnProfil.apnet) { $('minsko').open = true; tegnProfil.apnet = true; } return; }
+    const pf = valg.minSko && PASSFORM.find(([v]) => v === valg.minSko.passform)?.[1];
+    $('profil-tekst').textContent = a
+      ? `Størrelse ${visStr(a.str)}${a.bredde ? ' · bred passform' : ''}`
+      : `Fotlengde ${String(valg.fotCm).replace('.', ',')} cm`;
+    $('profil-sko').textContent = valg.minSko?.merke && valg.minSko.merke !== 'annet'
+      ? `Ut fra ${valg.minSko.merke} ${visStr(valg.minSko.str)}${pf ? `, ${pf.toLowerCase()}` : ''}` : '';
+  }
+
   function tegn() {
     tegnMinSko();
+    tegnProfil();
     knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
     knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
@@ -281,7 +327,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
   const msStr = []; for (let n = 35; n <= 49; n += 0.5) msStr.push(n);
   let ms = { merke: '', str: 44, passform: '', ...(valg.minSko ?? {}) };
-  if (valg.minSko) $('minsko').open = true;
+  $('profil-endre').onclick = () => { $('minsko').open = true; $('minsko').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const fyll = (el, liste, valgt) => { el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join(''); };
   function tegnMinSko() {
     const sett = new Map(); for (const m of [...MERKER, ...data.tilbud.map((t) => t.merke).filter(Boolean)]) if (!sett.has(m.toLowerCase())) sett.set(m.toLowerCase(), m);
@@ -293,7 +339,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     $('ms-svar').textContent = a
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren. Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.`
       : '';
-    const navn = (m) => ({ hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
+    const navn = (m) => ({ adidas: 'adidas', hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
     const fotMm = valg.fotCm ? valg.fotCm * 10 : null;
     const rader = (fotMm || valg.minSko) && MERKER_MED_TABELL
       .map((m) => [m, fotMm ? storrelseForFot(fotMm, m, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })])
@@ -310,7 +356,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
          <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th>${visBredde ? '<th>Bredde</th>' : ''}</tr>
          ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td>${visBredde ? `<td>${esc(bredde(m, r) || 'Mangler tabell')}</td>` : ''}</tr>`).join('')}</table>
          <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller. Flere merker kommer.</p>`
-      : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig offisielle tabeller for Hoka og Nike. Flere merker kommer.</p>' : '');
+      : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig offisielle tabeller for adidas, Hoka og Nike. Flere merker kommer.</p>' : '');
   }
   function bruk() {
     if (!ms.passform) return;

@@ -87,3 +87,11 @@ test('fotbredde gir riktig bredde hos Hoka', () => {
   assert.equal(breddeForFot('Hoka', 40, 99, 'dame').bredde, 'bred');
   assert.equal(breddeForFot('Nike', 44, 108), null);
 });
+
+test('adidas: offisiell fotlengde, EU 44 er laget for 27,1 cm', async () => {
+  const { fotlengde, storrelseForFot, storrelseIMerke } = await import('../src/passform.js');
+  assert.equal(fotlengde('adidas', 44), 271);
+  assert.equal(storrelseForFot(271, 'adidas').eu, 44);
+  // Hoka 44 (272 mm) passer akkurat → adidas 44 (271 mm)
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'adidas').eu, 44);
+});

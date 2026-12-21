@@ -201,7 +201,7 @@ const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Bal
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
 const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', ...(valg.minSko || {}) };
 if (valg.kjonn) p.kjonn = valg.kjonn;
-const NAVN = { hoka: 'Hoka', nike: 'Nike' };
+const NAVN = { adidas: 'adidas', hoka: 'Hoka', nike: 'Nike' };
 
 function knapper(el, liste, aktiv, velg) {
   el.innerHTML = liste.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${aktiv(v)}">${esc(t)}</button>`).join('');

@@ -14,7 +14,8 @@ export function normaliserVare(raa, butikk) {
   const { eu, raa: storrelseRaa } = ikkeEu
     ? { eu: null, raa: `${raa.storrelsessystem} ${raa.storrelse ?? ''}`.trim() }
     : tolkStorrelse(raa.storrelse);
-  const fraTabell = eu == null ? fraMerketsTabell(merke, raa.storrelse, raa.storrelsessystem) : null;
+  const kjonn = finnKjonn(raa.kjonn, tekst);
+  const fraTabell = eu == null ? fraMerketsTabell(merke, raa.storrelse, raa.storrelsessystem, kjonn) : null;
 
   const pris = tilKroner(raa.salgspris) ?? tilKroner(raa.pris);
   const forpris = tilKroner(raa.pris);
@@ -26,8 +27,8 @@ export function normaliserVare(raa, butikk) {
     gruppe: raa.gruppe ? `${butikk.id}:${raa.gruppe}` : `${butikk.id}:${raa.id}`,
     tittel,
     merke,
-    kjonn: finnKjonn(raa.kjonn, tekst),
-    bredde: finnBredde(tekst, finnKjonn(raa.kjonn, tekst)),
+    kjonn,
+    bredde: finnBredde(tekst, kjonn),
     erLopesko: erLopesko(tekst),
     storrelseEu: eu ?? fraTabell?.eu ?? null,
     storrelseRaa: fraTabell?.raa ?? storrelseRaa,
@@ -41,13 +42,16 @@ export function normaliserVare(raa, butikk) {
 
 // Gjør om en bar størrelse som "7.5" med merkets egen tabell, hvis vi har en.
 // Står det et annet system i feeden enn tabellen gjelder for, gjør vi ingenting.
-export function fraMerketsTabell(merke, storrelse, system) {
+// Damesko bruker damerekken. Har merket ingen damerekke, gjetter vi ikke.
+export function fraMerketsTabell(merke, storrelse, system, kjonn) {
   const tabell = STORRELSESTABELLER[String(merke ?? '').toLowerCase()];
   if (!tabell) return null;
   if (system && system.trim().toUpperCase() !== tabell.system) return null;
   const s = String(storrelse ?? '').trim().replace(',', '.').replace(new RegExp(`^${tabell.system}\\s*`, 'i'), '');
   if (!/^\d{1,2}(\.5)?$/.test(s)) return null;
-  const eu = tabell.tilEu[Number(s)];
+  const rekke = kjonn === 'dame' ? tabell.tilEuDame : tabell.tilEu;
+  if (!rekke) return null;
+  const eu = rekke[Number(s)];
   return eu ? { eu, raa: `${eu} (${tabell.system} ${s})` } : null;
 }
 

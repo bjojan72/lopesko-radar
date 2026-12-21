@@ -144,3 +144,10 @@ test('breddekoder tolkes etter kjønn', async () => {
   assert.equal(finnBredde('Brooks Ghost 17 Men (2E)', 'herre'), 'bred');
   assert.equal(finnBredde('Brooks Adrenaline Women (2A)', 'dame'), 'smal');
 });
+
+test('Brooks: damesko bruker damerekken, og Asics dame gjettes ikke', async () => {
+  const { fraMerketsTabell } = await import('../src/normaliser/vare.js');
+  assert.equal(fraMerketsTabell('Brooks', 'US 8', 'US', 'dame').eu, 39);
+  assert.equal(fraMerketsTabell('Brooks', 'US 8', 'US', 'herre').eu, 41);
+  assert.equal(fraMerketsTabell('Asics', 'US 8', 'US', 'dame'), null);
+});
