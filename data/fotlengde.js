@@ -1,0 +1,47 @@
+// Fotlengde i millimeter som hver EU-størrelse er laget for, fra merkenes egne tabeller.
+// Bare offisielle tall. Tredjepartstabeller spriker med opptil 1 cm og brukes ikke.
+// Brukes av størrelsesomregneren i src/passform.js.
+
+export const FOTLENGDE = {
+  nike: {
+    // Kilde: nike.com/size-fit/mens-footwear, «Foot Length (in)», omregnet til mm. Sjekket 21.12.2026.
+    // Nike skriver selv at CM-tallet på esken ikke er fotlengden.
+    kilde: 'Nikes offisielle størrelsestabell',
+    mm: {
+      36: 220.7, 36.5: 223.8, 37.5: 228.6, 38: 233.4, 38.5: 236.5, 39: 241.3, 40: 246.1, 40.5: 249.2,
+      41: 254.0, 42: 258.8, 42.5: 261.9, 43: 266.7, 44: 271.5, 44.5: 274.6, 45: 279.4, 45.5: 284.2,
+      46: 287.3, 47: 292.1, 47.5: 296.9, 48: 300.0, 48.5: 304.8, 49: 309.6, 49.5: 312.7, 50: 317.5,
+    },
+  },
+  hoka: {
+    // Kilde: hoka.com «Men's Shoes Size Guide», Foot Length (mm). Sjekket 21.12.2026.
+    kilde: 'Hokas offisielle størrelsestabell',
+    mm: {
+      [39 + 1 / 3]: 243, 40: 247, [40 + 2 / 3]: 251, [41 + 1 / 3]: 256, 42: 260, [42 + 2 / 3]: 264,
+      [43 + 1 / 3]: 268, 44: 272, [44 + 2 / 3]: 277, [45 + 1 / 3]: 281, 46: 285, [46 + 2 / 3]: 289,
+      [47 + 1 / 3]: 294, 48: 298, [48 + 2 / 3]: 302, [49 + 1 / 3]: 306, 50: 311,
+    },
+    // Kilde: hoka.com «Women's Shoes Size Guide», Foot Length (mm). Sjekket 21.12.2026.
+    dame: {
+      [35 + 1 / 3]: 215, 36: 220, [36 + 2 / 3]: 224, [37 + 1 / 3]: 229, 38: 233, [38 + 2 / 3]: 237,
+      [39 + 1 / 3]: 241, 40: 245, [40 + 2 / 3]: 250, [41 + 1 / 3]: 254, 42: 258, [42 + 2 / 3]: 262,
+      [43 + 1 / 3]: 267, 44: 271, [44 + 2 / 3]: 275, [45 + 1 / 3]: 279,
+    },
+  },
+};
+
+// Modeller som er kortere eller lengre enn merkets vanlige størrelse, i halve størrelser.
+// Positivt tall: modellen er kort, gå opp. Gjelder modellnavn som inneholder teksten.
+// Kilder, sjekket 21.12.2026: Framsport (norsk Hoka-forhandler) sin størrelsesguide for de korte
+// modellene. Hoka selv for dame Clifton 10, Arahi 8 og Challenger 8: en halv størrelse ned.
+export const MODELLJUSTERING = {
+  hoka: [
+    { modell: 'mach 6', halve: 1 }, { modell: 'mach 7', halve: 1 },
+    { modell: 'mach x', halve: 1 }, { modell: 'cielo x1', halve: 1 },
+    { modell: 'rocket x 3', halve: 1 }, { modell: 'tecton x', halve: 1 },
+    { modell: 'bondi sr', halve: 1 }, { modell: 'skyward x 2', halve: 1 },
+    { modell: 'speedgoat 7', halve: 1 }, { modell: 'mafate hike', halve: 1 },
+    { modell: 'arahi 8', halve: -1, kjonn: 'dame' }, { modell: 'arahi sr', halve: -1, kjonn: 'dame' },
+    { modell: 'challenger 8', halve: -1, kjonn: 'dame' }, { modell: 'clifton 10', halve: -1, kjonn: 'dame' },
+  ],
+};

@@ -101,6 +101,10 @@
   .minsko select { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 4px; padding: 0 10px; min-width: 130px; }
   .minsko .svar { margin: 10px 0 0; font-weight: 600; }
   .minsko .svar:empty { display: none; }
+  .minsko table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  .minsko th, .minsko td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--linje); }
+  .minsko td.str { font: 800 20px/1 var(--tall); }
+  .minsko .kilde { color: var(--soft); font-size: 13px; margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -129,6 +133,7 @@
     <div class="lbl">Hvordan passer de?</div>
     <div class="rad" id="ms-passform"></div>
     <p class="svar" id="ms-svar" aria-live="polite"></p>
+    <div id="ms-merker"></div>
   </details>
 
   <section class="velger" aria-label="Din størrelse">
@@ -153,7 +158,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, anbefaling, visStr } from '../src/passform.js';
+import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, visEu } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -277,6 +282,15 @@ import { PASSFORM, anbefaling, visStr } from '../src/passform.js';
     $('ms-svar').textContent = a
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren.`
       : '';
+    const navn = (m) => ({ hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
+    const rader = valg.minSko && MERKER_MED_TABELL
+      .map((m) => [m, storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })]).filter(([, r]) => r);
+    $('ms-merker').innerHTML = rader?.length
+      ? `<table><caption class="lbl" style="text-align:left">Din størrelse i andre merker</caption>
+         <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th></tr>
+         ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td></tr>`).join('')}</table>
+         <p class="kilde">Fra merkenes offisielle størrelsestabeller, justert for hvordan skoene dine passer. Flere merker kommer.</p>`
+      : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig offisielle tabeller for Hoka og Nike. Flere merker kommer.</p>' : '');
   }
   function bruk() {
     if (!ms.passform) return;

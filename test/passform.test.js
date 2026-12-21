@@ -28,3 +28,46 @@ test('merkejustering virker mellom merker', () => {
 test('mangler størrelse gir ingen anbefaling', () => {
   assert.equal(anbefaling({ passform: 'passe' }), null);
 });
+
+import { storrelseIMerke, fotlengde, modellAvvik, visEu } from '../src/passform.js';
+
+test('fotlengde fra offisielle tabeller', () => {
+  assert.equal(fotlengde('Hoka', 44), 272);
+  assert.equal(fotlengde('Hoka', 42 + 2 / 3), 264);
+  assert.equal(fotlengde('Nike', 42.5), 261.9);
+  assert.equal(fotlengde('Brooks', 44), null);
+});
+
+test('Hoka 44 blir Nike 44, og Nike 44 blir Hoka 44', () => {
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'Nike').eu, 44);
+  assert.equal(storrelseIMerke({ merke: 'Nike', str: 44, passform: 'passe' }, 'Hoka').eu, 44);
+});
+
+test('for små sko gir en størrelse opp i det nye merket', () => {
+  const r = storrelseIMerke({ merke: 'Nike', str: 44, passform: 'liten' }, 'Hoka');
+  assert.ok(r.eu > 44, `fikk ${r.eu}`);
+});
+
+test('Hoka-modeller som er korte gir en halv størrelse opp', () => {
+  assert.equal(modellAvvik('Hoka', 'Tecton X 3'), 1);
+  assert.equal(modellAvvik('Hoka', 'Clifton 10', 'herre'), 0);
+  assert.equal(modellAvvik('Hoka', 'Clifton 10', 'dame'), -1);
+  const vanlig = storrelseIMerke({ merke: 'Nike', str: 44, passform: 'passe' }, 'Hoka').eu;
+  const tecton = storrelseIMerke({ merke: 'Nike', str: 44, passform: 'passe' }, 'Hoka', { modell: 'Tecton X 3' }).eu;
+  assert.ok(tecton > vanlig);
+});
+
+test('ukjent merke gir ikke noe svar', () => {
+  assert.equal(storrelseIMerke({ merke: 'Brooks', str: 44, passform: 'passe' }, 'Hoka'), null);
+});
+
+test('tredjedeler vises som brøk', () => {
+  assert.equal(visEu(42 + 2 / 3), '42 2/3');
+  assert.equal(visEu(44.5), '44,5');
+});
+
+test('Hoka har egen dametabell', () => {
+  assert.equal(fotlengde('Hoka', 40, 'dame'), 245);
+  assert.equal(fotlengde('Hoka', 40, 'herre'), 247);
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 40, passform: 'passe' }, 'Hoka', { kjonn: 'dame', modell: 'Clifton 10' }).eu, 39.33);
+});

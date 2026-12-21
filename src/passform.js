@@ -5,6 +5,8 @@
 // Det er mer treffsikkert enn fotlengde i centimeter, fordi tabellene for fotlengde
 // spriker med opptil en centimeter mellom kildene.
 
+import { FOTLENGDE, MODELLJUSTERING } from '../data/fotlengde.js';
+
 // Hvordan skoen brukeren har passer, og hva det betyr for neste kjøp.
 export const PASSFORM = [
   ['passe', 'Passer akkurat'],
@@ -37,3 +39,51 @@ export function anbefaling(minSko, malMerke) {
 }
 
 export const visStr = (n) => String(n).replace('.', ',');
+
+// En halv størrelse er rundt 4 mm fotlengde.
+const HALV_MM = 4.2;
+
+/** Fotlengden størrelsen er laget for, eller null hvis vi mangler merkets tabell. */
+export function fotlengde(merke, eu, kjonn) {
+  const m = FOTLENGDE[merke?.toLowerCase()];
+  const tabell = (kjonn === 'dame' && m?.dame) || m?.mm;
+  if (!tabell) return null;
+  const [n, mm] = Object.entries(tabell).map(([k, v]) => [Number(k), v])
+    .reduce((best, x) => (Math.abs(x[0] - eu) < Math.abs(best[0] - eu) ? x : best));
+  return Math.abs(n - eu) <= 0.34 ? mm : null;
+}
+
+/** Hvor mange halve størrelser en modell avviker fra merkets vanlige størrelse. */
+export function modellAvvik(merke, modell = '', kjonn) {
+  const m = modell.toLowerCase();
+  const treff = (MODELLJUSTERING[merke?.toLowerCase()] ?? [])
+    .find((j) => m.includes(j.modell) && (!j.kjonn || j.kjonn === kjonn));
+  return treff?.halve ?? 0;
+}
+
+/**
+ * Størrelsen i et annet merke for skoen brukeren har.
+ * Fotlengde fra merket brukeren har, justert for hvordan skoen passer og for modeller
+ * som er korte eller lange, og så nærmeste størrelse i det nye merkets tabell.
+ */
+export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
+  const fot = fotlengde(minSko?.merke, minSko?.str, kjonn);
+  const tabell = FOTLENGDE[malMerke?.toLowerCase()];
+  if (fot == null || !tabell) return null;
+  const halve = (minSko.passform === 'liten' ? 1 : minSko.passform === 'stor' ? -1 : 0)
+    - modellAvvik(minSko.merke, minSko.modell, kjonn) + modellAvvik(malMerke, modell, kjonn);
+  const mal = fot + halve * HALV_MM;
+  const [eu, mm] = Object.entries((kjonn === 'dame' && tabell.dame) || tabell.mm).map(([k, v]) => [Number(k), v])
+    .reduce((best, x) => (Math.abs(x[1] - mal) < Math.abs(best[1] - mal) - 0.01 ? x : best));
+  return { eu: Math.round(eu * 100) / 100, mm, kilde: tabell.kilde };
+}
+
+export const MERKER_MED_TABELL = Object.keys(FOTLENGDE);
+
+/** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
+export function visEu(n) {
+  const hel = Math.floor(n + 0.01), rest = n - hel;
+  if (Math.abs(rest - 1 / 3) < 0.02) return `${hel} 1/3`;
+  if (Math.abs(rest - 2 / 3) < 0.02) return `${hel} 2/3`;
+  return visStr(Math.round(n * 2) / 2);
+}
