@@ -119,6 +119,7 @@ export function modellside(m, dato, { demo = false } = {}) {
 ${LANSERT && !demo ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex, nofollow">'}
 ${STIL}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+<script src="/popup.js"></script>
 </head>
 <body>
 ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
@@ -168,6 +169,7 @@ export function oversikt(modeller, dato, { demo = false } = {}) {
 <meta name="description" content="Alle løpeskoene Skoop følger, med laveste pris i dag.">
 ${LANSERT && !demo ? `<link rel="canonical" href="${ADRESSE}/sko/">` : '<meta name="robots" content="noindex, nofollow">'}
 ${STIL}
+<script src="/popup.js"></script>
 </head>
 <body>
 ${topp(demo, '../', `<h1>Alle løpesko</h1><p>${modeller.length} modeller · priser fra ${datoTekst(dato)}</p>`)}
