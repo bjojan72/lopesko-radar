@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Fjernes på lanseringsdagen, se docs/PLAN.md -->
 <meta name="robots" content="noindex, nofollow">
-<title>Skoop – laveste pris på løpesko i din størrelse</title>
-<meta name="description" content="Skoop finner laveste pris på løpesko i norske nettbutikker, bare i din størrelse, sortert etter hvor mange kroner du sparer.">
+<title>Skoop – løpesko som passer foten din, til laveste pris</title>
+<meta name="description" content="Fortell hvilken løpesko du har og hvordan den passer. Skoop regner ut riktig størrelse og bredde i andre merker, og finner laveste pris i norske nettbutikker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@
   .logo { font: 800 26px/1 var(--tall); }
   .motto { margin: 6px 0 0; font-size: 14px; font-style: italic; opacity: .9; }
   .status { display: inline-block; margin-top: 32px; background: #fff; color: var(--bane-mork); font-weight: 600; font-size: 14px; padding: 5px 10px; border-radius: 4px; }
-  h1 { font: 800 clamp(44px, 10vw, 84px)/.98 var(--tall); margin: 14px 0 16px; max-width: 12ch; }
+  h1 { font: 800 clamp(44px, 9vw, 76px)/.98 var(--tall); margin: 14px 0 16px; text-wrap: balance; }
   .lead { font-size: 19px; max-width: 34em; margin: 0 0 24px; opacity: .95; }
   .knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #16181D; color: #fff;
     font: 800 20px/1 var(--tall); text-decoration: none; border-radius: 4px; }
@@ -61,6 +61,38 @@
   ul { margin: 0; padding-left: 20px; } li { margin: 5px 0; }
   footer { margin-top: 64px; border-top: 1px solid var(--linje); padding: 22px 0 44px; color: var(--soft); font-size: 14px; }
   footer a { color: var(--ink); font-weight: 600; }
+
+  /* Toppmeny */
+  .topp { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .meny { display: flex; gap: 14px; font-weight: 600; font-size: 15px; }
+  .meny a { color: #fff; text-decoration: none; opacity: .92; }
+  .meny a:hover { text-decoration: underline; }
+  /* Toppfelt i to kolonner på store skjermer */
+  .helt { display: grid; gap: 24px; align-items: start; }
+  @media (min-width: 900px) { .helt { grid-template-columns: 1.05fr .95fr; gap: 40px; } .bane .inn { padding-bottom: 56px; } }
+  /* Passformskortet */
+  .pass { background: var(--kort); color: var(--ink); border-radius: 10px; padding: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.22); margin-top: 18px; }
+  .pass h2 { font-size: 28px; margin: 0 0 4px; }
+  .pass .hjelp { color: var(--soft); font-size: 15px; margin: 0 0 14px; }
+  .pass label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
+  .pass select { width: 100%; min-height: 48px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--linje); border-radius: 6px; padding: 0 10px; }
+  .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .faner { display: flex; gap: 6px; margin-bottom: 14px; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 14px; }
+  .faner button, .chips button { min-height: 44px; border: 1px solid var(--linje); background: var(--bg); color: var(--ink);
+    border-radius: 6px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
+  .faner button { flex: 1; }
+  .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: #16181D; color: #fff; border-color: #16181D; }
+  .svar { border-top: 1px solid var(--linje); padding-top: 12px; min-height: 24px; }
+  .svar .str { font: 800 34px/1 var(--tall); }
+  .svar .merker { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
+  .pass .knapp { width: 100%; justify-content: center; margin-top: 14px; }
+  .pass .knapp[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .pass .liten { color: var(--soft); font-size: 13px; margin: 8px 0 0; text-align: center; }
+  .sitat { background: var(--kort); border-radius: 6px; padding: 20px 22px; border-left: 5px solid var(--bane); margin: 0; }
+  .sitat p { margin: 0 0 10px; font-size: 18px; }
+  .sitat footer, .sitat cite { margin: 0; padding: 0; border: 0; color: var(--soft); font-size: 14px; font-style: normal; }
 </style>
 <script src="/popup.js"></script>
 </head>
@@ -74,34 +106,60 @@
     </g>
   </svg>
   <div class="inn">
-    <div class="logo">Skoop</div>
-    <p class="motto">Vi skooper inn de beste prisene på drømmeskoene dine.</p>
-    <span class="status">Beta · nye butikker kobles på fortløpende</span>
-    <h1>Riktig løpesko. Riktig størrelse. Laveste pris.</h1>
-    <p class="lead">Skoop skooper inn løpeskotilbud fra norske nettbutikker hver natt og rangerer løpeskoene som finnes i din størrelse etter hvor mange kroner du sparer.</p>
-    <a class="knapp" href="sok/">Prøv søket</a> <a class="knapp lys" href="guide/">Løpeguider</a>
+    <div class="topp">
+      <div><div class="logo">Skoop</div><p class="motto">Vi skooper inn de beste prisene på drømmeskoene dine.</p></div>
+      <nav class="meny" aria-label="Hovedmeny"><a href="sok/">Søk</a><a href="sko/">Alle sko</a><a href="guide/">Guider</a><a href="om/">Om</a></nav>
+    </div>
+    <div class="helt">
+      <div>
+        <span class="status">Beta · nye butikker kobles på fortløpende</span>
+        <h1>Løpesko som passer foten din.</h1>
+        <p class="lead">Størrelsen på lappen sier lite. Merkene er store eller små i størrelsen, og noen er smale foran. Fortell oss hvilken løpesko du har og hvordan den passer, så regner Skoop ut riktig størrelse og bredde i andre merker og finner laveste pris i norske nettbutikker.</p>
+      </div>
+      <form class="pass" id="pass" onsubmit="return false">
+        <h2>Hvilken løpesko bruker du nå?</h2>
+        <p class="hjelp">Tre valg. Ingen konto, svaret lagres bare på telefonen din.</p>
+        <div class="faner" id="p-kjonn" role="group" aria-label="Sko for"></div>
+        <div class="felt2">
+          <label>Merke<select id="p-merke"></select></label>
+          <label>Størrelse<select id="p-str"></select></label>
+        </div>
+        <label id="p-pass-lbl">Hvordan passer den?</label>
+        <div class="chips" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
+        <div class="svar" id="p-svar" aria-live="polite"></div>
+        <a class="knapp" id="p-ga" href="sok/" aria-disabled="true">Vis sko som passer meg</a>
+        <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
+      </form>
+    </div>
   </div>
 </header>
 
 <main class="inn">
-  <div class="liste" aria-label="Eksempel på en resultatliste">
-    <div class="rad"><div class="plass">1</div><div><div class="navn">Dempet løpesko, herre</div><div class="info">Str 44 · Butikk A · lavest på 30 dager</div></div><div class="pris"><b>1 299 kr</b><span class="spar">−1 100 kr</span></div></div>
-    <div class="rad"><div class="plass">2</div><div><div class="navn">Løpesko med bred passform, herre</div><div class="info">Str 44 · Butikk B · prisen falt</div></div><div class="pris"><b>1 499 kr</b><span class="spar">−700 kr</span></div></div>
-  </div>
-  <p class="note">Eksempel. Prisene er ikke ekte.</p>
-
   <section>
-    <h2>Slik virker det</h2>
+    <h2>Derfor Skoop</h2>
     <div class="etapper">
-      <div class="etappe"><div class="nr">1</div><b>Velg størrelsen din</b><p>Én gang. Ingen konto. Valget lagres bare på din egen telefon.</p></div>
-      <div class="etappe"><div class="nr">2</div><b>Se hvor du sparer mest</b><p>Løpesko i din størrelse fra flere norske butikker, med prishistorikk så du ser om tilbudet er ekte.</p></div>
-      <div class="etappe"><div class="nr">3</div><b>Kjøp rett hos butikken</b><p>Du betaler butikkens egen pris. Kjøp, levering og retur skjer hos dem.</p></div>
+      <div class="etappe"><div class="nr">1</div><b>Størrelse ut fra skoen du har</b><p>En 44 er ikke en 44 i alle merker. Vi tar utgangspunkt i en sko du vet hvordan passer, og regner om med merkenes egne størrelsestabeller.</p></div>
+      <div class="etappe"><div class="nr">2</div><b>Bred fot eller bred vrist?</b><p>Er skoen trang over vristen, viser vi deg modeller i bred passform, i stedet for å sende deg opp en størrelse.</p></div>
+      <div class="etappe"><div class="nr">3</div><b>Laveste pris i din størrelse</b><p>Vi henter tilbud fra norske nettbutikker hver natt, bare i størrelsen din, med prishistorikk så du ser om tilbudet er ekte.</p></div>
     </div>
   </section>
 
   <section>
-    <h2>Bare løpesko, med vilje</h2>
-    <div class="tekst"><p>Løpere vet hvilken størrelse og passform de trenger, men leter i mange butikker for å finne den på salg. Skoop gjør én ting godt: finner løpeskoen din i riktig størrelse til lavest pris. Størrelser fra ulike merker regnes om til samme skala, så 44 betyr 44 uansett merke.</p></div>
+    <blockquote class="sitat">
+      <p>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Med Skoop ser jeg bare sko som passer min fot, i riktig størrelse beregnet ut fra skoene jeg allerede løper i.»</p>
+      <cite>Grunnleggeren av Skoop · <a href="om/">Les mer om Skoop</a></cite>
+    </blockquote>
+  </section>
+
+  <section>
+    <h2>Løpeguider</h2>
+    <div class="etapper">
+      <a class="etappe lenke" href="guide/mal-foten/"><b>Slik måler du foten</b><p>Fem minutter med papir og linjal.</p></a>
+      <a class="etappe lenke" href="guide/bred-fot/"><b>Løpesko for bred fot</b><p>Breddekodene forklart, og sko som ikke klemmer.</p></a>
+      <a class="etappe lenke" href="guide/velg-lopesko/"><b>Slik velger du riktig løpesko</b><p>Demping, dropp, passform og størrelse.</p></a>
+      <a class="etappe lenke" href="guide/vinterlop/"><b>Løpesko for vinteren</b><p>Piggsko, grovt mønster eller vanntett?</p></a>
+      <a class="etappe lenke" href="guide/bytte-lopesko/"><b>Når bør du bytte løpesko?</b><p>Tegnene på at skoene er slitt ut.</p></a>
+    </div>
   </section>
 
   <section>
@@ -109,9 +167,9 @@
     <div class="to">
       <div class="tekst"><h3>Vi sender løpere rett til varen hos dere</h3>
         <ul>
+          <li>Løperne som kommer fra Skoop har allerede funnet riktig størrelse og bredde. Det betyr færre feilkjøp og returer.</li>
           <li>Produktdata hentes fra produktfeeds via affiliatenettverk som Adtraction og Awin.</li>
           <li>Rekkefølgen avgjøres bare av pris og besparelse i kroner. Plassering kan ikke kjøpes.</li>
-          <li>Kjøpet skjer i deres butikk, på deres vilkår.</li>
           <li>Feil pris, størrelse eller bilde rettes raskt når dere sier fra.</li>
         </ul>
       </div>
@@ -122,17 +180,8 @@
   </section>
 
   <section>
-    <h2>Løpeguider</h2>
-    <div class="etapper">
-      <a class="etappe lenke" href="guide/velg-lopesko/"><b>Slik velger du riktig løpesko</b><p>Demping, dropp, passform og størrelse, forklart enkelt.</p></a>
-      <a class="etappe lenke" href="guide/vinterlop/"><b>Løpesko for vinteren</b><p>Piggsko, grovt mønster eller vanntett?</p></a>
-      <a class="etappe lenke" href="guide/bytte-lopesko/"><b>Når bør du bytte løpesko?</b><p>Tegnene på at skoene er slitt ut.</p></a>
-    </div>
-  </section>
-
-  <section>
     <h2>Personvern</h2>
-    <div class="tekst"><p>Ingen konto, ingen informasjonskapsler for sporing og ingen reklame. Størrelsene dine ligger bare i nettleseren din.</p></div>
+    <div class="tekst"><p>Ingen konto, ingen informasjonskapsler for sporing og ingen reklame. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
   </section>
 
   <footer>
@@ -141,5 +190,57 @@
     Spørsmål eller innspill: <a href="mailto:hei@skooper.no">hei@skooper.no</a>.
   <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
+<script type="module">
+import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, visEu } from './src/passform.js';
+const LAGRING = 'skoop:valg';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let valg = {};
+try { valg = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
+const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
+const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
+const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', ...(valg.minSko || {}) };
+if (valg.kjonn) p.kjonn = valg.kjonn;
+const NAVN = { hoka: 'Hoka', nike: 'Nike' };
+
+function knapper(el, liste, aktiv, velg) {
+  el.innerHTML = liste.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${aktiv(v)}">${esc(t)}</button>`).join('');
+  el.querySelectorAll('button').forEach((b) => b.onclick = () => { velg(b.dataset.v); tegn(); });
+}
+function fyll(el, liste, valgt) {
+  el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join('');
+}
+function tegn() {
+  knapper($('p-kjonn'), [['herre', 'Herre'], ['dame', 'Dame']], (v) => p.kjonn === v, (v) => p.kjonn = v);
+  knapper($('p-pass'), PASSFORM, (v) => p.passform === v, (v) => p.passform = v);
+  const klar = p.merke && p.passform;
+  const a = klar && anbefaling({ merke: p.merke, str: p.str, passform: p.passform });
+  if (!a) {
+    $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
+  } else {
+    const andre = MERKER_MED_TABELL
+      .map((m) => [m, storrelseIMerke({ merke: p.merke, str: p.str, passform: p.passform }, m, { kjonn: p.kjonn })])
+      .filter(([m, r]) => r && m !== p.merke.toLowerCase())
+      .map(([m, r]) => `${esc(NAVN[m] || m)} ${esc(visEu(r.eu))}`);
+    $('p-svar').innerHTML = `<div>Din størrelse: <span class="str">${esc(visStr(a.str))}</span>${a.bredde ? ' <b>· bred passform</b>' : ''}</div>`
+      + (andre.length ? `<p class="merker">I andre merker: ${andre.join(' · ')}</p>` : '')
+      + '<p class="merker" style="font-size:13px">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>';
+  }
+  $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
+}
+fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
+fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
+$('p-merke').onchange = (e) => { p.merke = e.target.value; tegn(); };
+$('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
+$('p-ga').onclick = () => {
+  if (!(p.merke && p.passform)) return;
+  // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
+  let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
+  const minSko = { merke: p.merke, str: p.str, passform: p.passform };
+  const a = anbefaling(minSko);
+  try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, minSko, str: [a.str], bredde: a.bredde })); } catch {}
+};
+tegn();
+</script>
 </body>
 </html>

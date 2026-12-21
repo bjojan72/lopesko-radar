@@ -254,14 +254,19 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('frakt'), 'fane', FRAKT, (v) => valg.frakt === v, (v) => { valg.frakt = v; });
 
-    const liste = treff();
+    let liste = treff(), utvidet = false;
+    // Ingen i bred passform i størrelsen? Vis alle i størrelsen i stedet for en tom side.
+    if (!liste.length && valg.bredde && valg.str.length) {
+      const b = valg.bredde; valg.bredde = ''; liste = treff(); valg.bredde = b; utvidet = liste.length > 0;
+    }
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
     $('antall').textContent = valg.str.length ? `${liste.length} ${liste.length === 1 ? 'modell' : 'modeller'} funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
     $('skjulte').innerHTML = valg.skjult.length
       ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
     if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
-    $('grid').innerHTML = liste.length ? liste.map(kort).join('')
-      : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>';
+    $('grid').innerHTML = (utvidet ? `<div class="tom">Ingen modeller i bred passform i ${valg.str.map(visStr).join(' og ')} akkurat nå. Her er alle i størrelsen din. Se etter modeller med romslig tåboks, og sjekk om butikken har en Wide-utgave.</div>` : '')
+      + (liste.length ? liste.map(kort).join('')
+      : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>');
   }
 
   // «Skjul» på en butikk gjelder alle skoene, og huskes i denne nettleseren.
@@ -286,7 +291,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     knapper($('ms-passform'), 'fane', PASSFORM, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
     const a = valg.minSko && anbefaling(valg.minSko);
     $('ms-svar').textContent = a
-      ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren.`
+      ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren. Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.`
       : '';
     const navn = (m) => ({ hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
     const fotMm = valg.fotCm ? valg.fotCm * 10 : null;
