@@ -32,6 +32,7 @@
   .lead { font-size: 19px; max-width: 34em; margin: 0 0 24px; opacity: .95; }
   .knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #16181D; color: #fff;
     font: 800 20px/1 var(--tall); text-decoration: none; border-radius: 4px; }
+  .knapp.lys { background: #fff; color: #16181D; margin-left: 6px; }
   .knapp:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
   /* Utdrag av en resultatliste som bildet på forsiden */
@@ -50,6 +51,7 @@
   h2 { font: 800 clamp(30px, 5vw, 40px)/1.05 var(--tall); margin: 0 0 18px; }
   .etapper { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
   .etappe { background: var(--kort); border-radius: 6px; padding: 18px; }
+  a.etappe { color: inherit; text-decoration: none; border-left: 5px solid var(--bane); }
   .etappe .nr { font: 800 44px/1 var(--tall); color: var(--bane); }
   .etappe b { display: block; font-size: 19px; margin: 6px 0 4px; }
   .etappe p, .tekst p, li { color: var(--soft); margin: 0; }
@@ -73,10 +75,10 @@
   <div class="inn">
     <div class="logo">Skoop</div>
     <p class="motto">Vi skooper inn de beste prisene på drømmeskoene dine.</p>
-    <span class="status">Under utvikling · lansering våren 2027</span>
+    <span class="status">Beta · nye butikker kobles på fortløpende</span>
     <h1>Riktig løpesko. Riktig størrelse. Laveste pris.</h1>
     <p class="lead">Skoop skooper inn løpeskotilbud fra norske nettbutikker hver natt og rangerer løpeskoene som finnes i din størrelse etter hvor mange kroner du sparer.</p>
-    <a class="knapp" href="sok/">Prøv søket</a>
+    <a class="knapp" href="sok/">Prøv søket</a> <a class="knapp lys" href="guide/">Løpeguider</a>
   </div>
 </header>
 
@@ -119,12 +121,22 @@
   </section>
 
   <section>
+    <h2>Løpeguider</h2>
+    <div class="etapper">
+      <a class="etappe lenke" href="guide/velg-lopesko/"><b>Slik velger du riktig løpesko</b><p>Demping, dropp, passform og størrelse, forklart enkelt.</p></a>
+      <a class="etappe lenke" href="guide/vinterlop/"><b>Løpesko for vinteren</b><p>Piggsko, grovt mønster eller vanntett?</p></a>
+      <a class="etappe lenke" href="guide/bytte-lopesko/"><b>Når bør du bytte løpesko?</b><p>Tegnene på at skoene er slitt ut.</p></a>
+    </div>
+  </section>
+
+  <section>
     <h2>Personvern</h2>
     <div class="tekst"><p>Ingen konto, ingen informasjonskapsler for sporing og ingen reklame. Størrelsene dine ligger bare i nettleseren din.</p></div>
   </section>
 
   <footer>
     Skoop er et uavhengig prosjekt laget av en løper i Norge.
+    <a href="sko/">Alle sko</a> · <a href="guide/">Guider</a> · <a href="personvern/">Personvern</a> ·
     Spørsmål eller innspill: <a href="https://github.com/bjojan72/lopesko-radar/issues">skriv til oss</a>.
   </footer>
 </main>
