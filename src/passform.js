@@ -67,7 +67,7 @@ export function modellAvvik(merke, modell = '', kjonn) {
  * som er korte eller lange, og så nærmeste størrelse i det nye merkets tabell.
  */
 export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
-  const fot = fotlengde(minSko?.merke, minSko?.str, kjonn);
+  const fot = minSko?.fotMm ?? fotlengde(minSko?.merke, minSko?.str, kjonn);
   const tabell = FOTLENGDE[malMerke?.toLowerCase()];
   if (fot == null || !tabell) return null;
   const halve = (minSko.passform === 'liten' ? 1 : minSko.passform === 'stor' ? -1 : 0)
@@ -76,6 +76,12 @@ export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
   const [eu, mm] = Object.entries((kjonn === 'dame' && tabell.dame) || tabell.mm).map(([k, v]) => [Number(k), v])
     .reduce((best, x) => (Math.abs(x[1] - mal) < Math.abs(best[1] - mal) - 0.01 ? x : best));
   return { eu: Math.round(eu * 100) / 100, mm, kilde: tabell.kilde };
+}
+
+/** Nærmeste størrelse i et merke for en målt fotlengde i millimeter. */
+export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
+  if (!Number.isFinite(mm) || mm < 180 || mm > 340) return null;
+  return storrelseIMerke({ fotMm: mm, passform: 'passe' }, malMerke, { modell, kjonn });
 }
 
 export const MERKER_MED_TABELL = Object.keys(FOTLENGDE);

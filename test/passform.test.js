@@ -71,3 +71,10 @@ test('Hoka har egen dametabell', () => {
   assert.equal(fotlengde('Hoka', 40, 'herre'), 247);
   assert.equal(storrelseIMerke({ merke: 'Hoka', str: 40, passform: 'passe' }, 'Hoka', { kjonn: 'dame', modell: 'Clifton 10' }).eu, 39.33);
 });
+
+import { storrelseForFot } from '../src/passform.js';
+test('målt fotlengde gir størrelse i hvert merke', () => {
+  assert.equal(storrelseForFot(272, 'Hoka').eu, 44);
+  assert.equal(storrelseForFot(272, 'Nike').eu, 44);
+  assert.equal(storrelseForFot(50, 'Hoka'), null);
+});

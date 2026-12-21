@@ -98,6 +98,7 @@
   .minsko .hjelp { color: var(--soft); font-size: 15px; margin: 8px 0 10px; }
   .minsko .felt { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
   .minsko label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
+  .minsko input { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 4px; padding: 0 10px; width: 200px; }
   .minsko select { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 4px; padding: 0 10px; min-width: 130px; }
   .minsko .svar { margin: 10px 0 0; font-weight: 600; }
   .minsko .svar:empty { display: none; }
@@ -133,6 +134,8 @@
     <div class="lbl">Hvordan passer de?</div>
     <div class="rad" id="ms-passform"></div>
     <p class="svar" id="ms-svar" aria-live="polite"></p>
+    <div class="felt"><label>Eller skriv inn fotlengden din (cm)<input id="ms-fot" type="number" inputmode="decimal" step="0.1" min="18" max="34" placeholder="for eksempel 27,2"></label></div>
+    <p class="kilde"><a href="../guide/mal-foten/">Slik måler du foten</a></p>
     <div id="ms-merker"></div>
   </details>
 
@@ -158,7 +161,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, visEu } from '../src/passform.js';
+import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, visEu } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -283,13 +286,16 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, visEu
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren.`
       : '';
     const navn = (m) => ({ hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
-    const rader = valg.minSko && MERKER_MED_TABELL
-      .map((m) => [m, storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })]).filter(([, r]) => r);
+    const fotMm = valg.fotCm ? valg.fotCm * 10 : null;
+    const rader = (fotMm || valg.minSko) && MERKER_MED_TABELL
+      .map((m) => [m, fotMm ? storrelseForFot(fotMm, m, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })])
+      .filter(([, r]) => r);
+    if (valg.fotCm && document.activeElement !== $('ms-fot')) $('ms-fot').value = valg.fotCm;
     $('ms-merker').innerHTML = rader?.length
       ? `<table><caption class="lbl" style="text-align:left">Din størrelse i andre merker</caption>
          <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th></tr>
          ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td></tr>`).join('')}</table>
-         <p class="kilde">Fra merkenes offisielle størrelsestabeller, justert for hvordan skoene dine passer. Flere merker kommer.</p>`
+         <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller. Flere merker kommer.</p>`
       : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig offisielle tabeller for Hoka og Nike. Flere merker kommer.</p>' : '');
   }
   function bruk() {
@@ -299,6 +305,10 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, visEu
     valg.str = [a.str];
     valg.bredde = a.bredde;
   }
+  $('ms-fot').oninput = (e) => {
+    const cm = Number(String(e.target.value).replace(',', '.'));
+    valg.fotCm = cm >= 18 && cm <= 34 ? cm : null; lagre(); tegnMinSko();
+  };
   $('ms-merke').onchange = (e) => { ms.merke = e.target.value; if (ms.passform) { bruk(); lagre(); tegn(); } };
   $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); if (ms.passform) { bruk(); lagre(); tegn(); } };
 
