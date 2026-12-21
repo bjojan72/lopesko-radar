@@ -54,6 +54,18 @@
   .graf { margin: 0; }
   .graf svg { width: 100%; height: 110px; display: block; background: linear-gradient(var(--linje) 1px, transparent 1px) 0 0 / 100% 25%; }
   .graf figcaption { display: flex; justify-content: space-between; gap: 8px; color: var(--soft); font-size: 12px; margin-top: 6px; flex-wrap: wrap; }
+  .varsel form { display: grid; gap: 12px; }
+  .varsel label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; color: var(--soft); }
+  .felt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Barlow, sans-serif; color: var(--ink); background: var(--bg);
+    border: 1.5px solid var(--linje); border-radius: 4px; padding: 10px; min-height: 46px; width: 100%; }
+  .varsel .kr { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+  .varsel .hel { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .varsel .samtykke { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--ink); }
+  .varsel input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--bane); flex: none; margin: 1px 0 0; }
+  .varsel button.til { border: 0; cursor: pointer; font-size: 18px; padding: 12px 16px; justify-self: start; background: var(--bane); color: #fff; }
+  .melding { margin: 0; font-weight: 600; }
+  .melding:empty { display: none; }
   footer { color: var(--soft); font-size: 13px; padding: 4px 2px 40px; max-width: 70ch; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Saucony Endorphin Speed 5 herre","brand":{"@type":"Brand","name":"Saucony"},"offers":{"@type":"AggregateOffer","priceCurrency":"NOK","lowPrice":1749,"highPrice":1749,"offerCount":1}}</script>
@@ -96,6 +108,41 @@
       <figcaption><span>22. oktober 2026</span><span>Høyest 2 499 kr · lavest 1 749 kr</span><span>21. desember 2026</span></figcaption>
     </figure>
   </section>
+  <section class="boks varsel" id="varsel">
+    <h2>Følg prisen</h2>
+    <p class="liten">Få en e-post når skoen koster det du vil betale, i din størrelse. Du får én e-post per prisfall, og kan stoppe varselet når du vil.</p>
+    <form id="varselskjema" data-api="" data-modell="saucony-endorphin-speed-5-herre" data-tittel="Saucony Endorphin Speed 5 herre">
+      <div class="felt2">
+        <label>Størrelse<select name="storrelse" required><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44" selected>44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option></select></label>
+        <label>Varsle under<span class="kr"><input name="terskel" type="number" inputmode="numeric" min="100" max="20000" step="1" value="1550" required> kr</span></label>
+      </div>
+      <label class="hel">Med frakt <input type="checkbox" name="medFrakt"></label>
+      <label class="hel-felt">E-post<input name="epost" type="email" autocomplete="email" required placeholder="navn@eksempel.no"></label>
+      <label class="samtykke"><input type="checkbox" name="samtykke" required><span>Jeg godtar at Skoop lagrer e-postadressen min for å sende dette varselet. <a href="../../personvern/">Les om personvern</a></span></label>
+      <button type="submit" class="til">Lag prisvarsel</button>
+      <p class="melding" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+<script>
+{
+  const f = document.getElementById('varselskjema');
+  const melding = f.querySelector('.melding');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!f.dataset.api) { melding.textContent = 'Prisvarsel slås på rett før lansering. Takk for interessen!'; return; }
+    melding.textContent = 'Sender …';
+    try {
+      const svar = await fetch(f.dataset.api + '/api/varsel', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ epost: d.epost, modell: f.dataset.modell, tittel: f.dataset.tittel, storrelse: Number(d.storrelse),
+          terskel: Number(d.terskel), medFrakt: Boolean(d.medFrakt), samtykke: Boolean(d.samtykke) }) });
+      const r = await svar.json();
+      melding.textContent = r.ok ? 'Sjekk e-posten din og trykk på lenken for å slå på varselet.' : r.feil;
+      if (r.ok) f.reset();
+    } catch { melding.textContent = 'Fikk ikke kontakt. Prøv igjen litt senere.'; }
+  });
+}
+</script>
   <section class="boks">
     <h2>Butikker</h2>
     <ul class="butikker">

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { apneDb } from './db.js';
 import { modellNavn, modellNokkel } from './normaliser/modell.js';
 import { butikker as alleButikker } from '../config/butikker.js';
-import { LANSERT, ADRESSE, HISTORIKK_DAGER } from '../config/side.js';
+import { LANSERT, ADRESSE, HISTORIKK_DAGER, VARSEL_API } from '../config/side.js';
 
 export function lagModeller(db, { butikker = alleButikker, dager = HISTORIKK_DAGER } = {}) {
   const dato = db.prepare('SELECT MAX(dato) AS d FROM priser').get().d;
@@ -141,6 +141,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
     <p class="liten">Laveste pris hver dag de siste ${m.historikk.length} dagene, uansett størrelse og butikk.${m.lavestPeriode != null && m.lavest <= m.lavestPeriode ? ' <b class="rod">Prisen er den laveste i perioden.</b>' : ''}</p>
     ${graf(m.historikk)}
   </section>` : ''}
+  ${varselskjema(m)}
   <section class="boks">
     <h2>Butikker</h2>
     <ul class="butikker">${m.butikker.map((b) => `
@@ -181,6 +182,51 @@ ${topp(demo, '../', `<h1>Alle løpesko</h1><p>${modeller.length} modeller · pri
 </body>
 </html>
 `;
+}
+
+// Prisvarsel: brukeren velger størrelse og makspris og får e-post når prisen er der.
+// Skjemaet sender til varseltjenesten (varseltjeneste/worker.js). Er den ikke satt opp ennå,
+// sier skjemaet ifra i stedet for å late som.
+function varselskjema(m) {
+  const fra = new Set([36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]);
+  const str = [...new Map([...fra].map((e) => [e, String(e)]).concat(m.storrelser.map((s) => [s.eu, s.t]))).entries()]
+    .sort((a, b) => a[0] - b[0]);
+  const forslag = Math.max(100, Math.floor((m.lavest * 0.9) / 50) * 50);
+  return `<section class="boks varsel" id="varsel">
+    <h2>Følg prisen</h2>
+    <p class="liten">Få en e-post når skoen koster det du vil betale, i din størrelse. Du får én e-post per prisfall, og kan stoppe varselet når du vil.</p>
+    <form id="varselskjema" data-api="${esc(VARSEL_API)}" data-modell="${esc(m.nokkel)}" data-tittel="${esc(tittelFor(m))}">
+      <div class="felt2">
+        <label>Størrelse<select name="storrelse" required>${str.map(([eu, t]) => `<option value="${eu}"${eu === 44 ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+        <label>Varsle under<span class="kr"><input name="terskel" type="number" inputmode="numeric" min="100" max="20000" step="1" value="${forslag}" required> kr</span></label>
+      </div>
+      <label class="hel">Med frakt <input type="checkbox" name="medFrakt"></label>
+      <label class="hel-felt">E-post<input name="epost" type="email" autocomplete="email" required placeholder="navn@eksempel.no"></label>
+      <label class="samtykke"><input type="checkbox" name="samtykke" required><span>Jeg godtar at Skoop lagrer e-postadressen min for å sende dette varselet. <a href="../../personvern/">Les om personvern</a></span></label>
+      <button type="submit" class="til">Lag prisvarsel</button>
+      <p class="melding" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+<script>
+{
+  const f = document.getElementById('varselskjema');
+  const melding = f.querySelector('.melding');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (!f.dataset.api) { melding.textContent = 'Prisvarsel slås på rett før lansering. Takk for interessen!'; return; }
+    melding.textContent = 'Sender …';
+    try {
+      const svar = await fetch(f.dataset.api + '/api/varsel', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ epost: d.epost, modell: f.dataset.modell, tittel: f.dataset.tittel, storrelse: Number(d.storrelse),
+          terskel: Number(d.terskel), medFrakt: Boolean(d.medFrakt), samtykke: Boolean(d.samtykke) }) });
+      const r = await svar.json();
+      melding.textContent = r.ok ? 'Sjekk e-posten din og trykk på lenken for å slå på varselet.' : r.feil;
+      if (r.ok) f.reset();
+    } catch { melding.textContent = 'Fikk ikke kontakt. Prøv igjen litt senere.'; }
+  });
+}
+</script>`;
 }
 
 // Enkel trappegraf i SVG: ingen skript, virker overalt.
@@ -264,6 +310,18 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .graf { margin: 0; }
   .graf svg { width: 100%; height: 110px; display: block; background: linear-gradient(var(--linje) 1px, transparent 1px) 0 0 / 100% 25%; }
   .graf figcaption { display: flex; justify-content: space-between; gap: 8px; color: var(--soft); font-size: 12px; margin-top: 6px; flex-wrap: wrap; }
+  .varsel form { display: grid; gap: 12px; }
+  .varsel label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; color: var(--soft); }
+  .felt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Barlow, sans-serif; color: var(--ink); background: var(--bg);
+    border: 1.5px solid var(--linje); border-radius: 4px; padding: 10px; min-height: 46px; width: 100%; }
+  .varsel .kr { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+  .varsel .hel { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .varsel .samtykke { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--ink); }
+  .varsel input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--bane); flex: none; margin: 1px 0 0; }
+  .varsel button.til { border: 0; cursor: pointer; font-size: 18px; padding: 12px 16px; justify-self: start; background: var(--bane); color: #fff; }
+  .melding { margin: 0; font-weight: 600; }
+  .melding:empty { display: none; }
   footer { color: var(--soft); font-size: 13px; padding: 4px 2px 40px; max-width: 70ch; }
 </style>`;
 

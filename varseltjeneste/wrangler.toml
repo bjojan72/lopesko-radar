@@ -1,0 +1,22 @@
+# Varseltjenesten for Skoop: en Cloudflare Worker med en D1-database.
+# Oppsett: se docs/PRISVARSEL.md. Hemmeligheter (BREVO_KEY) legges inn med
+# `npx wrangler secret put BREVO_KEY`, aldri i denne filen.
+name = "skoop-varsel"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SIDE = "https://skooper.no"
+AVSENDER = "varsel@skooper.no"
+AVSENDER_NAVN = "Skoop"
+# Workerens egen adresse, brukes i avmeldlenkene. Fylles inn etter første publisering.
+API = "https://skoop-varsel.SETT-INN.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skoop-varsel"
+database_id = "SETT-INN-ID-FRA-CLOUDFLARE"
+
+# Sjekker prisene hver morgen kl 06:30 norsk vintertid, etter at nattjobben er ferdig.
+[triggers]
+crons = ["30 5 * * *"]

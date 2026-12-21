@@ -52,6 +52,9 @@ Navnet tåler dette: Skoop skooper inn alt en løper trenger. Mottoet nevner dr�
 
 ## Prisvarsel (ønsket 20. desember 2026)
 
+Status 21. desember: koden er ferdig og testet (skjema på modellsidene, varseltjeneste, e-poster, personvernside). Gjenstår: kontoer hos Cloudflare og Brevo, se docs/PRISVARSEL.md.
+
+
 Brukeren velger merke, modell, størrelse og en terskel («under 1 200 kr»), og får e-post når en butikk har skoen i den størrelsen under terskelen.
 
 - Kontrollen kjøres i den nattlige jobben, rett etter at prisene er hentet. Ett varsel per treff, ikke nytt varsel før prisen har vært over terskelen igjen.

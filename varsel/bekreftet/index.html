@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prisvarselet er på · Skoop</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bane: #C9432A; --bane-mork: #A63520;
+    --bg: light-dark(#F3F1EC, #121315); --kort: light-dark(#FFFFFF, #1C1E21);
+    --ink: light-dark(#16181D, #F1F0EC); --soft: light-dark(#5B5F66, #A7AAB0);
+    --linje: light-dark(#E2DFD8, #2C2F33);
+    --tall: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Barlow, system-ui, sans-serif; overflow-x: clip; }
+  a { color: inherit; }
+  .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
+  .bane svg.linjer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bane .inn { position: relative; max-width: 900px; margin: 0 auto; padding: 14px 16px 22px; }
+  .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .logo { font: 800 24px/1 var(--tall); text-decoration: none; }
+  .lenker { display: flex; gap: 12px; align-items: center; font-weight: 600; font-size: 14px; }
+  .demo { background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 4px; font-size: 13px; }
+  .bane h1 { font: 800 clamp(32px, 8vw, 52px)/1.02 var(--tall); margin: 22px 0 6px; }
+  .bane p { margin: 0; opacity: .95; }
+  .inn2 { max-width: 900px; margin: 0 auto; padding: 12px 16px 0; }
+  .boks { background: var(--kort); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+  .boks h2 { font: 800 24px/1.1 var(--tall); margin: 0 0 10px; }
+  .liten { color: var(--soft); font-size: 14px; margin: 0 0 10px; }
+  .rod { color: var(--bane); }
+  .tabell { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tabell th { text-align: left; color: var(--soft); font-weight: 600; font-size: 13px; padding: 0 6px 6px 0; }
+  .tabell td { border-top: 1px solid var(--linje); padding: 9px 6px 9px 0; vertical-align: middle; }
+  .tabell .nr { font: 800 20px/1 var(--tall); white-space: nowrap; }
+  .tabell s { color: var(--soft); font-size: 13px; }
+  .frakt { display: block; color: var(--soft); font-size: 12px; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
+  .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
+    font: 800 15px/1 var(--tall); padding: 8px 10px; border-radius: 3px; }
+  .til:focus-visible, a:focus-visible { outline: 3px solid var(--bane); outline-offset: 2px; }
+  .butikker { list-style: none; margin: 0; padding: 0; }
+  .butikker li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--linje); padding: 10px 0; }
+  .butikker li:first-child { border-top: 0; }
+  .modell { font-weight: 600; }
+  .fra { white-space: nowrap; color: var(--soft); }
+  .fra b { color: var(--ink); font: 800 18px/1 var(--tall); }
+  .graf { margin: 0; }
+  .graf svg { width: 100%; height: 110px; display: block; background: linear-gradient(var(--linje) 1px, transparent 1px) 0 0 / 100% 25%; }
+  .graf figcaption { display: flex; justify-content: space-between; gap: 8px; color: var(--soft); font-size: 12px; margin-top: 6px; flex-wrap: wrap; }
+  .varsel form { display: grid; gap: 12px; }
+  .varsel label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; color: var(--soft); }
+  .felt2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .varsel select, .varsel input[type=number], .varsel input[type=email] { font: 500 17px/1.2 Barlow, sans-serif; color: var(--ink); background: var(--bg);
+    border: 1.5px solid var(--linje); border-radius: 4px; padding: 10px; min-height: 46px; width: 100%; }
+  .varsel .kr { display: flex; align-items: center; gap: 6px; color: var(--ink); }
+  .varsel .hel { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .varsel .samtykke { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--ink); }
+  .varsel input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--bane); flex: none; margin: 1px 0 0; }
+  .varsel button.til { border: 0; cursor: pointer; font-size: 18px; padding: 12px 16px; justify-self: start; background: var(--bane); color: #fff; }
+  .melding { margin: 0; font-weight: 600; }
+  .melding:empty { display: none; }
+  footer { color: var(--soft); font-size: 13px; padding: 4px 2px 40px; max-width: 70ch; }
+</style>
+</head>
+<body>
+<header class="bane">
+  <div class="inn">
+    <div class="topplinje"><a class="logo" href="../../">Skoop</a><span class="lenker"><a href="../../sok/">Søk i din størrelse</a></span></div>
+    <h1>Prisvarselet er på</h1>
+  </div>
+</header>
+<main class="inn2">
+  <section class="boks">
+    <p>Takk! Vi sjekker prisene hver natt og sender deg en e-post når skoen koster det du ville betale.</p>
+    <p class="liten">Hver e-post har en lenke for å stoppe varselet.</p>
+  </section>
+</main>
+</body>
+</html>
