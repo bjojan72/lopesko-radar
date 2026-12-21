@@ -1,0 +1,5 @@
+# Sikringspunkter
+
+Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git revert --no-edit <commit>..HEAD` og push.
+
+- 2026-12-21 forside-v2: `d795c50`
