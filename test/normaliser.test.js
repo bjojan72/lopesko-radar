@@ -129,3 +129,17 @@ test('frakt fra feeden, ellers butikkens regel, ellers ukjent', async () => {
   assert.equal(finnFrakt(undefined, 1600, { frakt: 79, friFraktFra: 1500 }), 0);
   assert.equal(finnFrakt(undefined, 1000, {}), null);
 });
+
+test('Brooks: US-størrelse gjøres om med merkets egen tabell', async () => {
+  const { fraMerketsTabell } = await import('../src/normaliser/vare.js');
+  assert.deepEqual(fraMerketsTabell('Brooks', 'US 10'), { eu: 44, raa: '44 (US 10)' });
+  assert.equal(fraMerketsTabell('Brooks', '13').eu, 47.5);
+});
+
+test('breddekoder tolkes etter kjønn', async () => {
+  const { finnBredde } = await import('../src/normaliser/vare.js');
+  assert.equal(finnBredde('Brooks Ghost 17 Women (D)', 'dame'), 'bred');
+  assert.equal(finnBredde('Brooks Ghost 17 Men (D)', 'herre'), 'normal');
+  assert.equal(finnBredde('Brooks Ghost 17 Men (2E)', 'herre'), 'bred');
+  assert.equal(finnBredde('Brooks Adrenaline Women (2A)', 'dame'), 'smal');
+});

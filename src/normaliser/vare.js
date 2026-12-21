@@ -2,7 +2,7 @@
 // Alle ordlister ligger i data/ordlister.js, så de kan utvides uten å røre koden.
 
 import { tolkStorrelse } from './storrelse.js';
-import { STORRELSESTABELLER } from '../../data/storrelsestabeller.js';
+import { STORRELSESTABELLER, BREDDEKODER } from '../../data/storrelsestabeller.js';
 import { LOPESKO_ORD, IKKE_LOPESKO_ORD, BRED_ORD, SMAL_ORD, MERKE_ALIAS, KJONN_ORD } from '../../data/ordlister.js';
 
 export function normaliserVare(raa, butikk) {
@@ -27,7 +27,7 @@ export function normaliserVare(raa, butikk) {
     tittel,
     merke,
     kjonn: finnKjonn(raa.kjonn, tekst),
-    bredde: finnBredde(tekst),
+    bredde: finnBredde(tekst, finnKjonn(raa.kjonn, tekst)),
     erLopesko: erLopesko(tekst),
     storrelseEu: eu ?? fraTabell?.eu ?? null,
     storrelseRaa: fraTabell?.raa ?? storrelseRaa,
@@ -66,8 +66,12 @@ export function erLopesko(tekst) {
   return LOPESKO_ORD.some((o) => t.includes(o));
 }
 
-export function finnBredde(tekst) {
+export function finnBredde(tekst, kjonn) {
   const t = ` ${tekst.toLowerCase()} `;
+  // Breddekode i parentes, som «(D)» eller «(2E)». Tolkes etter kjønn, fordi D er bred for dame men normal for herre.
+  const kode = t.match(/\((2a|b|d|2e|4e)\)/)?.[1];
+  const tabell = BREDDEKODER[kjonn];
+  if (kode && tabell?.[kode]) return tabell[kode];
   if (BRED_ORD.some((o) => t.includes(o))) return 'bred';
   if (SMAL_ORD.some((o) => t.includes(o))) return 'smal';
   return 'normal';

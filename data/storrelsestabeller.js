@@ -12,4 +12,21 @@ export const STORRELSESTABELLER = {
       8: 42, 8.5: 42.5, 9: 43, 9.5: 44, 10: 45, 10.5: 45.5, 11: 46, 11.5: 46.5, 12: 47, 13: 48, 14: 49,
     },
   },
+  brooks: {
+    system: 'US',
+    // Kilde: Brooks sin egen størrelsesguide (brooksrunning.com, «Shoe size comparison»),
+    // sjekket 21.12.2026. Samme tabell gir UK = US minus 1.
+    tilEu: {
+      5: 37.5, 5.5: 38, 6: 38.5, 6.5: 39, 7: 40, 7.5: 40.5, 8: 41, 8.5: 42, 9: 42.5, 9.5: 43,
+      10: 44, 10.5: 44.5, 11: 45, 11.5: 45.5, 12: 46, 12.5: 46.5, 13: 47.5, 14: 48.5, 15: 49.5, 16: 50.5,
+    },
+  },
+};
+
+// Breddekoder. Samme bokstav betyr ulik bredde for herre og dame.
+// Kilde: Brooks «Shoe width comparison», sjekket 21.12.2026.
+// Herre: B smal, D normal, 2E bred, 4E ekstra bred. Dame: 2A smal, B normal, D bred, 2E ekstra bred.
+export const BREDDEKODER = {
+  herre: { b: 'smal', d: 'normal', '2e': 'bred', '4e': 'bred' },
+  dame: { '2a': 'smal', b: 'normal', d: 'bred', '2e': 'bred' },
 };
