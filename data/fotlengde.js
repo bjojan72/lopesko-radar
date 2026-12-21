@@ -3,6 +3,21 @@
 // Brukes av størrelsesomregneren i src/passform.js.
 
 export const FOTLENGDE = {
+  asics: {
+    // Kilde: asics.com «ASICS Size Guide», Men's Shoes Size Chart, kolonnen CM. Sjekket 21.12.2026.
+    // Asics ber kunden måle foten fra hæl til tå og sammenligne målet med denne tabellen,
+    // Men andre kilder sier at man skal legge 1–1,5 cm til fotmålet før man leser tabellen,
+    // og da er CM skolengde, ikke fotlengde. Gir over en størrelse for mye mot Hoka og adidas.
+    // Holdes derfor utenfor omregneren (ikkeIOmregner) til «Passet skoen?»-data viser hvordan den slår ut.
+    kilde: 'Asics sin offisielle størrelsestabell',
+    bareHerre: true,
+    ikkeIOmregner: true,
+    mm: {
+      36: 225, 37: 230, 37.5: 235, 38: 240, 39: 245, 39.5: 250, 40: 252.5, 40.5: 255, 41.5: 260, 42: 265,
+      42.5: 270, 43.5: 275, 44: 280, 44.5: 282.5, 45: 285, 46: 290, 46.5: 295, 47: 300, 48: 305,
+      48.5: 307.5, 49: 310, 49.5: 315, 50.5: 320,
+    },
+  },
   adidas: {
     // Kilde: adidas.com «Size Guide», Men's and women's adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
     // Samme tabell for herre og dame. JP-raden er skostørrelse, ikke fotlengde, og brukes ikke.

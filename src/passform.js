@@ -46,6 +46,8 @@ const HALV_MM = 4.2;
 /** Fotlengden størrelsen er laget for, eller null hvis vi mangler merkets tabell. */
 export function fotlengde(merke, eu, kjonn) {
   const m = FOTLENGDE[merke?.toLowerCase()];
+  if (!m || m.ikkeIOmregner) return null;
+  if (kjonn === 'dame' && m?.bareHerre) return null; // gjetter ikke dame fra herretabell
   const tabell = (kjonn === 'dame' && m?.dame) || m?.mm;
   if (!tabell) return null;
   const [n, mm] = Object.entries(tabell).map(([k, v]) => [Number(k), v])
@@ -69,7 +71,7 @@ export function modellAvvik(merke, modell = '', kjonn) {
 export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
   const fot = minSko?.fotMm ?? fotlengde(minSko?.merke, minSko?.str, kjonn);
   const tabell = FOTLENGDE[malMerke?.toLowerCase()];
-  if (fot == null || !tabell) return null;
+  if (fot == null || !tabell || tabell.ikkeIOmregner || (kjonn === 'dame' && tabell.bareHerre)) return null;
   const halve = (minSko.passform === 'liten' ? 1 : minSko.passform === 'stor' ? -1 : 0)
     - modellAvvik(minSko.merke, minSko.modell, kjonn) + modellAvvik(malMerke, modell, kjonn);
   const mal = fot + halve * HALV_MM;
@@ -84,7 +86,7 @@ export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
   return storrelseIMerke({ fotMm: mm, passform: 'passe' }, malMerke, { modell, kjonn });
 }
 
-export const MERKER_MED_TABELL = Object.keys(FOTLENGDE);
+export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).filter((m) => !FOTLENGDE[m].ikkeIOmregner);
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {

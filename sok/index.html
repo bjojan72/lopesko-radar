@@ -339,7 +339,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     $('ms-svar').textContent = a
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren. Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.`
       : '';
-    const navn = (m) => ({ adidas: 'adidas', hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
+    const navn = (m) => ({ adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', nike: 'Nike' }[m] ?? m);
     const fotMm = valg.fotCm ? valg.fotCm * 10 : null;
     const rader = (fotMm || valg.minSko) && MERKER_MED_TABELL
       .map((m) => [m, fotMm ? storrelseForFot(fotMm, m, { kjonn: valg.kjonn }) : storrelseIMerke(valg.minSko, m, { kjonn: valg.kjonn })])

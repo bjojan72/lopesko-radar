@@ -95,3 +95,10 @@ test('adidas: offisiell fotlengde, EU 44 er laget for 27,1 cm', async () => {
   // Hoka 44 (272 mm) passer akkurat → adidas 44 (271 mm)
   assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'adidas').eu, 44);
 });
+
+test('Asics holdes utenfor omregneren fordi CM ser ut til å være skolengde', async () => {
+  const { fotlengde, storrelseIMerke, MERKER_MED_TABELL } = await import('../src/passform.js');
+  assert.equal(MERKER_MED_TABELL.includes('asics'), false);
+  assert.equal(fotlengde('asics', 43.5), null);
+  assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'asics'), null);
+});
