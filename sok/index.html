@@ -70,11 +70,21 @@
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .tag { font-size: 13px; font-weight: 600; color: var(--bane); }
   .pris { text-align: right; text-decoration: none; }
+  .pris .frakt { display: block; color: var(--soft); font-size: 12px; margin-top: 2px; }
   .pris .tilbutikk { display: block; margin-top: 8px; font: 800 14px/1 var(--tall); color: var(--soft); }
   .pris:hover .tilbutikk { color: var(--bane); }
   .pris b { display: block; font: 800 28px/1 var(--tall); }
   .pris s { display: block; color: var(--soft); font-size: 14px; margin-top: 3px; }
   .pris .spar { display: inline-block; margin-top: 6px; background: var(--bane); color: #fff; font: 800 16px/1 var(--tall); padding: 4px 7px; border-radius: 2px; }
+  /* Liste over de billigste butikkene, åpnes ved klikk */
+  .flere { grid-column: 1 / -1; order: 9; margin: 6px 0 0 50px; border-top: 1px solid var(--linje); padding-top: 8px; }
+  .flere summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--bane); min-height: 32px; display: flex; align-items: center; }
+  .flere ol { list-style: none; margin: 4px 0 0; padding: 0; }
+  .flere li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--linje); }
+  .flere li:first-child { border-top: 0; }
+  .flere li > span { display: flex; flex-direction: column; }
+  .flere .liten { color: var(--soft); font-size: 13px; }
+  .kjop { white-space: nowrap; font: 800 17px/1 var(--tall); text-decoration: none; background: var(--ink); color: var(--kort); padding: 8px 10px; border-radius: 3px; }
   .tom { background: var(--kort); border-radius: 6px; padding: 22px; color: var(--soft); grid-column: 1 / -1; }
   footer { color: var(--soft); font-size: 13px; padding: 0 2px 40px; max-width: 70ch; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -103,6 +113,8 @@
     <div class="rad" id="storrelser"></div>
     <div class="lbl">Passform</div>
     <div class="rad" id="bredde"></div>
+    <div class="lbl">Pris</div>
+    <div class="rad" id="frakt"></div>
   </section>
 
   <div class="resultat"><h2 id="overskrift">Resultatliste</h2><span>Størst besparelse øverst</span></div>
@@ -122,11 +134,12 @@
   const KJONN = [['herre', 'Herre'], ['dame', 'Dame']];
   const STORRELSER = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
   const BREDDE = [['', 'Alle'], ['normal', 'Normal'], ['bred', 'Bred']];
+  const FRAKT = [[false, 'Uten frakt'], [true, 'Med frakt']];
   const kr = (n) => n.toLocaleString('nb-NO') + ' kr';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let valg = { kjonn: 'herre', str: [], bredde: '' };
+  let valg = { kjonn: 'herre', str: [], bredde: '', frakt: false };
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
   let data = { tilbud: [] };
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
@@ -140,6 +153,20 @@
   // Samme regel som motoren: en tredjedel opp eller ned teller som din størrelse.
   const passer = (eu) => valg.str.some((v) => Math.abs(eu - v) <= 0.34);
 
+  // De billigste butikkene for skoen i valgte størrelser, så man kan velge butikk selv.
+  function butikkliste(t) {
+    return (t.butikker ?? []).map((b) => {
+      const str = valg.str.length ? b.str.filter((s) => passer(s.eu)) : b.str;
+      if (!str.length) return null;
+      const best = str.reduce((a, c) => (sum(c) < sum(a) ? c : a));
+      return { navn: b.navn, pris: best.pris, forpris: best.forpris, frakt: best.frakt, total: sum(best), lenke: best.lenke ?? b.lenke, str };
+    }).filter(Boolean).sort((a, b) => a.total - b.total).slice(0, 5);
+  }
+
+  // Prisen brukeren sammenligner: med eller uten frakt. Ukjent frakt regnes som 0, men vises som ukjent.
+  const sum = (s) => s.pris + (valg.frakt ? (s.frakt ?? 0) : 0);
+  const fraktTekst = (f) => (f == null ? 'frakt ukjent' : f === 0 ? 'fri frakt' : `inkl. ${kr(f)} frakt`);
+
   function treff() {
     return data.tilbud
       .filter((t) => !valg.kjonn || [valg.kjonn, 'unisex', 'ukjent'].includes(t.kjonn))
@@ -147,12 +174,14 @@
       .map((t) => {
         const str = valg.str.length ? t.str.filter((s) => passer(s.eu)) : t.str;
         if (!str.length) return null;
-        const best = str.reduce((a, b) => (b.pris < a.pris ? b : a));
-        return { ...t, str, pris: best.pris, forpris: best.forpris ?? t.forpris, butikk: best.butikk ?? t.butikk,
-          lenke: best.lenke ?? t.lenke, spart: (best.forpris ?? t.forpris) - best.pris };
+        const liste = butikkliste(t);
+        const best = liste[0] ?? { ...str.reduce((a, c) => (sum(c) < sum(a) ? c : a)), navn: t.butikk };
+        best.total ??= sum(best);
+        return { ...t, str, liste, pris: best.pris, forpris: best.forpris ?? t.forpris, frakt: best.frakt, total: best.total,
+          butikk: best.navn, lenke: best.lenke ?? t.lenke, spart: (best.forpris ?? t.forpris) - best.pris };
       })
       .filter(Boolean)
-      .sort((a, b) => b.spart - a.spart || a.pris - b.pris);
+      .sort((a, b) => b.spart - a.spart || a.total - b.total);
   }
 
   function kort(t, i) {
@@ -166,7 +195,14 @@
         <div class="str">${t.str.map((s) => `<span>${esc(s.t)}</span>`).join('')}</div>
         ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}
       </div>
-      <a class="pris" href="${esc(t.lenke)}" target="_blank" rel="noopener sponsored" aria-label="Til ${esc(t.butikk)}"><b>${kr(t.pris)}</b>${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s><span class="spar">−${kr(t.spart)}</span>` : ''}<span class="tilbutikk">Til butikk ›</span></a>
+      ${(() => {
+        const liste = t.liste;
+        if (liste.length < 2) return '';
+        return `<details class="flere"><summary>Se de ${liste.length} billigste butikkene</summary><ol>${liste.map((b) => `
+          <li><span><b>${esc(b.navn)}</b><span class="liten">Str. ${b.str.map((s) => esc(s.t)).join(', ')}${valg.frakt ? ` · ${fraktTekst(b.frakt)}` : ''}</span></span>
+            <a class="kjop" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">${kr(b.total)} ›</a></li>`).join('')}</ol></details>`;
+      })()}
+      <a class="pris" href="${esc(t.lenke)}" target="_blank" rel="noopener sponsored" aria-label="Til ${esc(t.butikk)}"><b>${kr(t.total)}</b>${valg.frakt ? `<span class="frakt">${fraktTekst(t.frakt)}</span>` : ''}${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s><span class="spar">−${kr(t.spart)}</span>` : ''}<span class="tilbutikk">Til butikk ›</span></a>
     </div>`;
   }
 
@@ -175,6 +211,7 @@
     knapper($('storrelser'), 'lapp', STORRELSER.map((s) => [s, String(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
+    knapper($('frakt'), 'fane', FRAKT, (v) => valg.frakt === v, (v) => { valg.frakt = v; });
 
     const liste = treff();
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.join(' og ')}` : 'Laveste pris i din størrelse';

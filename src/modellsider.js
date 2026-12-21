@@ -40,7 +40,7 @@ export function lagModeller(db, { butikker = alleButikker, dager = HISTORIKK_DAG
     if (!m.bilde && r.bilde) m.bilde = r.bilde;
     m.tilbud.push({
       butikk: navn[r.butikk] ?? r.butikk, eu: r.storrelse_eu, t: r.storrelse_raa,
-      pris: r.pris, forpris: r.forpris, bredde: r.bredde, lenke: r.lenke,
+      pris: r.pris, forpris: r.forpris, frakt: r.frakt, bredde: r.bredde, lenke: r.lenke,
     });
   }
   // Prisgrafen: laveste pris for modellen hver dag, uansett butikk og størrelse.
@@ -95,6 +95,7 @@ export async function skrivSider(db, { mappe = 'sko', ...valg } = {}) {
 
 const kr = (n) => `${n.toLocaleString('nb-NO').replace(/\s/g, '\u00a0')}\u00a0kr`;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const frakt = (f) => (f == null ? '' : `<span class="frakt">${f === 0 ? 'Fri frakt' : `+ ${kr(f)} frakt`}</span>`);
 const KJONN = { herre: 'herre', dame: 'dame', barn: 'barn' };
 const tittelFor = (m) => `${m.merke} ${m.navn}${KJONN[m.kjonn] ? ` ${KJONN[m.kjonn]}` : ''}`;
 const datoTekst = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('nb-NO', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -129,7 +130,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
       <thead><tr><th>Str.</th><th>Pris</th><th>Butikk</th><th></th></tr></thead>
       <tbody>${m.storrelser.map((s) => `
         <tr><td class="nr">${esc(s.t)}</td>
-          <td><b>${kr(s.pris)}</b>${s.forpris > s.pris ? ` <s>${kr(s.forpris)}</s>` : ''}${s.bredde === 'bred' ? ' <span class="tag">Bred</span>' : ''}</td>
+          <td><b>${kr(s.pris)}</b>${s.forpris > s.pris ? ` <s>${kr(s.forpris)}</s>` : ''}${s.bredde === 'bred' ? ' <span class="tag">Bred</span>' : ''}${frakt(s.frakt)}</td>
           <td>${esc(s.butikk)}</td>
           <td><a class="til" href="${esc(s.lenke)}" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>`).join('')}
       </tbody>
@@ -143,7 +144,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
   <section class="boks">
     <h2>Butikker</h2>
     <ul class="butikker">${m.butikker.map((b) => `
-      <li><span><b>${esc(b.butikk)}</b><br><span class="liten">${b.antall} ${b.antall === 1 ? 'størrelse' : 'størrelser'} på lager</span></span>
+      <li><span><b>${esc(b.butikk)}</b><br><span class="liten">${b.antall} ${b.antall === 1 ? 'størrelse' : 'størrelser'} på lager${b.frakt == null ? '' : b.frakt === 0 ? ' · fri frakt' : ` · frakt ${kr(b.frakt)}`}</span></span>
         <a class="til" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">Fra ${kr(b.pris)}</a></li>`).join('')}
     </ul>
   </section>
@@ -249,6 +250,7 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .tabell td { border-top: 1px solid var(--linje); padding: 9px 6px 9px 0; vertical-align: middle; }
   .tabell .nr { font: 800 20px/1 var(--tall); white-space: nowrap; }
   .tabell s { color: var(--soft); font-size: 13px; }
+  .frakt { display: block; color: var(--soft); font-size: 12px; }
   .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
   .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
     font: 800 15px/1 var(--tall); padding: 8px 10px; border-radius: 3px; }

@@ -1,0 +1,5 @@
+SKU,Name,Description,Category,Price,Shipping,Currency,Instock,ProductUrl,ImageUrl,TrackingUrl,Brand,OriginalPrice,Ean,gender,item_group_id,size,color
+C1_44,HOKA Clifton 10 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1429,0,NOK,yes,https://eksempel.no/c/clifton,,,Hoka,2199,0196565000501,male,C1,44,Blue
+C1_45,HOKA Clifton 10 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1429,0,NOK,yes,https://eksempel.no/c/clifton,,,Hoka,2199,0196565000502,male,C1,45,Blue
+C2_44,ASICS Novablast 5 Herre,Lett løpesko,- no-no - herre - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/novablast,,,ASICS,1999,0196565000601,male,C2,44,Black
+C3_44,Brooks Ghost 17 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1649,0,NOK,yes,https://eksempel.no/c/ghost,,,Brooks,1899,0196565000701,male,C3,44,Black

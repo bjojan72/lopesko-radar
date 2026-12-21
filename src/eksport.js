@@ -42,14 +42,17 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
       g = {
         tittel: `${r.merke} ${navnModell}${kj}`, merke: r.merke, side, butikk: navn[r.butikk] ?? r.butikk,
         kjonn: r.kjonn, bredde: r.bredde, bilde: r.bilde, lenke: r.lenke,
-        pris: r.pris, forpris: r.forpris, lavest30: false, falt: false, butikker: new Set(), str: new Map(),
+        pris: r.pris, forpris: r.forpris, lavest30: false, falt: false, butikker: new Map(), str: new Map(),
       };
       grupper.set(side, g);
     }
-    g.butikker.add(r.butikk);
+    // Alle butikkene med sine priser per størrelse, så brukeren kan velge butikk selv.
+    let b = g.butikker.get(r.butikk);
+    if (!b) g.butikker.set(r.butikk, b = { navn: navn[r.butikk] ?? r.butikk, lenke: r.lenke, str: [] });
+    b.str.push({ eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, frakt: r.frakt, lenke: r.lenke });
     if (r.bredde === 'bred') g.bredde = 'bred';
     const s = g.str.get(r.storrelse_eu);
-    if (!s || r.pris < s.pris) g.str.set(r.storrelse_eu, { eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, butikk: navn[r.butikk] ?? r.butikk, lenke: r.lenke });
+    if (!s || r.pris < s.pris) g.str.set(r.storrelse_eu, { eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, frakt: r.frakt, butikk: navn[r.butikk] ?? r.butikk, lenke: r.lenke });
     if (r.pris < g.pris) Object.assign(g, { pris: r.pris, forpris: r.forpris, lenke: r.lenke, butikk: navn[r.butikk] ?? r.butikk });
     // «Lavest på 30 dager» gjelder modellen: dagens beste pris er like lav som den laveste
     // vi har sett på 30 dager, i alle størrelser og butikker. Krever litt historikk først.
@@ -60,6 +63,7 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
   const tilbud = [...grupper.values()].map(({ butikker: b, str, laveste, nokHistorikk, ...g }) => ({
     ...g, lavest30: Boolean(nokHistorikk) && g.pris <= laveste,
     antallButikker: b.size, str: [...str.values()].sort((a, c) => a.eu - c.eu),
+    butikker: [...b.values()].map((x) => ({ ...x, str: x.str.sort((a, c) => a.eu - c.eu) })),
   }));
   return { dato, tilbud };
 }
@@ -93,8 +97,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--demo')) {
     const db = apneDb(':memory:');
     const butikker = [
-      { id: 'demo', navn: 'Demobutikk A', format: 'google-xml', kilde: 'test/fixtures/demo.xml' },
+      { id: 'demo', navn: 'Demobutikk A', format: 'google-xml', kilde: 'test/fixtures/demo.xml', frakt: 79, friFraktFra: 1500 },
       { id: 'demob', navn: 'Demobutikk B', format: 'csv', kilde: 'test/fixtures/demo-b.csv' },
+      { id: 'democ', navn: 'Demobutikk C', format: 'csv', kilde: 'test/fixtures/demo-c.csv' },
     ];
     const dato = new Date().toISOString().slice(0, 10);
     await hentAlle({ db, butikker, dato, logg: () => {} });

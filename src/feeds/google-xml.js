@@ -19,6 +19,8 @@ export function lesGoogleXml(xml) {
       lenke: f('g:link') ?? f('link'),
       bilde: f('g:image_link'),
       tilgjengelig: f('g:availability'),
+      // <g:shipping><g:price>49 NOK</g:price></g:shipping>
+      frakt: felt(f('g:shipping') ?? '', 'g:price'),
     });
   }
   return varer.filter((v) => v.id && (v.tilgjengelig ?? 'in stock') !== 'out of stock');

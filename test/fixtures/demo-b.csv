@@ -1,8 +1,8 @@
 SKU,Name,Description,Category,Price,Shipping,Currency,Instock,ProductUrl,ImageUrl,TrackingUrl,Brand,OriginalPrice,Ean,gender,item_group_id,size,color
-B1_44,Hoka Clifton 10 M Black/White,Dempet løpesko,- no-no - herre - sko - løpesko,1499,,NOK,yes,https://eksempel.no/b/clifton,,,Hoka,2199,0196565000101,male,B1,44,Black
-B1_45,Hoka Clifton 10 M Black/White,Dempet løpesko,- no-no - herre - sko - løpesko,1449,,NOK,yes,https://eksempel.no/b/clifton,,,Hoka,2199,0196565000102,male,B1,45,Black
-B1_46,Hoka Clifton 10 M Black/White,Dempet løpesko,- no-no - herre - sko - løpesko,1449,,NOK,yes,https://eksempel.no/b/clifton,,,Hoka,2199,0196565000103,male,B1,46,Black
-B2_44,"ASICS Novablast 5, herre",Lett løpesko,- no-no - herre - sko - løpesko,1249,,NOK,yes,https://eksempel.no/b/novablast,,,ASICS,1999,0196565000201,male,B2,44,Blue
-B3_44,Brooks Ghost 17 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1599,,NOK,yes,https://eksempel.no/b/ghost,,,Brooks,1899,0196565000301,male,B3,44,Grey
-B3_43,Brooks Ghost 17 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1599,,NOK,yes,https://eksempel.no/b/ghost,,,Brooks,1899,0196565000302,male,B3,43,Grey
-B4_39,On Cloudmonster 2 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1690,,NOK,yes,https://eksempel.no/b/cloudmonster,,,On,2300,0196565000401,female,B4,39,White
+B1_44,Hoka Clifton 10 M Black/White,Dempet løpesko,- no-no - herre - sko - løpesko,1499,49,NOK,yes,https://eksempel.no/b/clifton,,,Hoka,2199,0196565000101,male,B1,44,Black
+B1_45,Hoka Clifton 10 M Black/White,Dempet løpesko,- no-no - herre - sko - løpesko,1449,49,NOK,yes,https://eksempel.no/b/clifton,,,Hoka,2199,0196565000102,male,B1,45,Black
+B1_46,Hoka Clifton 10 M Black/White,Dempet løpesko,- no-no - herre - sko - løpesko,1449,49,NOK,yes,https://eksempel.no/b/clifton,,,Hoka,2199,0196565000103,male,B1,46,Black
+B2_44,"ASICS Novablast 5, herre",Lett løpesko,- no-no - herre - sko - løpesko,1249,49,NOK,yes,https://eksempel.no/b/novablast,,,ASICS,1999,0196565000201,male,B2,44,Blue
+B3_44,Brooks Ghost 17 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1599,49,NOK,yes,https://eksempel.no/b/ghost,,,Brooks,1899,0196565000301,male,B3,44,Grey
+B3_43,Brooks Ghost 17 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1599,49,NOK,yes,https://eksempel.no/b/ghost,,,Brooks,1899,0196565000302,male,B3,43,Grey
+B4_39,On Cloudmonster 2 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1690,49,NOK,yes,https://eksempel.no/b/cloudmonster,,,On,2300,0196565000401,female,B4,39,White

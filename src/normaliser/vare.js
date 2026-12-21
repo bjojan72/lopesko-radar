@@ -18,6 +18,7 @@ export function normaliserVare(raa, butikk) {
 
   const pris = tilKroner(raa.salgspris) ?? tilKroner(raa.pris);
   const forpris = tilKroner(raa.pris);
+  const frakt = finnFrakt(raa.frakt, pris, butikk);
 
   return {
     vareId: `${butikk.id}:${raa.id}`,
@@ -32,6 +33,7 @@ export function normaliserVare(raa, butikk) {
     storrelseRaa: fraTabell?.raa ?? storrelseRaa,
     pris,
     forpris: forpris && pris && forpris > pris ? forpris : pris,
+    frakt,
     lenke: raa.lenke ?? '',
     bilde: raa.bilde ?? '',
   };
@@ -47,6 +49,15 @@ export function fraMerketsTabell(merke, storrelse, system) {
   if (!/^\d{1,2}(\.5)?$/.test(s)) return null;
   const eu = tabell.tilEu[Number(s)];
   return eu ? { eu, raa: `${eu} (${tabell.system} ${s})` } : null;
+}
+
+// Frakt fra feeden hvis den står der (0 betyr fri frakt). Ellers butikkens egen regel
+// i config/butikker.js, for eksempel { frakt: 79, friFraktFra: 1000 }. Ukjent blir null.
+export function finnFrakt(verdi, pris, butikk = {}) {
+  const tall = String(verdi ?? '').replace(/[^\d.,]/g, '').replace(',', '.');
+  if (tall !== '' && Number.isFinite(Number(tall))) return Math.round(Number(tall));
+  if (butikk.frakt == null) return null;
+  return butikk.friFraktFra != null && pris >= butikk.friFraktFra ? 0 : butikk.frakt;
 }
 
 export function erLopesko(tekst) {

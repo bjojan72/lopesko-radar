@@ -21,6 +21,7 @@ export function apneDb(fil = 'data/priser.db') {
       storrelse_raa TEXT,
       lenke         TEXT,
       bilde         TEXT,
+      frakt         INTEGER,
       sist_sett     TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS priser (
@@ -33,17 +34,19 @@ export function apneDb(fil = 'data/priser.db') {
     CREATE INDEX IF NOT EXISTS varer_storrelse ON varer (storrelse_eu);
     CREATE INDEX IF NOT EXISTS varer_gruppe ON varer (gruppe);
   `);
+  // Eldre databaser mangler fraktkolonnen.
+  try { db.exec('ALTER TABLE varer ADD COLUMN frakt INTEGER'); } catch {}
   return db;
 }
 
 export function lagreVarer(db, varer, dato) {
   const vare = db.prepare(`
-    INSERT INTO varer (vare_id, butikk, gruppe, tittel, merke, kjonn, bredde, storrelse_eu, storrelse_raa, lenke, bilde, sist_sett)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO varer (vare_id, butikk, gruppe, tittel, merke, kjonn, bredde, storrelse_eu, storrelse_raa, lenke, bilde, frakt, sist_sett)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (vare_id) DO UPDATE SET
       tittel = excluded.tittel, merke = excluded.merke, kjonn = excluded.kjonn, bredde = excluded.bredde,
       storrelse_eu = excluded.storrelse_eu, storrelse_raa = excluded.storrelse_raa,
-      lenke = excluded.lenke, bilde = excluded.bilde, sist_sett = excluded.sist_sett
+      lenke = excluded.lenke, bilde = excluded.bilde, frakt = excluded.frakt, sist_sett = excluded.sist_sett
   `);
   const pris = db.prepare(`
     INSERT INTO priser (vare_id, dato, pris, forpris) VALUES (?, ?, ?, ?)
@@ -53,7 +56,7 @@ export function lagreVarer(db, varer, dato) {
   try {
     for (const v of varer) {
       vare.run(v.vareId, v.butikk, v.gruppe, v.tittel, v.merke, v.kjonn, v.bredde,
-        v.storrelseEu, v.storrelseRaa, v.lenke, v.bilde, dato);
+        v.storrelseEu, v.storrelseRaa, v.lenke, v.bilde, v.frakt ?? null, dato);
       pris.run(v.vareId, dato, v.pris, v.forpris);
     }
     db.exec('COMMIT');

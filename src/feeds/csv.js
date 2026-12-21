@@ -22,6 +22,7 @@ const KOLONNER = {
   bilde: ['merchant_image_url', 'aw_image_url', 'imageurl', 'image_url', 'image'],
   tilgjengelig: ['in_stock', 'instock', 'stock_status', 'availability'],
   ean: ['ean', 'gtin', 'product_gtin'],
+  frakt: ['shipping', 'delivery_cost', 'shipping_cost'],
 };
 
 export function lesCsv(tekst) {

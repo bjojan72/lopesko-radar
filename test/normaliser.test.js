@@ -120,3 +120,12 @@ test('Adtraction Extras pakkes ut, og «Løping - Sko» er løpesko', async () =
   assert.equal(meindl.kjonn, 'dame');
   assert.equal(tee.erLopesko, false);
 });
+
+test('frakt fra feeden, ellers butikkens regel, ellers ukjent', async () => {
+  const { finnFrakt } = await import('../src/normaliser/vare.js');
+  assert.equal(finnFrakt('49 NOK', 1000), 49);
+  assert.equal(finnFrakt('0', 1000), 0, '0 betyr fri frakt');
+  assert.equal(finnFrakt('', 1000, { frakt: 79, friFraktFra: 1500 }), 79);
+  assert.equal(finnFrakt(undefined, 1600, { frakt: 79, friFraktFra: 1500 }), 0);
+  assert.equal(finnFrakt(undefined, 1000, {}), null);
+});
