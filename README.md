@@ -15,7 +15,7 @@ npm test                                   # 11 tester, skal være grønne
 npm run hent                               # henter feeds og lagrer dagens priser
 npm run sok -- 43 44 --kjonn herre         # billigste løpesko i 43 og 44
 npm run sok -- 44 --kjonn herre --bredde bred
-npm run eksport                           # skriver sok/tilbud.json til søkesiden
+npm run eksport                           # skriver sok/tilbud.json og modellsidene i sko/
 npm run demo                              # søkesiden med eksempeldata
 ```
 

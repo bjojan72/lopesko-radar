@@ -61,15 +61,17 @@
   .kort { display: grid; grid-template-columns: 38px 1fr auto; gap: 4px 12px; align-items: start;
     background: var(--kort); border-radius: 6px; padding: 14px 14px 14px 10px; text-decoration: none; color: inherit;
     border-left: 5px solid var(--bane); }
-  .kort:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
   .plass { font: 800 26px/1 var(--tall); color: var(--soft); text-align: center; padding-top: 2px; }
-  .modell { font-weight: 600; line-height: 1.3; }
+  .modell { display: block; font-weight: 600; line-height: 1.3; text-decoration: underline; text-decoration-color: var(--linje); text-underline-offset: 3px; }
+  .modell:hover { text-decoration-color: var(--bane); }
   .butikk { color: var(--soft); font-size: 14px; }
   .str { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .str span { font: 600 14px/1 var(--tall); border: 1px solid var(--linje); border-radius: 2px; padding: 4px 6px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .tag { font-size: 13px; font-weight: 600; color: var(--bane); }
-  .pris { text-align: right; }
+  .pris { text-align: right; text-decoration: none; }
+  .pris .tilbutikk { display: block; margin-top: 8px; font: 800 14px/1 var(--tall); color: var(--soft); }
+  .pris:hover .tilbutikk { color: var(--bane); }
   .pris b { display: block; font: 800 28px/1 var(--tall); }
   .pris s { display: block; color: var(--soft); font-size: 14px; margin-top: 3px; }
   .pris .spar { display: inline-block; margin-top: 6px; background: var(--bane); color: #fff; font: 800 16px/1 var(--tall); padding: 4px 7px; border-radius: 2px; }
@@ -145,8 +147,9 @@
       .map((t) => {
         const str = valg.str.length ? t.str.filter((s) => passer(s.eu)) : t.str;
         if (!str.length) return null;
-        const pris = Math.min(...str.map((s) => s.pris));
-        return { ...t, str, pris, spart: t.forpris - pris };
+        const best = str.reduce((a, b) => (b.pris < a.pris ? b : a));
+        return { ...t, str, pris: best.pris, forpris: best.forpris ?? t.forpris, butikk: best.butikk ?? t.butikk,
+          lenke: best.lenke ?? t.lenke, spart: (best.forpris ?? t.forpris) - best.pris };
       })
       .filter(Boolean)
       .sort((a, b) => b.spart - a.spart || a.pris - b.pris);
@@ -155,16 +158,16 @@
   function kort(t, i) {
     const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform'].filter(Boolean);
     const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
-    return `<a class="kort" href="${esc(t.lenke)}" target="_blank" rel="noopener sponsored">
+    return `<div class="kort">
       <div class="plass">${i + 1}</div>
       <div>
-        <div class="modell">${esc(t.tittel)}</div>
-        <div class="butikk">${esc(t.butikk)}${pct ? ` · ${pct} % rabatt` : ''}</div>
+        <a class="modell" href="../sko/${encodeURIComponent(t.side)}/">${esc(t.tittel)}</a>
+        <div class="butikk">${esc(t.butikk)}${pct ? ` · ${pct} % rabatt` : ''}${t.antallButikker > 1 ? ` · <a href="../sko/${encodeURIComponent(t.side)}/">${t.antallButikker} butikker</a>` : ''}</div>
         <div class="str">${t.str.map((s) => `<span>${esc(s.t)}</span>`).join('')}</div>
         ${tags.length ? `<div class="tags">${tags.map((x) => `<span class="tag">${x}</span>`).join('')}</div>` : ''}
       </div>
-      <div class="pris"><b>${kr(t.pris)}</b>${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s><span class="spar">−${kr(t.spart)}</span>` : ''}</div>
-    </a>`;
+      <a class="pris" href="${esc(t.lenke)}" target="_blank" rel="noopener sponsored" aria-label="Til ${esc(t.butikk)}"><b>${kr(t.pris)}</b>${t.forpris > t.pris ? `<s>${kr(t.forpris)}</s><span class="spar">−${kr(t.spart)}</span>` : ''}<span class="tilbutikk">Til butikk ›</span></a>
+    </div>`;
   }
 
   function tegn() {

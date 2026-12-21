@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle løpesko · Skoop</title>
+<meta name="description" content="Alle løpeskoene Skoop følger, med laveste pris i dag.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bane: #C9432A; --bane-mork: #A63520;
+    --bg: light-dark(#F3F1EC, #121315); --kort: light-dark(#FFFFFF, #1C1E21);
+    --ink: light-dark(#16181D, #F1F0EC); --soft: light-dark(#5B5F66, #A7AAB0);
+    --linje: light-dark(#E2DFD8, #2C2F33);
+    --tall: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Barlow, system-ui, sans-serif; overflow-x: clip; }
+  a { color: inherit; }
+  .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
+  .bane svg.linjer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bane .inn { position: relative; max-width: 900px; margin: 0 auto; padding: 14px 16px 22px; }
+  .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .logo { font: 800 24px/1 var(--tall); text-decoration: none; }
+  .lenker { display: flex; gap: 12px; align-items: center; font-weight: 600; font-size: 14px; }
+  .demo { background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 4px; font-size: 13px; }
+  .bane h1 { font: 800 clamp(32px, 8vw, 52px)/1.02 var(--tall); margin: 22px 0 6px; }
+  .bane p { margin: 0; opacity: .95; }
+  .inn2 { max-width: 900px; margin: 0 auto; padding: 12px 16px 0; }
+  .boks { background: var(--kort); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+  .boks h2 { font: 800 24px/1.1 var(--tall); margin: 0 0 10px; }
+  .liten { color: var(--soft); font-size: 14px; margin: 0 0 10px; }
+  .rod { color: var(--bane); }
+  .tabell { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tabell th { text-align: left; color: var(--soft); font-weight: 600; font-size: 13px; padding: 0 6px 6px 0; }
+  .tabell td { border-top: 1px solid var(--linje); padding: 9px 6px 9px 0; vertical-align: middle; }
+  .tabell .nr { font: 800 20px/1 var(--tall); white-space: nowrap; }
+  .tabell s { color: var(--soft); font-size: 13px; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
+  .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
+    font: 800 15px/1 var(--tall); padding: 8px 10px; border-radius: 3px; }
+  .til:focus-visible, a:focus-visible { outline: 3px solid var(--bane); outline-offset: 2px; }
+  .butikker { list-style: none; margin: 0; padding: 0; }
+  .butikker li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--linje); padding: 10px 0; }
+  .butikker li:first-child { border-top: 0; }
+  .modell { font-weight: 600; }
+  .fra { white-space: nowrap; color: var(--soft); }
+  .fra b { color: var(--ink); font: 800 18px/1 var(--tall); }
+  .graf { margin: 0; }
+  .graf svg { width: 100%; height: 110px; display: block; background: linear-gradient(var(--linje) 1px, transparent 1px) 0 0 / 100% 25%; }
+  .graf figcaption { display: flex; justify-content: space-between; gap: 8px; color: var(--soft); font-size: 12px; margin-top: 6px; flex-wrap: wrap; }
+  footer { color: var(--soft); font-size: 13px; padding: 4px 2px 40px; max-width: 70ch; }
+</style>
+</head>
+<body>
+<header class="bane">
+  <svg class="linjer" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.6">
+      <path d="M-10 60 C 140 60, 260 80, 420 150"/><path d="M-10 90 C 140 90, 250 110, 420 185"/>
+      <path d="M-10 120 C 140 120, 240 140, 420 220"/><path d="M-10 150 C 140 150, 230 170, 420 255"/>
+    </g>
+  </svg>
+  <div class="inn">
+    <div class="topplinje"><a class="logo" href="../">Skoop</a>
+      <span class="lenker"><span class="demo">Eksempeldata</span><a href="../sok/">Søk i din størrelse</a></span></div>
+    <h1>Alle løpesko</h1><p>11 modeller · priser fra 21. desember 2026</p>
+  </div>
+</header>
+<main class="inn2">
+  <section class="boks">
+    <h2>adidas</h2>
+    <ul class="butikker">
+      <li><a class="modell" href="adidas-adizero-evo-sl-herre/">adidas Adizero Evo SL herre</a><span class="fra">fra <b>1 350 kr</b></span></li>
+    </ul>
+  </section>
+  <section class="boks">
+    <h2>ASICS</h2>
+    <ul class="butikker">
+      <li><a class="modell" href="asics-gel-nimbus-27-herre/">ASICS Gel-Nimbus 27 herre</a><span class="fra">fra <b>1 699 kr</b></span></li>
+      <li><a class="modell" href="asics-novablast-5-herre/">ASICS Novablast 5 herre</a><span class="fra">fra <b>1 249 kr</b></span></li>
+    </ul>
+  </section>
+  <section class="boks">
+    <h2>Brooks</h2>
+    <ul class="butikker">
+      <li><a class="modell" href="brooks-ghost-17-herre/">Brooks Ghost 17 herre</a><span class="fra">fra <b>1 599 kr</b></span></li>
+      <li><a class="modell" href="brooks-glycerin-22-dame/">Brooks Glycerin 22 dame</a><span class="fra">fra <b>1 599 kr</b></span></li>
+    </ul>
+  </section>
+  <section class="boks">
+    <h2>HOKA</h2>
+    <ul class="butikker">
+      <li><a class="modell" href="hoka-clifton-10-herre/">HOKA Clifton 10 herre</a><span class="fra">fra <b>1 399 kr</b></span></li>
+      <li><a class="modell" href="hoka-clifton-10-dame/">HOKA Clifton 10 dame</a><span class="fra">fra <b>1 399 kr</b></span></li>
+      <li><a class="modell" href="hoka-speedgoat-6-gtx-herre/">HOKA Speedgoat 6 GTX herre</a><span class="fra">fra <b>1 899 kr</b></span></li>
+    </ul>
+  </section>
+  <section class="boks">
+    <h2>On</h2>
+    <ul class="butikker">
+      <li><a class="modell" href="on-cloudmonster-2-dame/">On Cloudmonster 2 dame</a><span class="fra">fra <b>1 610 kr</b></span></li>
+    </ul>
+  </section>
+  <section class="boks">
+    <h2>Saucony</h2>
+    <ul class="butikker">
+      <li><a class="modell" href="saucony-endorphin-speed-5-herre/">Saucony Endorphin Speed 5 herre</a><span class="fra">fra <b>1 749 kr</b></span></li>
+      <li><a class="modell" href="saucony-triumph-23-dame/">Saucony Triumph 23 dame</a><span class="fra">fra <b>1 680 kr</b></span></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

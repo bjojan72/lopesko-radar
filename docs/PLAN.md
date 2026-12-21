@@ -19,10 +19,11 @@
 ## Fase 3: Prishistorikk og varsler
 - «Lavest på 30 dager» og «Prisen falt» på kortene (motoren har det allerede)
 - Følg en vare og få varsel når prisen faller (se «Prisvarsel» under)
-- Egen side per skomodell med laveste pris per størrelse og prisgraf, laget hver natt. Grunnlaget for både Google og varsler.
+- [x] Egen side per skomodell i sko/<modell>/ med laveste pris per størrelse, prisgraf og alle butikker, laget hver natt (`npm run eksport` lager både søkedata og sider). Samme sko fra flere butikker slås sammen med `src/normaliser/modell.js`.
+- [x] Søkelisten viser én rad per modell, med laveste pris på tvers av butikker.
 
 ## Fase 4: Ut til folk
-- Lanseringsdagen: fjern `<meta name="robots" content="noindex, nofollow">` fra index.html. Søkesiden skal fortsatt ha noindex.
+- Lanseringsdagen: fjern `<meta name="robots" content="noindex, nofollow">` fra index.html og sett `LANSERT = true` i config/side.js, så modellsidene kan indekseres. Søkesiden skal fortsatt ha noindex.
 - Løpeklubben og Strava, sider per merke for Google
 - Mål klikk videre til butikk
 

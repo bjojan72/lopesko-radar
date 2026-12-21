@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { apneDb } from './db.js';
 import { hentAlle } from './hent.js';
 import { butikker as alleButikker } from '../config/butikker.js';
+import { modellNavn, modellNokkel } from './normaliser/modell.js';
+import { skrivSider } from './modellsider.js';
 
 const MIN_DAGER_HISTORIKK = 14;
 
@@ -28,24 +30,37 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
     WHERE v.storrelse_eu IS NOT NULL
   `).all(dato, dager, dato, dato);
 
+  // Én rad per skomodell, uansett hvor mange butikker som har den.
+  // Hver størrelse får laveste pris på tvers av butikkene.
   const grupper = new Map();
   for (const r of rader) {
-    let g = grupper.get(r.gruppe);
+    const navnModell = modellNavn(r.tittel, r.merke) || r.tittel;
+    const side = modellNokkel(r.merke, navnModell, r.kjonn);
+    let g = grupper.get(side);
     if (!g) {
+      const kj = ['herre', 'dame', 'barn'].includes(r.kjonn) ? ` ${r.kjonn}` : '';
       g = {
-        tittel: r.tittel, merke: r.merke, butikk: navn[r.butikk] ?? r.butikk,
+        tittel: `${r.merke} ${navnModell}${kj}`, merke: r.merke, side, butikk: navn[r.butikk] ?? r.butikk,
         kjonn: r.kjonn, bredde: r.bredde, bilde: r.bilde, lenke: r.lenke,
-        pris: r.pris, forpris: r.forpris, lavest30: false, falt: false, str: [],
+        pris: r.pris, forpris: r.forpris, lavest30: false, falt: false, butikker: new Set(), str: new Map(),
       };
-      grupper.set(r.gruppe, g);
+      grupper.set(side, g);
     }
-    g.str.push({ eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris });
-    if (r.pris < g.pris) Object.assign(g, { pris: r.pris, forpris: r.forpris, lenke: r.lenke });
-    // «Lavest på 30 dager» betyr bare noe når vi har sett prisen en stund.
-    g.lavest30 ||= r.dager_sett >= MIN_DAGER_HISTORIKK && r.pris <= r.laveste;
+    g.butikker.add(r.butikk);
+    if (r.bredde === 'bred') g.bredde = 'bred';
+    const s = g.str.get(r.storrelse_eu);
+    if (!s || r.pris < s.pris) g.str.set(r.storrelse_eu, { eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, butikk: navn[r.butikk] ?? r.butikk, lenke: r.lenke });
+    if (r.pris < g.pris) Object.assign(g, { pris: r.pris, forpris: r.forpris, lenke: r.lenke, butikk: navn[r.butikk] ?? r.butikk });
+    // «Lavest på 30 dager» gjelder modellen: dagens beste pris er like lav som den laveste
+    // vi har sett på 30 dager, i alle størrelser og butikker. Krever litt historikk først.
+    g.laveste = Math.min(g.laveste ?? Infinity, r.laveste);
+    g.nokHistorikk ||= r.dager_sett >= MIN_DAGER_HISTORIKK;
     g.falt ||= r.forrige != null && r.pris < r.forrige;
   }
-  const tilbud = [...grupper.values()].map((g) => ({ ...g, str: g.str.sort((a, b) => a.eu - b.eu) }));
+  const tilbud = [...grupper.values()].map(({ butikker: b, str, laveste, nokHistorikk, ...g }) => ({
+    ...g, lavest30: Boolean(nokHistorikk) && g.pris <= laveste,
+    antallButikker: b.size, str: [...str.values()].sort((a, c) => a.eu - c.eu),
+  }));
   return { dato, tilbud };
 }
 
@@ -56,17 +71,43 @@ export async function eksporter(db, fil = 'sok/tilbud.json', valg = {}) {
   return data;
 }
 
+// Bare for demo: lager 60 dager oppdiktet prishistorikk, så grafene har noe å vise.
+// Prisen sto på førprisen, ble satt ned for 3 uker siden og justert litt underveis.
+export function lagDemoHistorikk(db, dato) {
+  const varer = db.prepare('SELECT vare_id, pris, forpris FROM priser WHERE dato = ?').all(dato);
+  const ins = db.prepare('INSERT OR IGNORE INTO priser (vare_id, dato, pris, forpris) VALUES (?, date(?, ?), ?, ?)');
+  db.exec('BEGIN');
+  for (const v of varer) {
+    const nr = [...v.vare_id].reduce((a, c) => a + c.charCodeAt(0), 0);
+    for (let dag = 1; dag <= 60; dag++) {
+      let pris = v.forpris;
+      if (dag <= 21) pris = v.pris + (dag > 10 ? (nr % 2 ? -100 : 100) : 0); // noen var billigere for to uker siden
+      else if (dag <= 35 && nr % 3 === 0) pris = Math.round((v.forpris * 0.85) / 10) * 10 - 1;
+      ins.run(v.vare_id, dato, `-${dag} days`, pris, v.forpris);
+    }
+  }
+  db.exec('COMMIT');
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--demo')) {
     const db = apneDb(':memory:');
-    const butikker = [{ id: 'demo', navn: 'Demobutikk', format: 'google-xml', kilde: 'test/fixtures/demo.xml' }];
-    await hentAlle({ db, butikker });
+    const butikker = [
+      { id: 'demo', navn: 'Demobutikk A', format: 'google-xml', kilde: 'test/fixtures/demo.xml' },
+      { id: 'demob', navn: 'Demobutikk B', format: 'csv', kilde: 'test/fixtures/demo-b.csv' },
+    ];
+    const dato = new Date().toISOString().slice(0, 10);
+    await hentAlle({ db, butikker, dato, logg: () => {} });
+    lagDemoHistorikk(db, dato);
     const d = await eksporter(db, 'sok/tilbud.json', { butikker, demo: true });
-    console.log(`Demo: ${d.tilbud.length} modeller skrevet til sok/tilbud.json`);
+    const s = await skrivSider(db, { butikker, demo: true });
+    console.log(`Demo: ${d.tilbud.length} tilbud til sok/tilbud.json og ${s.antall} modellsider til sko/`);
   } else if (!alleButikker.length) {
     console.log('Ingen feeds er satt opp ennå. Søkesiden beholder eksempeldataene.');
   } else {
-    const d = await eksporter(apneDb());
-    console.log(`${d.tilbud.length} modeller skrevet til sok/tilbud.json (${d.dato})`);
+    const db = apneDb();
+    const d = await eksporter(db);
+    const s = await skrivSider(db);
+    console.log(`${d.tilbud.length} tilbud til sok/tilbud.json og ${s.antall} modellsider til sko/ (${d.dato})`);
   }
 }
