@@ -15,6 +15,7 @@ export const FOTLENGDE = {
   },
   hoka: {
     // Kilde: hoka.com «Men's Shoes Size Guide», Foot Length (mm). Sjekket 21.12.2026.
+    // Bekreftet av Hokas tabell i tommer (US 9 = 10 25/64 in = 264 mm, US 10 = 10 45/64 in = 272 mm).
     kilde: 'Hokas offisielle størrelsestabell',
     mm: {
       [39 + 1 / 3]: 243, 40: 247, [40 + 2 / 3]: 251, [41 + 1 / 3]: 256, 42: 260, [42 + 2 / 3]: 264,
