@@ -93,6 +93,14 @@
   .tom { background: var(--kort); border-radius: 6px; padding: 22px; color: var(--soft); grid-column: 1 / -1; }
   footer { color: var(--soft); font-size: 13px; padding: 0 2px 40px; max-width: 70ch; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .minsko { background: var(--kort); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; border-left: 5px solid var(--bane); }
+  .minsko summary { font-weight: 600; cursor: pointer; min-height: 28px; }
+  .minsko .hjelp { color: var(--soft); font-size: 15px; margin: 8px 0 10px; }
+  .minsko .felt { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .minsko label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
+  .minsko select { min-height: 44px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--linje); border-radius: 4px; padding: 0 10px; min-width: 130px; }
+  .minsko .svar { margin: 10px 0 0; font-weight: 600; }
+  .minsko .svar:empty { display: none; }
 </style>
 </head>
 <body>
@@ -111,6 +119,18 @@
 </header>
 
 <main class="inn2">
+  <details class="minsko" id="minsko">
+    <summary>Finn størrelsen din ut fra løpesko du har</summary>
+    <p class="hjelp">Fortell oss om et par du løper i nå. Da regner vi ut hvilken størrelse og passform du bør se etter.</p>
+    <div class="felt">
+      <label>Merke<select id="ms-merke"></select></label>
+      <label>Størrelse<select id="ms-str"></select></label>
+    </div>
+    <div class="lbl">Hvordan passer de?</div>
+    <div class="rad" id="ms-passform"></div>
+    <p class="svar" id="ms-svar" aria-live="polite"></p>
+  </details>
+
   <section class="velger" aria-label="Din størrelse">
     <div class="lbl">Sko for</div>
     <div class="rad" id="kjonn"></div>
@@ -132,7 +152,8 @@
   </footer>
 </main>
 
-<script>
+<script type="module">
+import { PASSFORM, anbefaling, visStr } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -145,7 +166,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let valg = { kjonn: 'herre', str: [], bredde: '', frakt: false, skjult: [] };
+  let valg = { kjonn: 'herre', str: [], bredde: '', frakt: false, skjult: [], minSko: null };
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
   let data = { tilbud: [] };
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
@@ -215,15 +236,16 @@
   }
 
   function tegn() {
+    tegnMinSko();
     knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
-    knapper($('storrelser'), 'lapp', STORRELSER.map((s) => [s, String(s)]), (v) => valg.str.includes(v),
+    knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('frakt'), 'fane', FRAKT, (v) => valg.frakt === v, (v) => { valg.frakt = v; });
 
     const liste = treff();
-    $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.join(' og ')}` : 'Laveste pris i din størrelse';
-    $('antall').textContent = valg.str.length ? `${liste.length} modeller funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
+    $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
+    $('antall').textContent = valg.str.length ? `${liste.length} ${liste.length === 1 ? 'modell' : 'modeller'} funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
     $('skjulte').innerHTML = valg.skjult.length
       ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
     if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
@@ -238,6 +260,33 @@
     valg.skjult = [...new Set([...valg.skjult, knapp.dataset.butikk])];
     lagre(); tegn();
   });
+
+  // Størrelsesveileder: fra en sko brukeren har til størrelse og passform i søket.
+  const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
+  const msStr = []; for (let n = 35; n <= 49; n += 0.5) msStr.push(n);
+  let ms = { merke: '', str: 44, passform: '', ...(valg.minSko ?? {}) };
+  if (valg.minSko) $('minsko').open = true;
+  const fyll = (el, liste, valgt) => { el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join(''); };
+  function tegnMinSko() {
+    const sett = new Map(); for (const m of [...MERKER, ...data.tilbud.map((t) => t.merke).filter(Boolean)]) if (!sett.has(m.toLowerCase())) sett.set(m.toLowerCase(), m);
+    const merker = [...sett.values()].sort((a, b) => a.localeCompare(b, 'nb'));
+    fyll($('ms-merke'), [['', 'Velg merke'], ...merker.map((m) => [m, m]), ['annet', 'Annet merke']], ms.merke);
+    fyll($('ms-str'), msStr.map((n) => [n, visStr(n)]), ms.str);
+    knapper($('ms-passform'), 'fane', PASSFORM, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
+    const a = valg.minSko && anbefaling(valg.minSko);
+    $('ms-svar').textContent = a
+      ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren.`
+      : '';
+  }
+  function bruk() {
+    if (!ms.passform) return;
+    valg.minSko = { ...ms };
+    const a = anbefaling(valg.minSko);
+    valg.str = [a.str];
+    valg.bredde = a.bredde;
+  }
+  $('ms-merke').onchange = (e) => { ms.merke = e.target.value; if (ms.passform) { bruk(); lagre(); tegn(); } };
+  $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); if (ms.passform) { bruk(); lagre(); tegn(); } };
 
   fetch('tilbud.json').then((r) => r.json()).then((d) => { data = d; $('demo').hidden = !d.demo; tegn(); })
     .catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente tilbudene. Prøv igjen litt senere.</div>'; });

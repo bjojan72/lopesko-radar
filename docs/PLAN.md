@@ -69,3 +69,13 @@ Brukeren velger merke, modell, størrelse og en terskel («under 1 200 kr»), og
 - [x] Fem billigste butikker per sko kan foldes ut i søket, med pris med eller uten frakt.
 - [x] «Skjul» på en butikk fjerner den fra alle treff. Huskes bare i nettleseren.
 - Senere, etter lansering og med trafikk: søke Trustpilot om tilgang og vise TrustScore per butikk. To veier: Data Solutions (Display API, venteliste, pris avtales) eller Syndication Partner Program for sammenligningstjenester. Krever at scoren vises etter Trustpilots regler med lenke tilbake. Ikke hente data fra Trustpilot-sidene uten avtale.
+
+## Størrelsesveileder (startet 21. desember 2026)
+
+Kjernen i Skoop: brukeren forteller om et par de løper i (merke, størrelse og hvordan de passer),
+og får riktig størrelse og passform i søket. Logikken ligger i src/passform.js.
+
+- [x] Versjon 1: passer akkurat, litt for små, litt for store, trange over vristen. Gir størrelse og bred passform.
+- [ ] Merker som er store eller små (MERKEJUSTERING), bare fra merkenes offisielle tabeller. Tredjepartstabeller spriker med opptil 1 cm.
+- [ ] Modeller med smal eller romslig tåboks.
+- [ ] «Passet skoen?» etter kjøp, så tallene blir bedre jo flere som bruker Skoop.
