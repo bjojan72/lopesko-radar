@@ -79,3 +79,23 @@ og får riktig størrelse og passform i søket. Logikken ligger i src/passform.j
 - [ ] Merker som er store eller små (MERKEJUSTERING), bare fra merkenes offisielle tabeller. Tredjepartstabeller spriker med opptil 1 cm.
 - [ ] Modeller med smal eller romslig tåboks.
 - [ ] «Passet skoen?» etter kjøp, så tallene blir bedre jo flere som bruker Skoop.
+
+## Prioritert løft av design og funksjon (21. desember 2026)
+
+Mål: siden skal vise tydelig hvorfor Skoop er unik. Skoop finner løpesko som passer foten din, ut fra skoen du allerede har, og bred passform.
+
+Kan gjøres nå, uten produktfeeder:
+
+1. [ ] Ny forside med passform først. Hovedbudskap om sko som passer foten din, et lite «Hvilken sko løper du i nå?»-skjema rett på forsiden, og ut med «44 betyr 44 uansett merke».
+2. [ ] Passformsprofil i søket. Spørsmålet om skoen du har blir første steg, ikke en sammenfoldet linje. «Din fot»-merke øverst på alle sider, og hvert resultat viser «Din størrelse her» og bredde.
+3. [ ] Enklere filtre på mobil, i et ark som glir opp fra bunnen.
+4. [ ] Tillit og rydding: «Oppdatert i natt kl. 04.17», meny på forsiden, alle guidene synlige, «For butikker» på egen side.
+5. [ ] Teknisk: skrifter på egen server, kontrastsjekk av hvit tekst på rødt, besøksmåling uten informasjonskapsler.
+6. [ ] Installerbar som app på mobil.
+7. [ ] Brukertest med fem løpere etter punkt 1 og 2.
+
+Når butikkene er godkjent og feedene er inne:
+
+8. [ ] Produktbilder i kortene, butikklogoer og liten prisgraf i listen.
+9. [ ] Flere merker i størrelsesveilederen (adidas og andre fra offisielle tabeller).
+10. [ ] Pushvarsel ved prisfall.
