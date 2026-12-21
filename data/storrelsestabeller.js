@@ -21,10 +21,18 @@ export const STORRELSESTABELLER = {
       10: 44, 10.5: 44.5, 11: 45, 11.5: 45.5, 12: 46, 12.5: 46.5, 13: 47.5, 14: 48.5, 15: 49.5, 16: 50.5,
     },
   },
+  asics: {
+    system: 'US',
+    // Herre. Kilde: asics.com «ASICS Size Guide», Men's Shoes Size Chart, sjekket 21.12.2026.
+    tilEu: {
+      4: 36, 4.5: 37, 5: 37.5, 5.5: 38, 6: 39, 6.5: 39.5, 7: 40, 7.5: 40.5, 8: 41.5, 8.5: 42, 9: 42.5, 9.5: 43.5,
+      10: 44, 10.5: 44.5, 11: 45, 11.5: 46, 12: 46.5, 12.5: 47, 13: 48, 13.5: 48.5, 14: 49, 14.5: 49.5, 15: 50.5,
+    },
+  },
 };
 
 // Breddekoder. Samme bokstav betyr ulik bredde for herre og dame.
-// Kilde: Brooks «Shoe width comparison», sjekket 21.12.2026.
+// Kilde: Brooks «Shoe width comparison» og Asics «Width Chart», sjekket 21.12.2026. Begge bruker samme koder.
 // Herre: B smal, D normal, 2E bred, 4E ekstra bred. Dame: 2A smal, B normal, D bred, 2E ekstra bred.
 export const BREDDEKODER = {
   herre: { b: 'smal', d: 'normal', '2e': 'bred', '4e': 'bred' },

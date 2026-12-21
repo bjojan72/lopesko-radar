@@ -46,6 +46,10 @@ export const FOTLENGDE = {
   },
 };
 
+// Asics er ikke med ennå. Tabellen deres har en CM-kolonne (US 9 = 27 cm), men det ser ut til å være
+// den japanske skostørrelsen og ikke fotlengden: Nike har samme tall (US 9 = 27) og skriver at det
+// ikke er fotlengden. Hokas fotlengde for US 9 er 26,4 cm. Avklares før Asics legges inn.
+
 // Modeller som er kortere eller lengre enn merkets vanlige størrelse, i halve størrelser.
 // Positivt tall: modellen er kort, gå opp. Gjelder modellnavn som inneholder teksten.
 // Kilder, sjekket 21.12.2026: Framsport (norsk Hoka-forhandler) sin størrelsesguide for de korte
