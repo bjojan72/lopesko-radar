@@ -149,7 +149,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
         <a class="til" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">Fra ${kr(b.pris)}</a></li>`).join('')}
     </ul>
   </section>
-  <footer>Prisene er hentet ${datoTekst(dato)} og kan ha endret seg. Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.</footer>
+  <footer>Prisene er hentet ${datoTekst(dato)} og kan ha endret seg. Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.<div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
 </body>
 </html>
