@@ -102,3 +102,9 @@ test('Asics holdes utenfor omregneren fordi CM ser ut til å være skolengde', a
   assert.equal(fotlengde('asics', 43.5), null);
   assert.equal(storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'asics'), null);
 });
+
+test('New Balance lagres, men er utenfor omregneren', async () => {
+  const { MERKER_MED_TABELL, fotlengde } = await import('../src/passform.js');
+  assert.equal(MERKER_MED_TABELL.includes('new balance'), false);
+  assert.equal(fotlengde('New Balance', 44), null);
+});

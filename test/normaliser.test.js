@@ -151,3 +151,9 @@ test('Brooks: damesko bruker damerekken, og Asics dame gjettes ikke', async () =
   assert.equal(fraMerketsTabell('Brooks', 'US 8', 'US', 'herre').eu, 41);
   assert.equal(fraMerketsTabell('Asics', 'US 8', 'US', 'dame'), null);
 });
+
+test('New Balance: US til EU for herre og dame fra merkets egen tabell', async () => {
+  const { fraMerketsTabell } = await import('../src/normaliser/vare.js');
+  assert.equal(fraMerketsTabell('New Balance', 'US 9.5', 'US', 'herre').eu, 43);
+  assert.equal(fraMerketsTabell('New Balance', 'US 9.5', 'US', 'dame').eu, 41);
+});

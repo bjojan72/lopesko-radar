@@ -3,6 +3,24 @@
 // Brukes av størrelsesomregneren i src/passform.js.
 
 export const FOTLENGDE = {
+  'new balance': {
+    // Kilde: newbalance.com «Size & Width Guide», «Length (cm)», sjekket 21.12.2026.
+    // Lengden følger den japanske størrelsesskalaen (US 9 = 27 cm), slik Asics gjør, og ligger 6–8 mm over
+    // fotlengden hos Hoka, Nike og adidas. Lagres, men holdes utenfor omregneren som Asics.
+    kilde: 'New Balance sin offisielle størrelsestabell',
+    ikkeIOmregner: true,
+    mm: {
+      36: 220, 37: 225, 37.5: 230, 38: 235, 38.5: 240, 39.5: 245, 40: 250, 40.5: 255, 41.5: 260, 42: 265,
+      42.5: 270, 43: 275, 44: 280, 44.5: 285, 45: 290, 45.5: 295, 46.5: 300, 47: 305, 47.5: 310, 48.5: 315, 49: 320,
+    },
+    // Fotbredde i mm for Standard D, Wide 2E og X-Wide 4E, herre. Samme kilde, «Find your width».
+    bredde: {
+      38.5: [97, 101, 104], 39.5: [98, 102, 105], 40: [99, 103, 106], 40.5: [100, 104, 107], 41.5: [101, 105, 108],
+      42: [102, 106, 109], 42.5: [104, 107, 110], 43: [105, 108, 111], 44: [106, 109, 113], 44.5: [107, 110, 114],
+      45: [108, 111, 115], 45.5: [109, 113, 116], 46.5: [110, 114, 117], 47: [111, 115, 118], 47.5: [112, 116, 119],
+      48.5: [113, 117, 120], 49: [114, 118, 121], 50: [116, 120, 123], 51: [118, 122, 125],
+    },
+  },
   asics: {
     // Kilde: asics.com «ASICS Size Guide», Men's Shoes Size Chart, kolonnen CM. Sjekket 21.12.2026.
     // Asics ber kunden måle foten fra hæl til tå og sammenligne målet med denne tabellen,
