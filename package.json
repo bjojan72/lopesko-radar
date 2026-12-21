@@ -13,6 +13,7 @@
     "test": "node --no-warnings --test test/*.test.js",
     "eksport": "node --no-warnings src/eksport.js",
     "demo": "node --no-warnings src/eksport.js --demo",
-    "sider": "node --no-warnings src/modellsider.js"
+    "sider": "node --no-warnings src/modellsider.js",
+    "sikring": "bash scripts/sikring.sh"
   }
 }

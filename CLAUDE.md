@@ -21,3 +21,20 @@ Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er Skoop
 - Størrelser vises som startnummer, treff som en resultatliste med plassering.
 - Kopier aldri utseendet til andre tjenester (for eksempel Ånden på norwaydeals.no). Like enkelt, men vårt eget.
 - Lys og mørk modus, test på 390 px bredde før publisering.
+
+## Sikkerhet før store endringer
+Ingenting som ikke kan angres, skal gjøres uten at Jan Rune har sagt ja til akkurat det.
+
+Før en handling utenfor repoet (kontoer, kanaler, søknader, domene, DNS, e-post, sletting, alt som sendes ut):
+1. Sjekk i leverandørens egen dokumentasjon eller i skjermbildet om det kan endres eller angres etterpå. Vet vi ikke, si «jeg vet ikke» og finn ut først.
+2. Si rett ut hva som blir låst eller ikke kan angres, for eksempel «navnet kan aldri endres».
+3. Vis nøyaktig hva som skal fylles inn, og vent på ja før det sendes.
+Eksempel på hvorfor: Adtraction-kanalens navn og adresse kan ikke endres etter at den er opprettet.
+
+Før store endringer på nettsiden (ny forside, ny navigasjon, flytting av sider, endret lagring i nettleseren):
+1. `npm run sikring -- <kort-navn>` setter et sikringspunkt (git-merke) og stopper hvis testene feiler.
+2. Bygg endringen, kjør `npm test`, ta skjermbilde på 390 px og vis Jan Rune før publisering.
+3. Publiser bare etter ja. Angres med `git revert --no-edit sikring/<merke>..HEAD` og push.
+Lagrede valg i nettleseren (størrelse, passform) skal aldri slettes av en endring. Nye felter legges til ved siden av de gamle.
+
+Aldri lenker til skooper.no eller private prosjekter som Jan Rune kan komme til å åpne på jobben, uten tydelig merking «mobildata eller hjemme».
