@@ -116,6 +116,28 @@
   .minsko td { vertical-align: middle; }
   .minsko td.str { font-family: var(--tall); font-weight: 800; font-size: 20px; }
   .minsko .kilde { color: var(--soft); font-size: 13px; margin: 8px 0 0; }
+  /* Filtre på mobil: en knapp som åpner et ark fra bunnen, så skoene står øverst. */
+  .filterknapp, .arktopp, .arkvis, .skygge { display: none; }
+  @media (max-width: 699px) {
+    .filterknapp { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
+      background: var(--kort); color: var(--ink); border: 1.5px solid var(--linje); border-radius: 6px; padding: 12px 16px;
+      font: 16px/1.3 Barlow, system-ui, sans-serif; cursor: pointer; min-height: 56px; }
+    .filterknapp b { display: block; font: 800 20px/1.1 var(--tall); }
+    .filterknapp #filter-opps { color: var(--soft); font-size: 14px; }
+    .filterknapp > span:last-child { font-weight: 600; color: var(--bane); white-space: nowrap; }
+    .velger { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; max-height: 85vh; overflow-y: auto;
+      border-radius: 14px 14px 0 0; padding: 0 16px 16px; box-shadow: 0 -8px 30px rgba(0,0,0,.25);
+      transform: translateY(105%); visibility: hidden; transition: transform .22s ease, visibility .22s; }
+    .velger.apen { transform: none; visibility: visible; }
+    .skygge { position: fixed; inset: 0; z-index: 29; background: rgba(0,0,0,.45); }
+    .skygge.apen { display: block; }
+    .arktopp { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--kort);
+      padding: 14px 0 10px; border-bottom: 1px solid var(--linje); margin-bottom: 14px; z-index: 1; }
+    .arktopp b { font: 800 24px/1 var(--tall); }
+    .arktopp button { background: none; border: 0; color: var(--bane); font: 600 16px Barlow, system-ui, sans-serif; min-height: 44px; padding: 0 4px; cursor: pointer; }
+    .arkvis { display: block; position: sticky; bottom: 0; width: 100%; margin-top: 18px; min-height: 52px; border: 0; border-radius: 6px;
+      background: var(--ink); color: var(--kort); font: 800 20px/1 var(--tall); cursor: pointer; box-shadow: 0 -10px 12px var(--kort); }
+  }
 </style>
 <script src="/popup.js"></script>
 </head>
@@ -155,7 +177,12 @@
     <div id="ms-merker"></div>
   </details>
 
-  <section class="velger" aria-label="Din størrelse">
+  <button type="button" class="filterknapp" id="filterknapp" aria-controls="velger" aria-expanded="false">
+    <span><b>Filtre</b><span id="filter-opps"></span></span><span aria-hidden="true">Endre</span>
+  </button>
+  <div class="skygge" id="skygge"></div>
+  <section class="velger" id="velger" aria-label="Filtre">
+    <div class="arktopp"><b>Filtre</b><button type="button" id="ark-lukk" aria-label="Lukk filtre">Lukk</button></div>
     <div class="lbl">Sko for</div>
     <div class="rad" id="kjonn"></div>
     <div class="lbl">Størrelse, velg én eller flere</div>
@@ -164,6 +191,7 @@
     <div class="rad" id="bredde"></div>
     <div class="lbl">Pris</div>
     <div class="rad" id="frakt"></div>
+    <button type="button" class="arkvis" id="ark-vis">Vis sko</button>
   </section>
 
   <div class="resultat"><h2 id="overskrift">Resultatliste</h2><span>Størst besparelse øverst</span></div>
@@ -308,6 +336,10 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     }
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
     $('antall').textContent = valg.str.length ? `${liste.length} ${liste.length === 1 ? 'modell' : 'modeller'} funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
+    $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
+      valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
+      valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt ? 'med frakt' : ''].filter(Boolean).join(' · ');
+    $('ark-vis').textContent = `Vis ${liste.length} sko`;
     $('skjulte').innerHTML = valg.skjult.length
       ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
     if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
@@ -315,6 +347,17 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
       + (liste.length ? liste.map(kort).join('')
       : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>');
   }
+
+  // Filterarket på mobil. Fokus flyttes inn når det åpnes og tilbake til knappen når det lukkes.
+  function ark(apen) {
+    $('velger').classList.toggle('apen', apen); $('skygge').classList.toggle('apen', apen);
+    $('filterknapp').setAttribute('aria-expanded', String(apen));
+    document.body.style.overflow = apen ? 'hidden' : '';
+    (apen ? $('ark-lukk') : $('filterknapp')).focus();
+  }
+  $('filterknapp').onclick = () => ark(true);
+  for (const id of ['ark-lukk', 'ark-vis', 'skygge']) $(id).onclick = () => ark(false);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('velger').classList.contains('apen')) ark(false); });
 
   // «Skjul» på en butikk gjelder alle skoene, og huskes i denne nettleseren.
   $('grid').addEventListener('click', (e) => {
