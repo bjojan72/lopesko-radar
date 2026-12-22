@@ -28,7 +28,18 @@
   .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .logo { font: 800 24px/1 var(--tall); letter-spacing: .2px; text-decoration: none; }
   .demo { font: 600 13px/1 Barlow, sans-serif; background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 4px; }
-  .bane h1 { font: 800 clamp(34px, 8vw, 52px)/1.02 var(--tall); margin: 22px 0 4px; }
+  .bane h1 { font: 800 clamp(34px, 8vw, 52px)/1.02 var(--tall); margin: 16px 0 4px; }
+  .bane .tillit { display: flex; align-items: center; font-size: 14px; margin-top: 8px; opacity: .95; }
+  .bane .tillit .ikon { width: 17px; height: 17px; flex: none; margin-right: 5px; }
+  .lapp small { display: block; font: 600 11px/1 Barlow, system-ui, sans-serif; color: var(--soft); margin-top: 2px; }
+  .lapp[aria-pressed="true"] small { color: var(--valgt-tekst); opacity: .8; }
+  .lapp.ingen { opacity: .45; }
+  .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .brikker:empty { display: none; }
+  .brikke { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 12px; border-radius: 18px; border: 1.5px solid var(--linje);
+    background: var(--kort); color: var(--ink); font: 600 14px Barlow, system-ui, sans-serif; cursor: pointer; }
+  .brikke .ikon { width: 14px; height: 14px; margin: 0; stroke-width: 2.6; color: var(--soft); }
+  @media (min-width: 700px) { .brikker { display: none; } }
   .bane p { margin: 0; opacity: .92; }
 
   .inn2 { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
@@ -43,7 +54,7 @@
   .fane[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--bane); }
 
   /* Størrelser som startnummer, med sikkerhetsnåler i hjørnene */
-  .lapp { position: relative; font: 800 22px/1 var(--tall); width: 52px; height: 46px; border-radius: 3px;
+  .lapp { position: relative; font: 800 22px/1 var(--tall); width: 52px; height: 52px; padding-top: 6px; border-radius: 3px;
     border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); cursor: pointer; }
   .lapp::before, .lapp::after { content: ""; position: absolute; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--linje); }
   .lapp::before { left: 5px; } .lapp::after { right: 5px; }
@@ -163,6 +174,7 @@
   </svg>
   <div class="inn">
     <div class="topplinje"><a class="logo" href="../">Skoop</a><span class="demo" id="demo" hidden>Eksempeldata</span></div>
+    <p class="tillit"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.500-7.500-5-7.500-9.500V6z" style="fill:none"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>Uavhengig. Ingen butikk kan betale for plassering.</p>
     <h1 id="tittel">Laveste pris i din størrelse</h1>
     <p id="antall">Velg størrelse, så finner vi de beste prisene.</p>
   </div>
@@ -192,6 +204,7 @@
   <button type="button" class="filterknapp" id="filterknapp" aria-controls="velger" aria-expanded="false">
     <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg><span class="ft"><b>Filtre</b><span id="filter-opps"></span></span><span class="fe" aria-hidden="true">Endre</span>
   </button>
+  <div class="brikker" id="brikker" aria-label="Aktive filtre"></div>
   <div class="skygge" id="skygge"></div>
   <section class="velger" id="velger" aria-label="Filtre">
     <div class="arktopp"><b><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg>Filtre</b><button type="button" id="ark-lukk" aria-label="Lukk filtre"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Lukk</button></div>
@@ -247,8 +260,8 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
 
   function knapper(el, klasse, liste, erPa, klikk) {
-    el.innerHTML = liste.map(([v, t], i) =>
-      `<button type="button" class="${klasse}" data-i="${i}" aria-pressed="${erPa(v)}">${esc(t)}</button>`).join('');
+    el.innerHTML = liste.map(([v, t, n], i) =>
+      `<button type="button" class="${klasse}${n === 0 ? ' ingen' : ''}" data-i="${i}" aria-pressed="${erPa(v)}"${n != null ? ` aria-label="${esc(t)}, ${n} sko"` : ''}>${esc(t)}${n != null ? `<small>${n}</small>` : ''}</button>`).join('');
     el.querySelectorAll('button').forEach((b) => b.onclick = () => { klikk(liste[b.dataset.i][0]); lagre(); tegn(); });
   }
 
@@ -268,6 +281,12 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   // Prisen brukeren sammenligner: med eller uten frakt. Ukjent frakt regnes som 0, men vises som ukjent.
   const sum = (s) => s.pris + (valg.frakt ? (s.frakt ?? 0) : 0);
   const fraktTekst = (f) => (f == null ? 'frakt ukjent' : f === 0 ? 'fri frakt' : `inkl. ${kr(f)} frakt`);
+
+  // Hvor mange sko som finnes i én størrelse med de andre filtrene som de står.
+  function antallI(s) {
+    const lagret = valg.str; valg.str = [s];
+    try { return treff().length; } finally { valg.str = lagret; }
+  }
 
   function treff() {
     return data.tilbud
@@ -347,7 +366,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     tegnMinSko();
     tegnProfil();
     knapper($('kjonn'), 'fane', KJONN, (v) => valg.kjonn === v, (v) => { valg.kjonn = v; });
-    knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s)]), (v) => valg.str.includes(v),
+    knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s), antallI(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('frakt'), 'fane', FRAKT, (v) => valg.frakt === v, (v) => { valg.frakt = v; });
@@ -364,6 +383,13 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
       valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
       valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt ? 'med frakt' : ''].filter(Boolean).join(' · ');
+    const brikker = [
+      ...valg.str.map((v) => [`Str. ${visStr(v)}`, () => { valg.str = valg.str.filter((x) => x !== v); }]),
+      ...(valg.bredde ? [[`${BREDDE.find(([v]) => v === valg.bredde)[1]} passform`, () => { valg.bredde = ''; }]] : []),
+      ...(valg.frakt ? [['Med frakt', () => { valg.frakt = false; }]] : []),
+    ];
+    $('brikker').innerHTML = brikker.map(([t], i) => `<button type="button" class="brikke" data-i="${i}" aria-label="Fjern filteret ${esc(t)}">${esc(t)}<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`).join('');
+    $('brikker').querySelectorAll('button').forEach((b) => b.onclick = () => { brikker[b.dataset.i][1](); lagre(); tegn(); });
     $('ark-vis').textContent = `Vis ${liste.length} sko`;
     $('sorter').innerHTML = Object.entries(SORTER).map(([k, [t]]) => `<option value="${k}"${(valg.sorter ?? 'spart') === k ? ' selected' : ''}>${esc(t)}</option>`).join('');
     const d = data.dato && new Date(data.dato + 'T00:00:00');
