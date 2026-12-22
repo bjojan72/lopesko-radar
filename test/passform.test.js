@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { anbefaling, MERKEJUSTERING } from '../src/passform.js';
+import { anbefaling, MERKEJUSTERING, plagerFor, PLAGER, LENGDE } from '../src/passform.js';
 
 test('sko som passer gir samme størrelse', () => {
-  assert.deepEqual(anbefaling({ merke: 'adidas', str: 44, passform: 'passe' }), { str: 44, bredde: '' });
+  assert.deepEqual(anbefaling({ merke: 'adidas', str: 44, passform: 'passe' }), { str: 44, bredde: '', rad: [] });
 });
 
 test('for små eller for store flytter en halv størrelse', () => {
@@ -12,7 +12,7 @@ test('for små eller for store flytter en halv størrelse', () => {
 });
 
 test('trang over vristen gir bred passform, samme lengde', () => {
-  assert.deepEqual(anbefaling({ str: 44, passform: 'vrist' }), { str: 44, bredde: 'bred' });
+  { const a = anbefaling({ str: 44, passform: 'vrist' }); assert.deepEqual([a.str, a.bredde], [44, 'bred']); }
 });
 
 test('tredjedelsstørrelser rundes til nærmeste halve', () => {
@@ -116,4 +116,20 @@ test('New Balance: anslag fra US-størrelsen for herre og dame', async () => {
   const r = storrelseIMerke({ merke: 'Hoka', str: 44, passform: 'passe' }, 'new balance');
   assert.equal(r.eu, 44); // Hoka 44 er 272 mm, New Balance US 10 er 270,9 mm
   assert.equal(r.anslag, true);
+});
+
+test('Plager: endrer aldri størrelsen, og bare trangt foran eller over vristen gir bred passform', () => {
+  const sko = { merke: 'Asics', str: 43.5, passform: 'passe' };
+  for (const [id] of PLAGER) assert.equal(anbefaling({ ...sko, plager: [id] }).str, 43.5);
+  assert.equal(anbefaling({ ...sko, plager: ['ta'] }).bredde, '');
+  assert.equal(anbefaling({ ...sko, plager: ['foran'] }).bredde, 'bred');
+  assert.equal(anbefaling({ ...sko, plager: ['ta', 'hael'] }).rad.length, 2);
+  assert.match(anbefaling({ ...sko, plager: ['ta'] }).rad[0].rad, /romsligere tåboks/);
+  assert.equal(anbefaling(sko).rad.length, 0);
+});
+
+test('Plager: gammelt lagret valg «vrist» gir fortsatt bred passform', () => {
+  assert.equal(anbefaling({ str: 44, passform: 'vrist' }).bredde, 'bred');
+  assert.deepEqual(plagerFor({ passform: 'vrist' }).map(([id]) => id), ['vrist']);
+  assert.equal(LENGDE.length, 3);
 });

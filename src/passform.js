@@ -16,6 +16,27 @@ export const PASSFORM = [
 ];
 const JUSTERING = { passe: 0, liten: 0.5, stor: -0.5, vrist: 0 };
 
+// Steg 1: lengden. «Trange over vristen» er flyttet til plagene, men gamle lagrede valg virker fortsatt.
+export const LENGDE = PASSFORM.slice(0, 3);
+
+// Steg 2, valgfritt: det som plager selv om lengden stemmer. Flere kan velges.
+// Ingen av dem endrer størrelsen. To modeller i samme merke og størrelse kan passe helt ulikt.
+export const PLAGER = [
+  ['ta', 'Tærne støter foran', 'Prøv først en modell med romsligere tåboks. Skjer det i flere av skoene dine, gå opp en halv størrelse.'],
+  ['foran', 'Trangt foran', 'Velg bred passform i stedet for å gå opp en størrelse. Da blir ikke skoen for lang.'],
+  ['vrist', 'Trangt over vristen', 'Velg bred passform. Det hjelper også å hoppe over ett hullpar når du knyter.'],
+  ['hael', 'Hælen glipper', 'Størrelsen er trolig riktig. Hællåsknyting i de øverste hullene holder foten på plass.'],
+  ['ankel', 'Gnager ved ankelen', 'Det skyldes kragen på modellen, ikke størrelsen. Se etter modeller med lavere eller mykere krage.'],
+  ['romslig', 'For romslig', 'Se etter modeller med smalere lest, i samme størrelse.'],
+];
+
+/** Plagene som er valgt for skoen, også når et gammelt lagret valg bare sier «vrist». */
+export function plagerFor(minSko) {
+  const valgt = new Set(Array.isArray(minSko?.plager) ? minSko.plager : []);
+  if (minSko?.passform === 'vrist') valgt.add('vrist');
+  return PLAGER.filter(([id]) => valgt.has(id));
+}
+
 // Merker som er store eller små i størrelsen, i halve størrelser sammenlignet med normalen.
 // Positivt tall: merket er lite, så du trenger en større størrelse der.
 // Fylles bare med tall vi kan stå inne for: merkenes egne tabeller og løpernes tilbakemeldinger.
@@ -34,7 +55,8 @@ export function anbefaling(minSko, malMerke) {
   const til = malMerke ? (MERKEJUSTERING[malMerke.toLowerCase()] ?? 0) : fra;
   return {
     str: halv(minSko.str + (JUSTERING[minSko.passform] ?? 0) - fra + til),
-    bredde: minSko.passform === 'vrist' ? 'bred' : '',
+    bredde: plagerFor(minSko).some(([id]) => id === 'vrist' || id === 'foran') ? 'bred' : '',
+    rad: plagerFor(minSko).map(([, navn, rad]) => ({ navn, rad })),
   };
 }
 

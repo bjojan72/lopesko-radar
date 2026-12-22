@@ -54,6 +54,9 @@
   .fane[aria-pressed="true"] { background: #1F7A6B; border-color: #1F7A6B; color: #fff; }
   .fane[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
 
+  .radliste { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .radliste li { padding: 8px 10px; border-left: 3px solid #1F7A6B; background: var(--bg); border-radius: 0 6px 6px 0; margin-top: 6px; }
+
   /* Størrelser som startnummer, med sikkerhetsnåler i hjørnene */
   .lapp { position: relative; font: 800 22px/1 var(--tall); width: 52px; height: 52px; padding-top: 6px; border-radius: 3px;
     border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); cursor: pointer; }
@@ -195,6 +198,9 @@
     </div>
     <div class="lbl">Hvordan passer de?</div>
     <div class="rad" id="ms-passform"></div>
+    <div class="lbl">Er det noe som plager? <span style="font-weight:500">Valgfritt, velg flere</span></div>
+    <div class="rad" id="ms-plager"></div>
+    <ul class="radliste" id="ms-rad" aria-live="polite"></ul>
     <p class="svar" id="ms-svar" aria-live="polite"></p>
     <div class="felt"><label>Eller skriv inn fotlengden din (cm)<input id="ms-fot" type="number" inputmode="decimal" step="0.1" min="18" max="34" placeholder="for eksempel 27,2"></label>
       <label>Fotbredde (cm), valgfritt<input id="ms-bredde" type="number" inputmode="decimal" step="0.1" min="7" max="14" placeholder="for eksempel 10,8"></label></div>
@@ -232,7 +238,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot } from '../src/passform.js';
+import { PASSFORM, LENGDE, PLAGER, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -429,7 +435,9 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   // Størrelsesveileder: fra en sko brukeren har til størrelse og passform i søket.
   const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
   const msStr = []; for (let n = 35; n <= 49; n += 0.5) msStr.push(n);
-  let ms = { merke: '', str: 44, passform: '', ...(valg.minSko ?? {}) };
+  let ms = { merke: '', str: 44, passform: '', plager: [], ...(valg.minSko ?? {}) };
+  if (!Array.isArray(ms.plager)) ms.plager = [];
+  if (ms.passform === 'vrist') { ms.passform = 'passe'; if (!ms.plager.includes('vrist')) ms.plager.push('vrist'); }
   $('profil-endre').onclick = () => { $('minsko').open = true; $('minsko').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const fyll = (el, liste, valgt) => { el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join(''); };
   function tegnMinSko() {
@@ -437,8 +445,10 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     const merker = [...sett.values()].sort((a, b) => a.localeCompare(b, 'nb'));
     fyll($('ms-merke'), [['', 'Velg merke'], ...merker.map((m) => [m, m]), ['annet', 'Annet merke']], ms.merke);
     fyll($('ms-str'), msStr.map((n) => [n, visStr(n)]), ms.str);
-    knapper($('ms-passform'), 'fane', PASSFORM, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
+    knapper($('ms-passform'), 'fane', LENGDE, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
+    knapper($('ms-plager'), 'fane', PLAGER.map(([v, t]) => [v, t]), (v) => ms.plager.includes(v), (v) => { ms.plager = ms.plager.includes(v) ? ms.plager.filter((x) => x !== v) : [...ms.plager, v]; bruk(); });
     const a = valg.minSko && anbefaling(valg.minSko);
+    $('ms-rad').innerHTML = (a?.rad ?? []).map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad)}</li>`).join('');
     $('ms-svar').textContent = a
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren. Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.`
       : '';

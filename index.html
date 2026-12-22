@@ -94,6 +94,11 @@
   .faner button, .chips button { min-height: 44px; border: 1px solid var(--linje); background: var(--bg); color: var(--ink);
     border-radius: 6px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
   .faner button { flex: 1; }
+  .chips.tre { grid-template-columns: repeat(3, 1fr); }
+  .chips.tre button { padding-left: 4px; padding-right: 4px; font-size: 15px; }
+  .plaglbl { margin-top: 14px; } .plaglbl span { font-weight: 500; opacity: .8; }
+  .radliste { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .radliste li { padding: 8px 10px; border-left: 3px solid #1F7A6B; background: var(--bg); border-radius: 0 6px 6px 0; margin-top: 6px; }
   /* Valgt knapp: blågrønn med hake, synlig i både lys og mørk modus. */
   .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: #1F7A6B; color: #fff; border-color: #1F7A6B; }
   .faner button[aria-pressed="true"]::before, .chips button[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
@@ -145,7 +150,9 @@
           <label>Størrelse<select id="p-str"></select></label>
         </div>
         <label id="p-pass-lbl">Hvordan passer den?</label>
-        <div class="chips" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
+        <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
+        <label id="p-plag-lbl" class="plaglbl">Er det noe som plager? <span>Valgfritt, velg flere</span></label>
+        <div class="chips" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div>
         <div class="svar" id="p-svar" aria-live="polite"></div>
         <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
         <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
@@ -211,7 +218,7 @@
   <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
 <script type="module">
-import { PASSFORM, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
+import { LENGDE, PLAGER, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -219,7 +226,10 @@ let valg = {};
 try { valg = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
 const MERKER = ['Adidas', 'Altra', 'Asics', 'Brooks', 'Hoka', 'Mizuno', 'New Balance', 'Nike', 'On', 'Puma', 'Salomon', 'Saucony'];
 const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
-const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', ...(valg.minSko || {}) };
+const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
+if (!Array.isArray(p.plager)) p.plager = [];
+if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
+const sko = () => ({ merke: p.merke, str: p.str, passform: p.passform, plager: p.plager });
 if (valg.kjonn) p.kjonn = valg.kjonn;
 const NAVN = MERKENAVN;
 
@@ -232,18 +242,20 @@ function fyll(el, liste, valgt) {
 }
 function tegn() {
   knapper($('p-kjonn'), [['herre', 'Herre'], ['dame', 'Dame']], (v) => p.kjonn === v, (v) => p.kjonn = v);
-  knapper($('p-pass'), PASSFORM, (v) => p.passform === v, (v) => p.passform = v);
+  knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
+  knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
   const klar = p.merke && p.passform;
-  const a = klar && anbefaling({ merke: p.merke, str: p.str, passform: p.passform });
+  const a = klar && anbefaling(sko());
   if (!a) {
     $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
   } else {
     const treff = MERKER_MED_TABELL
-      .map((m) => [m, storrelseIMerke({ merke: p.merke, str: p.str, passform: p.passform }, m, { kjonn: p.kjonn })])
+      .map((m) => [m, storrelseIMerke(sko(), m, { kjonn: p.kjonn })])
       .filter(([m, r]) => r && m !== p.merke.toLowerCase());
     const andre = treff.map(([m, r]) => `${esc(NAVN[m] || m)} ${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}`);
     const anslag = treff.some(([, r]) => r.anslag);
     $('p-svar').innerHTML = `<div>Din størrelse: <span class="str">${esc(visStr(a.str))}</span>${a.bredde ? ' <b>· bred passform</b>' : ''}</div>`
+      + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad)}</li>`).join('')}</ul>` : '')
       + (andre.length ? `<p class="merker">I andre merker: ${andre.join(' · ')}</p>` : '')
       + (anslag ? '<p class="merker" style="font-size:13px">«ca.» er et anslag. Asics og New Balance oppgir ikke fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.</p>' : '')
       + '<p class="merker" style="font-size:13px">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>';
@@ -258,7 +270,7 @@ $('p-ga').onclick = () => {
   if (!(p.merke && p.passform)) return;
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
-  const minSko = { merke: p.merke, str: p.str, passform: p.passform };
+  const minSko = sko();
   const a = anbefaling(minSko);
   try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, minSko, str: [a.str], bredde: a.bredde })); } catch {}
 };
