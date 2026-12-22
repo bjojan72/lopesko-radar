@@ -29,13 +29,13 @@ export function stotteFor(tittel = '') {
 // Steget til løperen, og hvilken skotype det gir.
 export const STEG = [
   ['', 'Alle'],
-  ['under', 'Underpronerer'],
   ['noytral', 'Nøytral'],
   ['over', 'Overpronerer'],
+  ['under', 'Supinerer'],
 ];
 export const STOTTE_FOR_STEG = { under: 'noytral', noytral: 'noytral', over: 'stabil' };
 export const STEGTEKST = {
-  under: 'Viser nøytrale sko. Det er de som anbefales når du underpronerer, gjerne med god demping.',
+  under: 'Viser nøytrale sko. Det er de som anbefales når du supinerer, gjerne med god demping.',
   noytral: 'Viser nøytrale sko.',
   over: 'Viser stabile sko, laget for deg som overpronerer.',
 };
