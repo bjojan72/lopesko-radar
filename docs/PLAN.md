@@ -99,3 +99,31 @@ Når butikkene er godkjent og feedene er inne:
 8. [ ] Produktbilder i kortene, butikklogoer og liten prisgraf i listen.
 9. [ ] Flere merker i størrelsesveilederen (adidas og andre fra offisielle tabeller).
 10. [ ] Pushvarsel ved prisfall.
+
+## Idébank fra konkurrentskann (22. desember 2026)
+
+Bygger på søketreff, ikke på leste sider. Bruk som idéliste, og kontroller hver kilde før noe hevdes på siden.
+Hovedfunn: ingen kobler passform og pris. Det åpne feltet er passform pluss pris, på norsk.
+
+Først:
+1. Dom per sko ved prisen: «passer som din X, romsligere foran». Trenger passformdata per modell.
+2. Returvilkår per butikk: dager, om skoene kan brukes, returkostnad, gratis bytte. Datostemples.
+3. Prishistorikk i din størrelse med merkelapp: god pris, normal, vent. Trenger ekte prisdata.
+
+Senere:
+- Varsel på «min størrelse, denne modellen, under X kr» og tilbake på lager i min størrelse.
+- Fjorårsmodellen: besparelse og endring i passform. Krever et håndholdt versjonskart.
+- Kilometerteller med påminnelse om bytte. Ingen påstander om skader.
+- Tåboks og bredde på en femtrinns skala. Ikke kopier labtall fra RunRepeat, Running Warehouse eller RTINGS.
+- Sammenlign to sko, med forskjell i passform og pris i din størrelse.
+- Delbart fotkort som lenke eller QR-kode, uten konto.
+- Hvor sikker anbefalingen er: «merkets tabell pluss N løpere».
+- Stemmer fra løpere: liten, passe eller stor, i hvilken størrelse og fra hvilken sko. Krever baktjeneste.
+- Rotasjon: hva mangler du, blant sko som passer foten din.
+- Produktbilder og butikklogoer, bare fra affiliatefeeder.
+- Innhold: årlig norsk prisstudie, salgskalender med modellslipp, breddeguide per merke, lengre levetid for skoene.
+- Tillit: siden «Slik regner vi», 30-dagersregelen, annonsemerking, hvem sin fot en passformnote bygger på.
+- Vekst: størrelsesomregner som kan bygges inn hos løpeklubber, sider for «[modell] størrelse», ukentlig e-post.
+
+Notater: RunRepeat selger labdata for tåboks («Data licensing»), mulig partner senere. Brooks skriver selv at skoene
+«fit slightly shorter».
