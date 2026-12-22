@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /varsel/
+
+Sitemap: https://skooper.no/sitemap.xml
