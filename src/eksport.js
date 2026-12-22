@@ -97,9 +97,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--demo')) {
     const db = apneDb(':memory:');
     const butikker = [
-      { id: 'demo', navn: 'Demobutikk A', format: 'google-xml', kilde: 'test/fixtures/demo.xml', frakt: 79, friFraktFra: 1500 },
-      { id: 'demob', navn: 'Demobutikk B', format: 'csv', kilde: 'test/fixtures/demo-b.csv' },
-      { id: 'democ', navn: 'Demobutikk C', format: 'csv', kilde: 'test/fixtures/demo-c.csv' },
+      { id: 'demo', navn: 'Eksempelbutikk A', format: 'google-xml', kilde: 'test/fixtures/demo.xml', frakt: 79, friFraktFra: 1500 },
+      { id: 'demob', navn: 'Eksempelbutikk B', format: 'csv', kilde: 'test/fixtures/demo-b.csv' },
+      { id: 'democ', navn: 'Eksempelbutikk C', format: 'csv', kilde: 'test/fixtures/demo-c.csv' },
     ];
     const dato = new Date().toISOString().slice(0, 10);
     await hentAlle({ db, butikker, dato, logg: () => {} });

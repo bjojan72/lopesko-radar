@@ -5,7 +5,7 @@
   const stil = document.createElement('style');
   if (innebygd) {
     document.documentElement.classList.add('innebygd');
-    stil.textContent = '.innebygd header.topp,.innebygd header,.innebygd footer,.innebygd .skjul-innebygd{display:none!important}.innebygd main{padding-top:8px}';
+    stil.textContent = '.innebygd .toppbar,.innebygd .tillitsstripe,.innebygd header.topp,.innebygd header,.innebygd footer,.innebygd .skjul-innebygd{display:none!important}.innebygd main{padding-top:8px}';
     document.head.appendChild(stil);
     return;
   }
