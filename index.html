@@ -92,6 +92,21 @@
   .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); border: 2px solid light-dark(#1F7A6B, #4CC3AC); }
   .faner button[aria-pressed="true"]::before, .chips button[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
   .pass .knapp { background: var(--bane); min-height: 54px; border-radius: 14px; font-size: 21px; box-shadow: 0 10px 20px -8px rgba(201,67,42,.7); }
+  .svartittel { font: 800 24px/1.1 var(--tall); margin: 4px 0 10px; }
+  .fliser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .flis { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 6px 9px; text-align: center; display: flex; flex-direction: column; gap: 2px; animation: opp .28s ease both; }
+  .flis span { font-size: 13px; font-weight: 600; color: var(--soft); }
+  .flis b { font: 800 27px/1 var(--tall); white-space: nowrap; }
+  .flis b i { font: 500 13px Barlow, sans-serif; color: var(--soft); }
+  .flis em { font: 600 11px/1 Barlow, sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .5px; color: light-dark(#155C50, #7FDCC8); margin-top: 3px; }
+  .flis.min { background: light-dark(#E4F1EE, #17352F); border-color: light-dark(#1F7A6B, #4CC3AC); }
+  @keyframes opp { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .flis { animation: none; } }
+  .pass a:not(.knapp), main a { color: inherit; text-decoration: underline; text-decoration-color: light-dark(#C9432A, #F0765A); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .enfot { background: var(--kort); border: 1px solid var(--linje); border-radius: 20px; padding: 22px 18px; display: grid; gap: 18px; align-items: center; }
+  .enfot h2 { margin: 0 0 6px; } .enfot p { margin: 0; color: var(--soft); }
+  .enfot svg { width: 100%; max-width: 340px; height: auto; margin: 0 auto; display: block; }
+  @media (min-width: 760px) { .enfot { grid-template-columns: 1fr 1fr; padding: 32px; } }
   .svar { border-top: 1px solid var(--linje); padding-top: 12px; min-height: 24px; }
   .svar .str { font: 800 34px/1 var(--tall); }
   .svar .merker { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
@@ -149,10 +164,29 @@
         <p class="plagetips" id="p-tips"></p>
         </details>
         <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
+        <p class="liten" style="text-align:left">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>
       </form>
 </div></div>
 
 <main class="inn">
+  <section class="enfot" style="margin-top:28px">
+    <div>
+      <h2>Én fot. Tre ulike tall.</h2>
+      <p>En fot på 26,2 cm er 42 i Hoka, 42,5 i Nike og 42 2/3 i adidas. Velger du samme tall som sist, kan skoen bli en halv størrelse feil. Skoop regner det om for deg.</p>
+      <p style="font-size:13.5px;margin-top:8px">Regnet fra merkenes egne størrelsestabeller for herre.</p>
+    </div>
+    <svg viewBox="0 0 340 250" role="img" aria-label="Samme fot på 26,2 cm gir størrelse 42 i Hoka, 42,5 i Nike og 42 2/3 i adidas">
+      <g font-family="Barlow Condensed, Arial Narrow, sans-serif" text-anchor="middle">
+        <path d="M72 18c26 0 44 22 46 58 1 22-5 40-6 62-1 20 6 38 3 58-3 22-18 36-40 36s-37-14-41-36c-4-22 2-40 0-62-2-24-10-42-8-64 3-32 22-52 46-52z" fill="light-dark(#E4F1EE,#17352F)" stroke="light-dark(#1F7A6B,#4CC3AC)" stroke-width="3"/>
+        <text x="74" y="128" font-size="34" font-weight="800" fill="light-dark(#155C50,#7FDCC8)">26,2</text>
+        <text x="74" y="148" font-size="15" font-weight="600" font-family="Barlow, sans-serif" fill="light-dark(#155C50,#7FDCC8)">cm</text>
+        <g stroke="light-dark(#C9432A,#F0765A)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M128 70H176"/><path d="M128 125H176"/><path d="M128 180H176"/></g>
+        <g fill="light-dark(#FFFFFF,#1E2024)" stroke="light-dark(#E2DFD8,#2E3136)" stroke-width="1.5"><rect x="180" y="44" width="150" height="50" rx="14"/><rect x="180" y="99" width="150" height="50" rx="14"/><rect x="180" y="154" width="150" height="50" rx="14"/></g>
+        <g font-family="Barlow, sans-serif" font-size="15" font-weight="600" fill="light-dark(#5B5F66,#A7AAB0)" text-anchor="start"><text x="196" y="75">Hoka</text><text x="196" y="130">Nike</text><text x="196" y="185">adidas</text></g>
+        <g font-size="30" font-weight="800" fill="light-dark(#16181D,#F1F0EC)" text-anchor="end"><text x="316" y="80">42</text><text x="316" y="135">42,5</text><text x="316" y="189" font-size="26">42 2/3</text></g>
+      </g>
+    </svg>
+  </section>
   <section>
     <h2>Derfor Skoop</h2>
     <div class="etapper">
@@ -243,13 +277,14 @@ function tegn() {
     const treff = MERKER_MED_TABELL
       .map((m) => [m, storrelseIMerke(sko(), m, { kjonn: p.kjonn })])
       .filter(([m, r]) => r && m !== p.merke.toLowerCase());
-    const andre = treff.map(([m, r]) => `${esc(NAVN[m] || m)} ${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}`);
     const anslag = treff.some(([, r]) => r.anslag);
-    $('p-svar').innerHTML = `<div>Din størrelse: <span class="str">${esc(visStr(a.str))}</span>${a.bredde ? ' <b>· bred passform</b>' : ''}</div>`
-      + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '')
-      + (andre.length ? `<p class="merker">I andre merker: ${andre.join(' · ')}</p>` : '')
-      + (anslag ? '<p class="merker" style="font-size:13px">«ca.» er et anslag. Asics og New Balance oppgir ikke fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.</p>' : '')
-      + '<p class="merker" style="font-size:13px">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>';
+    const flis = (navn, str, ca, min) => `<div class="flis${min ? ' min' : ''}"><span>${esc(navn)}</span><b>${ca ? '<i>ca.</i> ' : ''}${esc(str)}</b>${min ? '<em>Skoen din</em>' : ''}</div>`;
+    $('p-svar').innerHTML = `<h3 class="svartittel">Din størrelse i andre merker</h3>`
+      + `<div class="fliser">${flis(NAVN[p.merke.toLowerCase()] || p.merke, visStr(p.str), false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
+      + (a.str !== p.str ? `<p class="merker">Siden skoen din er ${a.str > p.str ? 'litt for liten' : 'litt for stor'}, har vi regnet ut fra størrelse <b>${esc(visStr(a.str))}</b>.</p>` : '')
+      + (a.bredde ? '<p class="merker"><b>Bred passform</b> anbefales. Vi viser brede modeller først.</p>' : '')
+      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Asics og New Balance oppgir ikke fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
+      + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
 }
