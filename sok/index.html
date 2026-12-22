@@ -200,6 +200,7 @@
     <div class="rad" id="ms-passform"></div>
     <div class="lbl">Er det noe som plager? <span style="font-weight:500">Valgfritt, velg flere</span></div>
     <div class="rad" id="ms-plager"></div>
+    <p class="kilde" id="ms-tips" style="margin:4px 0 0"></p>
     <ul class="radliste" id="ms-rad" aria-live="polite"></ul>
     <p class="svar" id="ms-svar" aria-live="polite"></p>
     <div class="felt"><label>Eller skriv inn fotlengden din (cm)<input id="ms-fot" type="number" inputmode="decimal" step="0.1" min="18" max="34" placeholder="for eksempel 27,2"></label>
@@ -238,7 +239,7 @@
 </main>
 
 <script type="module">
-import { PASSFORM, LENGDE, PLAGER, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot } from '../src/passform.js';
+import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot } from '../src/passform.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -447,6 +448,7 @@ import { PASSFORM, LENGDE, PLAGER, anbefaling, visStr, storrelseIMerke, storrels
     fyll($('ms-str'), msStr.map((n) => [n, visStr(n)]), ms.str);
     knapper($('ms-passform'), 'fane', LENGDE, (v) => ms.passform === v, (v) => { ms.passform = v; bruk(); });
     knapper($('ms-plager'), 'fane', PLAGER.map(([v, t]) => [v, t]), (v) => ms.plager.includes(v), (v) => { ms.plager = ms.plager.includes(v) ? ms.plager.filter((x) => x !== v) : [...ms.plager, v]; bruk(); });
+    $('ms-tips').textContent = PLAGETIPS;
     const a = valg.minSko && anbefaling(valg.minSko);
     $('ms-rad').innerHTML = (a?.rad ?? []).map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad)}</li>`).join('');
     $('ms-svar').textContent = a

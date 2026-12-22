@@ -97,6 +97,7 @@
   .chips.tre { grid-template-columns: repeat(3, 1fr); }
   .chips.tre button { padding-left: 4px; padding-right: 4px; font-size: 15px; }
   .plaglbl { margin-top: 14px; } .plaglbl span { font-weight: 500; opacity: .8; }
+  .plagetips { margin: 8px 0 12px; font-size: 14px; color: var(--soft); }
   .radliste { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; }
   .radliste li { padding: 8px 10px; border-left: 3px solid #1F7A6B; background: var(--bg); border-radius: 0 6px 6px 0; margin-top: 6px; }
   /* Valgt knapp: blågrønn med hake, synlig i både lys og mørk modus. */
@@ -153,6 +154,7 @@
         <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
         <label id="p-plag-lbl" class="plaglbl">Er det noe som plager? <span>Valgfritt, velg flere</span></label>
         <div class="chips" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div>
+        <p class="plagetips" id="p-tips"></p>
         <div class="svar" id="p-svar" aria-live="polite"></div>
         <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
         <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
@@ -218,7 +220,7 @@
   <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
 <script type="module">
-import { LENGDE, PLAGER, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
+import { LENGDE, PLAGER, PLAGETIPS, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -262,6 +264,7 @@ function tegn() {
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
 }
+$('p-tips').textContent = PLAGETIPS;
 fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
 fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
 $('p-merke').onchange = (e) => { p.merke = e.target.value; tegn(); };

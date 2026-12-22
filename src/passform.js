@@ -22,7 +22,7 @@ export const LENGDE = PASSFORM.slice(0, 3);
 // Steg 2, valgfritt: det som plager selv om lengden stemmer. Flere kan velges.
 // Ingen av dem endrer størrelsen. To modeller i samme merke og størrelse kan passe helt ulikt.
 export const PLAGER = [
-  ['ta', 'Tærne støter foran', 'Prøv først en modell med romsligere tåboks. Skjer det i flere av skoene dine, gå opp en halv størrelse.'],
+  ['ta', 'Tærne støter foran', 'Blå negler eller negler som faller av er vanlige tegn. Prøv først en modell med romsligere tåboks. Skjer det i flere av skoene dine, gå opp en halv størrelse.'],
   ['foran', 'Trangt foran', 'Velg bred passform i stedet for å gå opp en størrelse. Da blir ikke skoen for lang.'],
   ['vrist', 'Trangt over vristen', 'Velg bred passform. Det hjelper også å hoppe over ett hullpar når du knyter.'],
   ['hael', 'Hælen glipper', 'Størrelsen er trolig riktig. Hællåsknyting i de øverste hullene holder foten på plass.'],
@@ -31,6 +31,9 @@ export const PLAGER = [
 ];
 
 /** Plagene som er valgt for skoen, også når et gammelt lagret valg bare sier «vrist». */
+// Hjelp til å kjenne seg igjen før man velger.
+export const PLAGETIPS = 'Blå negler, eller mister du negler? Velg «Tærne støter foran».';
+
 export function plagerFor(minSko) {
   const valgt = new Set(Array.isArray(minSko?.plager) ? minSko.plager : []);
   if (minSko?.passform === 'vrist') valgt.add('vrist');
