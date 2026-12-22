@@ -375,7 +375,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
     if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
     $('grid').innerHTML = (utvidet ? `<div class="tom">Ingen modeller i bred passform i ${valg.str.map(visStr).join(' og ')} akkurat nå. Her er alle i størrelsen din. Se etter modeller med romslig tåboks, og sjekk om butikken har en Wide-utgave.</div>` : '')
       + (liste.length ? liste.map(kort).join('')
-      : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>');
+      : '<div class="tom">Vi fant ingenting å skoope inn i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>');
   }
 
   $('sorter').onchange = (e) => { valg.sorter = e.target.value; lagre(); tegn(); };
