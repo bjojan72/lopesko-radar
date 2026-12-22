@@ -77,7 +77,7 @@
   <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
     <a href="/sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Søk</a>
-    <a href="/sko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
+    <a href="/sko/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
     <a href="/guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
     <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
   </nav>
@@ -106,16 +106,17 @@
         <tr><td class="nr">44</td>
           <td><b>1 699 kr</b> <s>2 399 kr</s> <span class="tag">Bred</span><span class="frakt">Fri frakt</span></td>
           <td>Eksempelbutikk A</td>
-          <td><a class="til" href="https://bjojan72.github.io/lopesko-radar/" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
+          <td><a class="til" href="/eksempelbutikk/?sko=ASICS+Gel-Nimbus+27+Wide+Herre&amp;str=44&amp;pris=1699&amp;butikk=Eksempelbutikk+A" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
         <tr><td class="nr">45</td>
           <td><b>1 699 kr</b> <s>2 399 kr</s> <span class="tag">Bred</span><span class="frakt">Fri frakt</span></td>
           <td>Eksempelbutikk A</td>
-          <td><a class="til" href="https://bjojan72.github.io/lopesko-radar/" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
+          <td><a class="til" href="/eksempelbutikk/?sko=ASICS+Gel-Nimbus+27+Wide+Herre&amp;str=45&amp;pris=1699&amp;butikk=Eksempelbutikk+A" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
       </tbody>
     </table>
   </section>
   <section class="boks">
     <h2>Prisutvikling</h2>
+    <p class="liten"><b>Eksempel på prishistorikk.</b> Slik ser du om et tilbud er ekte når butikkene er koblet på.</p>
     <p class="liten">Laveste pris hver dag de siste 61 dagene, uansett størrelse og butikk.</p>
     <figure class="graf">
       <svg viewBox="0 0 320 110" preserveAspectRatio="none" role="img" aria-label="Prisen gikk fra 2 399 kr til 1 699 kr">
@@ -124,46 +125,12 @@
       <figcaption><span>23. oktober 2026</span><span>Høyest 2 399 kr · lavest 1 599 kr</span><span>22. desember 2026</span></figcaption>
     </figure>
   </section>
-  <section class="boks varsel" id="varsel">
-    <h2>Følg prisen</h2>
-    <p class="liten">Få en e-post når skoen koster det du vil betale, i din størrelse. Du får én e-post per prisfall, og kan stoppe varselet når du vil.</p>
-    <form id="varselskjema" data-api="" data-modell="asics-gel-nimbus-27-herre" data-tittel="ASICS Gel-Nimbus 27 herre">
-      <div class="felt2">
-        <label>Størrelse<select name="storrelse" required><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44" selected>44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option></select></label>
-        <label>Varsle under<span class="kr"><input name="terskel" type="number" inputmode="numeric" min="100" max="20000" step="1" value="1500" required> kr</span></label>
-      </div>
-      <label class="hel">Med frakt <input type="checkbox" name="medFrakt"></label>
-      <label class="hel-felt">E-post<input name="epost" type="email" autocomplete="email" required placeholder="navn@eksempel.no"></label>
-      <label class="samtykke"><input type="checkbox" name="samtykke" required><span>Jeg godtar at Skoop lagrer e-postadressen min for å sende dette varselet. <a href="../../personvern/">Les om personvern</a></span></label>
-      <button type="submit" class="til">Lag prisvarsel</button>
-      <p class="melding" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-<script>
-{
-  const f = document.getElementById('varselskjema');
-  const melding = f.querySelector('.melding');
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(f));
-    if (!f.dataset.api) { melding.textContent = 'Prisvarsel slås på rett før lansering. Takk for interessen!'; return; }
-    melding.textContent = 'Sender …';
-    try {
-      const svar = await fetch(f.dataset.api + '/api/varsel', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ epost: d.epost, modell: f.dataset.modell, tittel: f.dataset.tittel, storrelse: Number(d.storrelse),
-          terskel: Number(d.terskel), medFrakt: Boolean(d.medFrakt), samtykke: Boolean(d.samtykke) }) });
-      const r = await svar.json();
-      melding.textContent = r.ok ? 'Sjekk e-posten din og trykk på lenken for å slå på varselet.' : r.feil;
-      if (r.ok) f.reset();
-    } catch { melding.textContent = 'Fikk ikke kontakt. Prøv igjen litt senere.'; }
-  });
-}
-</script>
+  
   <section class="boks">
     <h2>Butikker</h2>
     <ul class="butikker">
       <li><span><b>Eksempelbutikk A</b><br><span class="liten">2 størrelser på lager · fri frakt</span></span>
-        <a class="til" href="https://bjojan72.github.io/lopesko-radar/" target="_blank" rel="noopener sponsored">Fra 1 699 kr</a></li>
+        <a class="til" href="/eksempelbutikk/?sko=ASICS+Gel-Nimbus+27+Wide+Herre&amp;str=44&amp;pris=1699&amp;butikk=Eksempelbutikk+A" target="_blank" rel="noopener sponsored">Fra 1 699 kr</a></li>
     </ul>
   </section>
   <footer>Prisene er hentet 22. desember 2026 og kan ha endret seg. Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.<div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>

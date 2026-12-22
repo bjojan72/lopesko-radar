@@ -104,6 +104,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const dato = new Date().toISOString().slice(0, 10);
     await hentAlle({ db, butikker, dato, logg: () => {} });
     lagDemoHistorikk(db, dato);
+    // I eksempeldataene går «Til butikk» til vår egen eksempelbutikk.
+    const butikknavn = Object.fromEntries(butikker.map((b) => [b.id, b.navn]));
+    const sett = db.prepare('UPDATE varer SET lenke = ? WHERE vare_id = ?');
+    for (const v of db.prepare('SELECT v.vare_id, v.tittel, v.storrelse_raa, v.butikk, p.pris FROM varer v JOIN priser p ON p.vare_id = v.vare_id AND p.dato = ?').all(dato)) {
+      const q = new URLSearchParams({ sko: v.tittel, str: v.storrelse_raa ?? '', pris: String(v.pris), butikk: butikknavn[v.butikk] ?? '' });
+      sett.run(`/eksempelbutikk/?${q}`, v.vare_id);
+    }
     const d = await eksporter(db, 'sok/tilbud.json', { butikker, demo: true });
     const s = await skrivSider(db, { butikker, demo: true });
     console.log(`Demo: ${d.tilbud.length} tilbud til sok/tilbud.json og ${s.antall} modellsider til sko/`);

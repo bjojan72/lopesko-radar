@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksempelbutikken · Skoop</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide/guide.css">
+<link rel="stylesheet" href="/topp.css">
+<style>
+  .varsel-eks { background: light-dark(#FFF4E0, #3A2C12); border-bottom: 1px solid light-dark(#F0D9A8, #5A4520); padding: 12px 16px; font-size: 15px; line-height: 1.4; }
+  .varsel-eks div { max-width: 760px; margin: 0 auto; }
+  .butikk { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  .bnavn { font: 600 13px/1 Barlow, sans-serif; letter-spacing: .7px; text-transform: uppercase; color: var(--soft); }
+  .vare { background: var(--kort); border: 1px solid var(--linje); border-radius: 20px; padding: 20px 18px; margin-top: 12px; }
+  .bilde { aspect-ratio: 16/9; border-radius: 14px; background: light-dark(#ECE8DF, #26292D); display: grid; place-items: center; color: var(--soft); font-size: 14px; }
+  .bilde svg { width: 55%; max-width: 240px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+  .vare h1 { font: 800 34px/1.02 var(--tall); margin: 16px 0 6px; }
+  .pris { font: 800 38px/1 var(--tall); margin: 10px 0 2px; }
+  .strl { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 9px 14px; border-radius: 12px; background: light-dark(#E4F1EE, #17352F); border: 2px solid light-dark(#1F7A6B, #4CC3AC); color: light-dark(#155C50, #7FDCC8); font-weight: 600; }
+  .kjop { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 16px; border: 0; border-radius: 14px; background: light-dark(#ECE8DF, #2A2D31); color: #8A8D93; font: 800 21px var(--tall); }
+  .liten { font-size: 14px; color: var(--soft); margin: 10px 0 0; }
+  .tilbake { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0 18px; border-radius: 14px; background: #C9432A; color: #fff; font: 800 19px var(--tall); text-decoration: none; }
+  .slik { margin-top: 26px; } .slik h2 { font: 800 26px/1.1 var(--tall); margin: 0 0 8px; } .slik li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="toppbar kompakt"><div class="inn">
+  <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
+  <nav class="meny" aria-label="Hovedmeny">
+    <a href="/sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Søk</a>
+    <a href="/sko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
+    <a href="/guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
+    <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
+  </nav>
+</div></div>
+<div class="varsel-eks"><div><b>Dette er en eksempelbutikk.</b> Butikkene er ikke koblet på ennå. Når de er det, lander du her hos den ekte butikken, på riktig sko i riktig størrelse.</div></div>
+<main class="butikk">
+  <div class="bnavn" id="b">Eksempelbutikken</div>
+  <div class="vare">
+    <div class="bilde"><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M14 84h206c6 0 8-6 4-12l-10-10c-22-6-52-18-72-36l-14-12c-4-3-8-2-10 2l-6 14H70c-14 0-30 8-44 22L14 66z"/><path d="M14 96h212"/><path d="M118 40l12 10M132 30l12 10M104 50l12 10"/></svg></div>
+    <h1 id="s">Løpesko</h1>
+    <div class="strl" id="st" hidden></div>
+    <div class="pris" id="p"></div>
+    <p class="liten">Eksempelpris. Ikke en ekte vare, og ingenting kan kjøpes her.</p>
+    <button class="kjop" disabled>Legg i handlekurv</button>
+  </div>
+  <a class="tilbake" href="/sok/" id="t">Tilbake til Skoop</a>
+  <div class="slik">
+    <h2>Slik blir det med ekte butikker</h2>
+    <ul>
+      <li>Du trykker «Til butikk» hos Skoop og kommer rett til skoen hos butikken som har lavest pris.</li>
+      <li>Du handler hos butikken, med butikkens egne vilkår og 14 dagers angrerett.</li>
+      <li>Skoop kan få en liten provisjon fra butikken. Det koster deg ingenting og påvirker aldri rekkefølgen.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i);
+  if (q.get('sko')) { $('s').textContent = q.get('sko'); document.title = q.get('sko') + ' · Eksempelbutikken'; }
+  if (q.get('butikk')) $('b').textContent = q.get('butikk');
+  if (q.get('str')) { $('st').hidden = false; $('st').textContent = '✓ Størrelse ' + q.get('str') + ' er valgt for deg'; }
+  const pris = Number(q.get('pris')); if (pris > 0) $('p').textContent = pris.toLocaleString('nb-NO') + ' kr';
+  if (history.length > 1) $('t').onclick = (e) => { e.preventDefault(); history.back(); };
+</script>
+</body>
+</html>

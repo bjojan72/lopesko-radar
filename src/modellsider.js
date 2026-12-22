@@ -139,10 +139,11 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
   </section>
   ${m.historikk.length > 1 ? `<section class="boks">
     <h2>Prisutvikling</h2>
+    ${demo ? '<p class="liten"><b>Eksempel på prishistorikk.</b> Slik ser du om et tilbud er ekte når butikkene er koblet på.</p>' : ''}
     <p class="liten">Laveste pris hver dag de siste ${m.historikk.length} dagene, uansett størrelse og butikk.${m.lavestPeriode != null && m.lavest <= m.lavestPeriode ? ' <b class="rod">Prisen er den laveste i perioden.</b>' : ''}</p>
     ${graf(m.historikk)}
   </section>` : ''}
-  ${varselskjema(m)}
+  ${demo ? '' : varselskjema(m)}
   <section class="boks">
     <h2>Butikker</h2>
     <ul class="butikker">${m.butikker.map((b) => `
