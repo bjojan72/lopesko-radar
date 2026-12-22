@@ -116,6 +116,10 @@
   .minsko td { vertical-align: middle; }
   .minsko td.str { font-family: var(--tall); font-weight: 800; font-size: 20px; }
   .minsko .kilde { color: var(--soft); font-size: 13px; margin: 8px 0 0; }
+  .ikon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; margin-right: 6px; }
+  .ikon circle { fill: var(--kort); }
+  .profil .ikon circle { fill: #16181D; }
+  .profil button, .arktopp button, .arktopp b { display: inline-flex; align-items: center; }
   /* Filtre på mobil: en knapp som åpner et ark fra bunnen, så skoene står øverst. */
   .filterknapp, .arktopp, .arkvis, .skygge { display: none; }
   @media (max-width: 699px) {
@@ -124,7 +128,9 @@
       font: 16px/1.3 Barlow, system-ui, sans-serif; cursor: pointer; min-height: 56px; }
     .filterknapp b { display: block; font: 800 20px/1.1 var(--tall); }
     .filterknapp #filter-opps { color: var(--soft); font-size: 14px; }
-    .filterknapp > span:last-child { font-weight: 600; color: var(--bane); white-space: nowrap; }
+    .filterknapp .ft { flex: 1; }
+    .filterknapp .fe { font-weight: 600; color: var(--bane); white-space: nowrap; }
+    .filterknapp > .ikon { width: 28px; height: 28px; flex: none; }
     .velger { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; max-height: 85vh; overflow-y: auto;
       border-radius: 14px 14px 0 0; padding: 0 16px 16px; box-shadow: 0 -8px 30px rgba(0,0,0,.25);
       transform: translateY(105%); visibility: hidden; transition: transform .22s ease, visibility .22s; }
@@ -159,7 +165,7 @@
 <main class="inn2">
   <div class="profil" id="profil" hidden aria-live="polite">
     <div><span class="lbl2">Din fot</span><b id="profil-tekst"></b><span class="lbl2" id="profil-sko"></span></div>
-    <button type="button" id="profil-endre">Endre</button>
+    <button type="button" id="profil-endre"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20z"/></svg>Endre</button>
   </div>
   <details class="minsko" id="minsko">
     <summary id="ms-tittel">Finn størrelsen din ut fra løpesko du har</summary>
@@ -178,11 +184,11 @@
   </details>
 
   <button type="button" class="filterknapp" id="filterknapp" aria-controls="velger" aria-expanded="false">
-    <span><b>Filtre</b><span id="filter-opps"></span></span><span aria-hidden="true">Endre</span>
+    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg><span class="ft"><b>Filtre</b><span id="filter-opps"></span></span><span class="fe" aria-hidden="true">Endre</span>
   </button>
   <div class="skygge" id="skygge"></div>
   <section class="velger" id="velger" aria-label="Filtre">
-    <div class="arktopp"><b>Filtre</b><button type="button" id="ark-lukk" aria-label="Lukk filtre">Lukk</button></div>
+    <div class="arktopp"><b><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg>Filtre</b><button type="button" id="ark-lukk" aria-label="Lukk filtre"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Lukk</button></div>
     <div class="lbl">Sko for</div>
     <div class="rad" id="kjonn"></div>
     <div class="lbl">Størrelse, velg én eller flere</div>
