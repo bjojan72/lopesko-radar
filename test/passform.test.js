@@ -133,3 +133,13 @@ test('Plager: gammelt lagret valg «vrist» gir fortsatt bred passform', () => {
   assert.deepEqual(plagerFor({ passform: 'vrist' }).map(([id]) => id), ['vrist']);
   assert.equal(LENGDE.length, 3);
 });
+
+test('Støtte: stabile og nøytrale modeller kjennes igjen, ukjente gjettes ikke', async () => {
+  const { stotteFor, STOTTE_FOR_STEG } = await import('../src/data/modeller.js');
+  assert.equal(stotteFor('ASICS Gel-Kayano 32 herre'), 'stabil');
+  assert.equal(stotteFor('Brooks Glycerin GTS 22 dame'), 'stabil');
+  assert.equal(stotteFor('Brooks Glycerin 22 dame'), 'noytral');
+  assert.equal(stotteFor('HOKA Clifton 10 herre'), 'noytral');
+  assert.equal(stotteFor('Ukjent Modell 3'), null);
+  assert.deepEqual(STOTTE_FOR_STEG, { under: 'noytral', noytral: 'noytral', over: 'stabil' });
+});

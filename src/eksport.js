@@ -4,6 +4,7 @@
 //
 // Demo: npm run demo  henter demodata i en midlertidig database og eksporterer den.
 
+import { stotteFor } from './data/modeller.js';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { apneDb } from './db.js';
@@ -61,7 +62,7 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
     g.falt ||= r.forrige != null && r.pris < r.forrige;
   }
   const tilbud = [...grupper.values()].map(({ butikker: b, str, laveste, nokHistorikk, ...g }) => ({
-    ...g, lavest30: Boolean(nokHistorikk) && g.pris <= laveste,
+    ...g, stotte: stotteFor(g.tittel), lavest30: Boolean(nokHistorikk) && g.pris <= laveste,
     antallButikker: b.size, str: [...str.values()].sort((a, c) => a.eu - c.eu),
     butikker: [...b.values()].map((x) => ({ ...x, str: x.str.sort((a, c) => a.eu - c.eu) })),
   }));

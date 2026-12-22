@@ -233,6 +233,9 @@
     <div class="rad" id="storrelser"></div>
     <div class="lbl">Passform</div>
     <div class="rad" id="bredde"></div>
+    <div class="lbl">Steget ditt <span style="font-weight:500;opacity:.8">For deg som kjenner pronasjonen din</span></div>
+    <div class="rad" id="steg"></div>
+    <p class="plagetips" id="stegtekst" style="margin:6px 0 0"></p>
     <div class="lbl">Pris</div>
     <div class="rad" id="frakt"></div>
     <button type="button" class="arkvis" id="ark-vis">Vis sko</button>
@@ -251,6 +254,7 @@
 
 <script type="module">
 import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot } from '../src/passform.js';
+  import { STEG, STOTTE_FOR_STEG, STEGTEKST } from '../src/data/modeller.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -273,7 +277,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let valg = { kjonn: 'herre', str: [], bredde: '', frakt: false, skjult: [], minSko: null };
+  let valg = { kjonn: 'herre', str: [], bredde: '', steg: '', frakt: false, skjult: [], minSko: null };
   try { valg = { ...valg, ...JSON.parse(localStorage.getItem(LAGRING)) }; } catch {}
   let data = { tilbud: [] };
   const lagre = () => { try { localStorage.setItem(LAGRING, JSON.stringify(valg)); } catch {} };
@@ -311,6 +315,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     return data.tilbud
       .filter((t) => !valg.kjonn || [valg.kjonn, 'unisex', 'ukjent'].includes(t.kjonn))
       .filter((t) => !valg.bredde || t.bredde === valg.bredde)
+      .filter((t) => !valg.steg || t.stotte === STOTTE_FOR_STEG[valg.steg])
       .map((t) => {
         const str = valg.str.length ? t.str.filter((s) => passer(s.eu)) : t.str;
         if (!str.length) return null;
@@ -343,7 +348,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   }
 
   function kort(t, i) {
-    const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform'].filter(Boolean);
+    const tags = [t.lavest30 && 'Lavest på 30 dager', t.falt && 'Prisen falt', t.bredde === 'bred' && 'Bred passform', t.stotte === 'stabil' && 'Stabil', t.stotte === 'noytral' && 'Nøytral'].filter(Boolean);
     const pct = t.forpris > t.pris ? Math.round((1 - t.pris / t.forpris) * 100) : 0;
     return `<div class="kort">
       <div class="plass">${i + 1}</div>
@@ -388,6 +393,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     knapper($('storrelser'), 'lapp', [...new Set([...STORRELSER, ...valg.str])].sort((a, b) => a - b).map((s) => [s, visStr(s), antallI(s)]), (v) => valg.str.includes(v),
       (v) => { valg.str = valg.str.includes(v) ? valg.str.filter((x) => x !== v) : [...valg.str, v].sort((a, b) => a - b); });
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
+    knapper($('steg'), 'fane', STEG, (v) => (valg.steg || '') === v, (v) => { valg.steg = v; });
+    $('stegtekst').textContent = STEGTEKST[valg.steg] || '';
     knapper($('frakt'), 'fane', FRAKT, (v) => valg.frakt === v, (v) => { valg.frakt = v; });
 
     let liste = treff(), utvidet = false;
@@ -405,6 +412,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     const brikker = [
       ...valg.str.map((v) => [`Str. ${visStr(v)}`, () => { valg.str = valg.str.filter((x) => x !== v); }]),
       ...(valg.bredde ? [[`${BREDDE.find(([v]) => v === valg.bredde)[1]} passform`, () => { valg.bredde = ''; }]] : []),
+      ...(valg.steg ? [[STEG.find(([v]) => v === valg.steg)[1], () => { valg.steg = ''; }]] : []),
       ...(valg.frakt ? [['Med frakt', () => { valg.frakt = false; }]] : []),
     ];
     $('brikker').innerHTML = brikker.map(([t], i) => `<button type="button" class="brikke" data-i="${i}" aria-label="Fjern filteret ${esc(t)}">${esc(t)}<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`).join('');
