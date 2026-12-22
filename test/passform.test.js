@@ -143,3 +143,20 @@ test('Støtte: stabile og nøytrale modeller kjennes igjen, ukjente gjettes ikke
   assert.equal(stotteFor('Ukjent Modell 3'), null);
   assert.deepEqual(STOTTE_FOR_STEG, { under: 'noytral', noytral: 'noytral', over: 'stabil' });
 });
+
+test('Flere sko: merker med offisiell fotlengde styrer, anslag teller bare alene', async () => {
+  const { storrelseIMerke, fotFraSko } = await import('../src/passform.js');
+  const asics = { merke: 'Asics', str: 43.5, passform: 'passe' };
+  // Alene gir Asics et anslag som havner en halv størrelse lavt.
+  assert.equal(storrelseIMerke(asics, 'hoka').anslag, true);
+  // Med en adidas 44 som også passer, er det adidas-tabellen som bestemmer.
+  const to = { ...asics, flere: [{ merke: 'adidas', str: 44, passform: 'passe' }] };
+  assert.deepEqual(fotFraSko(to), { mm: 271, anslag: false, antall: 2 });
+  assert.equal(storrelseIMerke(to, 'hoka').eu, 44);
+  assert.equal(storrelseIMerke(to, 'hoka').anslag, false);
+  assert.equal(storrelseIMerke(to, 'nike').eu, 44);
+  // To sikre sko gir snittet, og en sko som er litt for liten trekker opp.
+  const snitt = fotFraSko({ merke: 'adidas', str: 44, passform: 'passe', flere: [{ merke: 'Hoka', str: 44, passform: 'passe' }] });
+  assert.equal(snitt.mm, 271.5);
+  assert.ok(fotFraSko({ merke: 'adidas', str: 44, passform: 'liten' }).mm > 271);
+});

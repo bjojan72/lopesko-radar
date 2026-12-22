@@ -96,7 +96,31 @@ export function modellAvvik(merke, modell = '', kjonn) {
  * Fotlengde fra merket brukeren har, justert for hvordan skoen passer og for modeller
  * som er korte eller lange, og så nærmeste størrelse i det nye merkets tabell.
  */
+/**
+ * Fotlengde regnet fra én eller flere sko brukeren kjenner (minSko og minSko.flere).
+ * Hver sko justeres for hvordan den passer. Har minst én sko et merke med offisiell fotlengde,
+ * brukes bare de. Sko fra merker vi bare kan anslå teller først når ingenting sikrere finnes.
+ */
+export function fotFraSko(minSko, kjonn) {
+  const alle = [minSko, ...(minSko?.flere ?? [])].map((s) => {
+    const mm = fotlengde(s?.merke, s?.str, kjonn);
+    if (mm == null) return null;
+    const halve = (s.passform === 'liten' ? 1 : s.passform === 'stor' ? -1 : 0) - modellAvvik(s.merke, s.modell, kjonn);
+    return { mm: mm + halve * HALV_MM, anslag: Boolean(FOTLENGDE[s.merke.toLowerCase()]?.anslag) };
+  }).filter(Boolean);
+  if (!alle.length) return null;
+  const sikre = alle.filter((x) => !x.anslag);
+  const bruk = sikre.length ? sikre : alle;
+  return { mm: bruk.reduce((sum, x) => sum + x.mm, 0) / bruk.length, anslag: !sikre.length, antall: alle.length };
+}
+
 export function storrelseIMerke(minSko, malMerke, { modell, kjonn } = {}) {
+  if (minSko?.fotMm == null && minSko?.flere?.length) {
+    const f = fotFraSko(minSko, kjonn);
+    if (!f) return null;
+    const r = storrelseIMerke({ fotMm: f.mm, passform: 'passe' }, malMerke, { modell, kjonn });
+    return r && { ...r, anslag: r.anslag || f.anslag };
+  }
   const fot = minSko?.fotMm ?? fotlengde(minSko?.merke, minSko?.str, kjonn);
   const tabell = FOTLENGDE[malMerke?.toLowerCase()];
   if (fot == null || !tabell || (kjonn === 'dame' && tabell.bareHerre)) return null;

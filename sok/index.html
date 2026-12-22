@@ -289,12 +289,21 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   }
 
   // Samme regel som motoren: en tredjedel opp eller ned teller som din størrelse.
-  const passer = (eu) => valg.str.some((v) => Math.abs(eu - v) <= 0.34);
+  // Kommer størrelsen fra fotprofilen, bruker vi størrelsen din i akkurat dette merket,
+  // for en 43,5 i ett merke kan være 44 i et annet. Har du valgt størrelser selv, gjelder de.
+  function malStr(t) {
+    const a = valg.minSko && !valg.fotCm && anbefaling(valg.minSko);
+    if (!a || valg.str.length !== 1 || valg.str[0] !== a.str) return valg.str;
+    const merke = String(t?.merke ?? '').toLowerCase();
+    const r = MERKER_MED_TABELL.includes(merke) && storrelseIMerke(valg.minSko, merke, { kjonn: valg.kjonn });
+    return r ? [r.eu] : valg.str;
+  }
+  const passer = (eu, t) => malStr(t).some((v) => Math.abs(eu - v) <= 0.34);
 
   // De billigste butikkene for skoen i valgte størrelser, så man kan velge butikk selv.
   function butikkliste(t) {
     return (t.butikker ?? []).filter((b) => !valg.skjult.includes(b.navn)).map((b) => {
-      const str = valg.str.length ? b.str.filter((s) => passer(s.eu)) : b.str;
+      const str = valg.str.length ? b.str.filter((s) => passer(s.eu, t)) : b.str;
       if (!str.length) return null;
       const best = str.reduce((a, c) => (sum(c) < sum(a) ? c : a));
       return { navn: b.navn, pris: best.pris, forpris: best.forpris, frakt: best.frakt, total: sum(best), lenke: best.lenke ?? b.lenke, str };
@@ -317,7 +326,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       .filter((t) => !valg.bredde || t.bredde === valg.bredde)
       .filter((t) => !valg.steg || t.stotte === STOTTE_FOR_STEG[valg.steg])
       .map((t) => {
-        const str = valg.str.length ? t.str.filter((s) => passer(s.eu)) : t.str;
+        const str = valg.str.length ? t.str.filter((s) => passer(s.eu, t)) : t.str;
         if (!str.length) return null;
         const liste = butikkliste(t);
         if (t.butikker && !liste.length) return null; // alle butikkene som har skoen er skjult
@@ -404,7 +413,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     }
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
     $('antall').textContent = !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
-      : liste.length ? `Vi har skoopet inn ${liste.length} løpesko i størrelse ${valg.str.map(visStr).join(' og ')}`
+      : liste.length ? `Vi har skoopet inn ${liste.length} løpesko ${malStr({ merke: 'hoka' }) !== valg.str ? 'i din størrelse i hvert merke' : `i størrelse ${valg.str.map(visStr).join(' og ')}`}`
       : 'Ingen løpesko i størrelsen din akkurat nå.';
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
       valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',

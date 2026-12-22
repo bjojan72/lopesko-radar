@@ -92,6 +92,14 @@
   .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); border: 2px solid light-dark(#1F7A6B, #4CC3AC); }
   .faner button[aria-pressed="true"]::before, .chips button[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
   .pass .knapp { background: var(--bane); min-height: 54px; border-radius: 14px; font-size: 21px; box-shadow: 0 10px 20px -8px rgba(201,67,42,.7); }
+  .ekstra { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 12px 12px; margin-top: 10px; }
+  .ekstrahode { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--soft); }
+  .ekstra .fjern { border: 0; background: none; color: inherit; font: 600 14px Barlow, sans-serif; text-decoration: underline; min-height: 36px; cursor: pointer; }
+  .felt3 { display: grid; grid-template-columns: 1.3fr .9fr 1.4fr; gap: 6px; }
+  .felt3 select { margin-top: 0; padding: 0 6px; font-size: 15.5px; }
+  .leggtil { width: 100%; min-height: 48px; margin-top: 10px; border: 1.5px dashed light-dark(#1F7A6B, #4CC3AC); border-radius: 12px; background: none; color: light-dark(#155C50, #7FDCC8); font: 600 15.5px Barlow, sans-serif; cursor: pointer; }
+  .leggtil span { font-weight: 500; color: var(--soft); }
+  #p-flere { margin-bottom: 14px; }
   .svartittel { font: 800 24px/1.1 var(--tall); margin: 4px 0 10px; }
   .fliser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .flis { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 6px 9px; text-align: center; display: flex; flex-direction: column; gap: 2px; animation: opp .28s ease both; }
@@ -156,6 +164,7 @@
         </div>
         <label id="p-pass-lbl">Hvordan passer den?</label>
         <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
+        <div id="p-flere"></div>
         <div class="svar" id="p-svar" aria-live="polite"></div>
         <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
         <details class="mer"><summary>Noe som plager? <span>Få et tips til</span></summary>
@@ -254,7 +263,8 @@ const STR = []; for (let n = 35; n <= 49; n += 0.5) STR.push(n);
 const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', plager: [], ...(valg.minSko || {}) };
 if (!Array.isArray(p.plager)) p.plager = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
-const sko = () => ({ merke: p.merke, str: p.str, passform: p.passform, plager: p.plager });
+if (!Array.isArray(p.flere)) p.flere = [];
+const sko = () => ({ merke: p.merke, str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
 if (valg.kjonn) p.kjonn = valg.kjonn;
 const NAVN = MERKENAVN;
 
@@ -270,6 +280,15 @@ function tegn() {
   knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
   knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
   const klar = p.merke && p.passform;
+  // Flere sko gir sikrere svar: vi regner fra alle, og stoler mest på merkene med offisiell fotlengde.
+  $('p-flere').innerHTML = !klar ? '' : p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div>
+      <div class="felt3"><select data-i="${i}" data-felt="merke" aria-label="Merke">${[['', 'Velg merke'], ...MERKER.filter((m) => NAVN[m.toLowerCase()]).map((m) => [m, m])].map(([v, t]) => `<option value="${esc(v)}"${v === x.merke ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      <select data-i="${i}" data-felt="str" aria-label="Størrelse">${STR.map((n) => `<option value="${n}"${n === x.str ? ' selected' : ''}>${esc(visStr(n))}</option>`).join('')}</select>
+      <select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${LENGDE.map(([v, t]) => `<option value="${esc(v)}"${v === x.passform ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`).join('')
+    + (p.flere.length < 2 ? `<button type="button" class="leggtil" id="p-leggtil">+ Legg til en sko til <span>for sikrere svar</span></button>` : '');
+  $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; tegn(); });
+  $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
+  if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', str: p.str, passform: 'passe' }); tegn(); };
   const a = klar && anbefaling(sko());
   if (!a) {
     $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
@@ -281,6 +300,7 @@ function tegn() {
     const flis = (navn, str, ca, min) => `<div class="flis${min ? ' min' : ''}"><span>${esc(navn)}</span><b>${ca ? '<i>ca.</i> ' : ''}${esc(str)}</b>${min ? '<em>Skoen din</em>' : ''}</div>`;
     $('p-svar').innerHTML = `<h3 class="svartittel">Din størrelse i andre merker</h3>`
       + `<div class="fliser">${flis(NAVN[p.merke.toLowerCase()] || p.merke, visStr(p.str), false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
+      + (sko().flere.length ? `<p class="merker"><b>Regnet fra ${sko().flere.length + 1} sko.</b> Merker med offisiell fotlengde teller mest.</p>` : '')
       + (a.str !== p.str ? `<p class="merker">Siden skoen din er ${a.str > p.str ? 'litt for liten' : 'litt for stor'}, har vi regnet ut fra størrelse <b>${esc(visStr(a.str))}</b>.</p>` : '')
       + (a.bredde ? '<p class="merker"><b>Bred passform</b> anbefales. Vi viser brede modeller først.</p>' : '')
       + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Asics og New Balance oppgir ikke fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
