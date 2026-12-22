@@ -53,7 +53,9 @@
 
   .resultat { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 22px 2px 10px; flex-wrap: wrap; }
   .resultat h2 { font: 800 28px/1.05 var(--tall); margin: 0; }
-  .resultat span { color: var(--soft); font-size: 14px; }
+  .sorter { display: inline-flex; align-items: center; color: var(--ink); }
+  .sorter .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sorter select { min-height: 44px; font: 600 15px Barlow, system-ui, sans-serif; color: var(--ink); background: var(--kort); border: 1.5px solid var(--linje); border-radius: 6px; padding: 0 8px; cursor: pointer; }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; padding-bottom: 32px; }
 
@@ -159,7 +161,7 @@
   <div class="inn">
     <div class="topplinje"><a class="logo" href="../">Skoop</a><span class="demo" id="demo" hidden>Eksempeldata</span></div>
     <h1 id="tittel">Laveste pris i din størrelse</h1>
-    <p id="antall">Velg størrelse, så rangerer vi etter kroner spart.</p>
+    <p id="antall">Velg størrelse, så finner vi de beste prisene.</p>
   </div>
 </header>
 
@@ -201,7 +203,7 @@
     <button type="button" class="arkvis" id="ark-vis">Vis sko</button>
   </section>
 
-  <div class="resultat"><h2 id="overskrift">Resultatliste</h2><span>Størst besparelse øverst</span></div>
+  <div class="resultat"><h2 id="overskrift">Resultatliste</h2><label class="sorter"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/></svg><span class="sr">Sorter etter</span><select id="sorter"></select></label></div>
   <p class="skjulte" id="skjulte" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 
@@ -221,6 +223,15 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
   const STORRELSER = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
   const BREDDE = [['', 'Alle'], ['normal', 'Normal'], ['bred', 'Bred']];
   const FRAKT = [[false, 'Uten frakt'], [true, 'Med frakt']];
+  const pst = (t) => (t.forpris > t.pris ? (t.forpris - t.pris) / t.forpris : 0);
+  // Sortering av resultatlisten. Ved likt avgjør laveste pris.
+  const SORTER = {
+    spart: ['Mest spart i kroner', (a, b) => b.spart - a.spart],
+    rabatt: ['Størst rabatt i prosent', (a, b) => pst(b) - pst(a)],
+    lav: ['Laveste pris', () => 0],
+    hoy: ['Høyeste pris', (a, b) => b.total - a.total],
+    navn: ['Merke og modell A til Å', (a, b) => String(a.tittel).localeCompare(String(b.tittel), 'nb')],
+  };
   const kr = (n) => n.toLocaleString('nb-NO') + ' kr';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -268,7 +279,7 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
           butikk: best.navn, lenke: best.lenke ?? t.lenke, spart: (best.forpris ?? t.forpris) - best.pris };
       })
       .filter(Boolean)
-      .sort((a, b) => b.spart - a.spart || a.total - b.total);
+      .sort((a, b) => (SORTER[valg.sorter] ?? SORTER.spart)[1](a, b) || a.total - b.total);
   }
 
   // «Din størrelse her»: fra merkets egen tabell når vi har den, ellers anbefalingen.
@@ -342,11 +353,12 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
       const b = valg.bredde; valg.bredde = ''; liste = treff(); valg.bredde = b; utvidet = liste.length > 0;
     }
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
-    $('antall').textContent = valg.str.length ? `${liste.length} ${liste.length === 1 ? 'modell' : 'modeller'} funnet` : 'Velg størrelse, så rangerer vi etter kroner spart.';
+    $('antall').textContent = valg.str.length ? `${liste.length} ${liste.length === 1 ? 'modell' : 'modeller'} funnet` : 'Velg størrelse, så finner vi de beste prisene.';
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
       valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
       valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt ? 'med frakt' : ''].filter(Boolean).join(' · ');
     $('ark-vis').textContent = `Vis ${liste.length} sko`;
+    $('sorter').innerHTML = Object.entries(SORTER).map(([k, [t]]) => `<option value="${k}"${(valg.sorter ?? 'spart') === k ? ' selected' : ''}>${esc(t)}</option>`).join('');
     $('skjulte').innerHTML = valg.skjult.length
       ? `Skjult: ${valg.skjult.map(esc).join(', ')} · <button type="button" id="visalle">Vis alle butikker</button>` : '';
     if (valg.skjult.length) $('visalle').onclick = () => { valg.skjult = []; lagre(); tegn(); };
@@ -354,6 +366,8 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
       + (liste.length ? liste.map(kort).join('')
       : '<div class="tom">Ingen løpesko i dine valg akkurat nå. Prøv en størrelse til, eller velg «Alle» under passform.</div>');
   }
+
+  $('sorter').onchange = (e) => { valg.sorter = e.target.value; lagre(); tegn(); };
 
   // Filterarket på mobil. Fokus flyttes inn når det åpnes og tilbake til knappen når det lukkes.
   function ark(apen) {
