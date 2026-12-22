@@ -358,7 +358,9 @@ import { PASSFORM, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_
       const b = valg.bredde; valg.bredde = ''; liste = treff(); valg.bredde = b; utvidet = liste.length > 0;
     }
     $('tittel').textContent = valg.str.length ? `Løpesko i ${valg.str.map(visStr).join(' og ')}` : 'Laveste pris i din størrelse';
-    $('antall').textContent = valg.str.length ? `${liste.length} ${liste.length === 1 ? 'modell' : 'modeller'} funnet` : 'Velg størrelse, så finner vi de beste prisene.';
+    $('antall').textContent = !valg.str.length ? 'Velg størrelse, så skooper vi inn de beste prisene.'
+      : liste.length ? `Vi har skoopet inn ${liste.length} løpesko i størrelse ${valg.str.map(visStr).join(' og ')}`
+      : 'Ingen løpesko i størrelsen din akkurat nå.';
     $('filter-opps').textContent = [KJONN.find(([v]) => v === valg.kjonn)?.[1],
       valg.str.length ? `str. ${valg.str.map(visStr).join(' og ')}` : 'alle størrelser',
       valg.bredde ? BREDDE.find(([v]) => v === valg.bredde)[1].toLowerCase() + ' passform' : '', valg.frakt ? 'med frakt' : ''].filter(Boolean).join(' · ');
