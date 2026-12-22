@@ -22,14 +22,17 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Barlow, system-ui, sans-serif; overflow-x: clip; }
   .inn { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 
-  .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
-  .bane > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .bane .inn { position: relative; padding-top: 6px; padding-bottom: 72px; }
-  .logo { font: 800 26px/1 var(--tall); }
-  .motto { margin: 6px 0 0; font-size: 14px; font-style: italic; opacity: .9; }
-  .status { display: inline-block; margin-top: 20px; background: #fff; color: var(--bane-mork); font-weight: 600; font-size: 14px; padding: 5px 10px; border-radius: 4px; }
-  h1 { font: 800 clamp(44px, 9vw, 76px)/.98 var(--tall); margin: 14px 0 16px; text-wrap: balance; }
-  .lead { font-size: 19px; max-width: 34em; margin: 0 0 24px; opacity: .95; }
+  .bane { background: radial-gradient(120% 90% at 100% 0%, light-dark(#E0603C, #B8452A) 0%, transparent 55%), linear-gradient(170deg, light-dark(#CF472C, #A93420), light-dark(#B4391F, #7E2616)); color: #fff; position: relative; }
+  .bane > svg { position: absolute; right: 0; top: 0; width: 260px; height: 220px; opacity: .9; pointer-events: none; }
+  .bane .inn { position: relative; padding-top: 22px; padding-bottom: 104px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #fff; font: 600 12px/1 Barlow, system-ui, sans-serif; letter-spacing: .7px; text-transform: uppercase; padding: 7px 12px; border-radius: 99px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FFD9A8; }
+  h1 { font: 800 clamp(46px, 11.5vw, 72px)/.96 var(--tall); margin: 16px 0 12px; text-wrap: balance; }
+  h1 em { font-style: normal; text-decoration: underline; text-decoration-color: #FFD9A8; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .lead { font-size: 17.5px; line-height: 1.45; max-width: 22em; margin: 0 0 14px; }
+  .bane .tillit { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; line-height: 1.35; max-width: 26em; }
+  .bane .tillit svg { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: none; stroke: #FFD9A8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .overlapp { margin-top: -84px; position: relative; }
   .knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #16181D; color: #fff;
     font: 800 20px/1 var(--tall); text-decoration: none; border-radius: 4px; }
   .knapp.lys { background: #fff; color: #16181D; margin-left: 6px; }
@@ -62,37 +65,21 @@
   footer { margin-top: 64px; border-top: 1px solid var(--linje); padding: 22px 0 44px; color: var(--soft); font-size: 14px; }
   footer a { color: var(--ink); font-weight: 600; }
 
-  /* Toppmeny */
-  .toppbar { background: var(--kort); color: var(--ink); border-bottom: 1px solid var(--linje); }
-  .toppbar .inn { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
-  .toppbar .logo { font: 800 38px/1 var(--tall); color: var(--ink); text-decoration: none; letter-spacing: .3px; }
-  .logo .o1 { color: #C9432A; } .logo .o2 { color: #1F7A6B; }
-  .toppbar .motto { margin: 2px 0 0; font-size: 13.5px; font-style: italic; color: var(--soft); opacity: 1; }
-  .meny { display: flex; gap: 8px; flex: 1 1 320px; max-width: 460px; }
-  .meny a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px;
-    border: 1.5px solid var(--linje); border-radius: 10px; background: var(--bg); color: var(--ink); text-decoration: none;
-    font: 600 14px/1 Barlow, system-ui, sans-serif; }
-  .meny a:hover, .meny a:focus-visible { border-color: var(--bane); color: var(--bane); }
-  .meny svg, .tillit svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .tillitsstripe { background: #16181D; color: #fff; }
-  .tillitsstripe .inn { padding-top: 9px; padding-bottom: 9px; }
-  .tillit { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; font-size: 14px; margin: 0; }
-  .tillit svg { width: 18px; height: 18px; margin-top: 1px; color: #3DB39C; }
   /* Toppfelt i to kolonner på store skjermer */
   .helt { display: grid; gap: 24px; align-items: start; }
-  @media (min-width: 900px) { .helt { grid-template-columns: 1.05fr .95fr; gap: 40px; } .bane .inn { padding-bottom: 56px; } }
+  @media (min-width: 900px) { .helt { grid-template-columns: 1.05fr .95fr; gap: 40px; } .overlapp .helt { grid-template-columns: 1fr; max-width: 560px; } }
   /* Passformskortet */
-  .pass { background: var(--kort); color: var(--ink); border-radius: 10px; padding: 18px; box-shadow: 0 12px 40px rgba(0,0,0,.22); margin-top: 18px; }
+  .pass { background: var(--kort); color: var(--ink); border-radius: 20px; padding: 20px 18px; border: 1px solid var(--linje); box-shadow: 0 1px 2px rgba(22,24,29,.06), 0 18px 40px -18px rgba(22,24,29,.35); }
   .pass h2 { font-size: 28px; margin: 0 0 4px; }
   .pass .hjelp { color: var(--soft); font-size: 15px; margin: 0 0 14px; }
   .pass label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
   .pass select { width: 100%; min-height: 48px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
-    background: var(--bg); border: 1px solid var(--linje); border-radius: 6px; padding: 0 10px; }
+    background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; min-height: 50px; }
   .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
   .faner { display: flex; gap: 6px; margin-bottom: 14px; }
   .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 14px; }
-  .faner button, .chips button { min-height: 44px; border: 1px solid var(--linje); background: var(--bg); color: var(--ink);
-    border-radius: 6px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
+  .faner button, .chips button { min-height: 48px; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink);
+    border-radius: 12px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
   .faner button { flex: 1; }
   .chips.tre { grid-template-columns: repeat(3, 1fr); }
   .chips.tre button { padding-left: 4px; padding-right: 4px; font-size: 15px; }
@@ -102,50 +89,51 @@
   .radliste li.lege { border-left-color: var(--soft); font-size: 13.5px; color: var(--soft); }
   .radliste li { padding: 8px 10px; border-left: 3px solid #1F7A6B; background: var(--bg); border-radius: 0 6px 6px 0; margin-top: 6px; }
   /* Valgt knapp: blågrønn med hake, synlig i både lys og mørk modus. */
-  .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: #1F7A6B; color: #fff; border-color: #1F7A6B; }
+  .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); border: 2px solid light-dark(#1F7A6B, #4CC3AC); }
   .faner button[aria-pressed="true"]::before, .chips button[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
-  .pass .knapp { background: var(--bane); }
+  .pass .knapp { background: var(--bane); min-height: 54px; border-radius: 14px; font-size: 21px; box-shadow: 0 10px 20px -8px rgba(201,67,42,.7); }
   .svar { border-top: 1px solid var(--linje); padding-top: 12px; min-height: 24px; }
   .svar .str { font: 800 34px/1 var(--tall); }
   .svar .merker { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
   .pass .knapp { width: 100%; justify-content: center; margin-top: 14px; }
-  .pass .knapp[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  .pass .knapp[aria-disabled="true"] { background: light-dark(#ECE8DF, #2A2D31); color: #8A8D93; box-shadow: none; pointer-events: none; }
+  .mer { margin-top: 14px; border-top: 1px solid var(--linje); padding-top: 6px; }
+  .mer summary { cursor: pointer; font-weight: 600; font-size: 15px; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+  .mer summary::-webkit-details-marker { display: none; }
+  .mer summary::before { content: "+"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); font-weight: 800; }
+  .mer[open] summary::before { content: "–"; }
+  .mer summary span { font-weight: 500; color: var(--soft); }
   .pass .liten { color: var(--soft); font-size: 13px; margin: 8px 0 0; text-align: center; }
   .sitat { background: var(--kort); border-radius: 6px; padding: 20px 22px; border-left: 5px solid var(--bane); margin: 0; }
   .sitat p { margin: 0 0 10px; font-size: 18px; }
   .sitat footer, .sitat cite { margin: 0; padding: 0; border: 0; color: var(--soft); font-size: 14px; font-style: normal; }
 </style>
 <script src="/popup.js"></script>
+<link rel="stylesheet" href="/topp.css">
 </head>
 <body>
-<div class="toppbar"><div class="inn">
-  <div class="tb-merke"><a class="logo" href="./" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a><p class="motto">Vi skooper inn de beste prisene på drømmeskoene dine.</p></div>
+<div class="toppbar kompakt"><div class="inn">
+  <a class="logo" href="/" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a>
   <nav class="meny" aria-label="Hovedmeny">
-    <a href="sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Søk</a>
-    <a href="sko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></svg>Alle sko</a>
-    <a href="guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19.500"/></svg>Guider</a>
-    <a href="om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></svg>Om</a>
+    <a href="/sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Søk</a>
+    <a href="/sko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>Alle sko</a>
+    <a href="/guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19.5"/></svg>Guider</a>
+    <a href="/om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Om</a>
   </nav>
 </div></div>
-<div class="tillitsstripe"><div class="inn"><p class="tillit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span><b>Laveste pris er laveste pris.</b> Ingen butikk kan betale seg til høyere plassering.</span></p></div></div>
 <header class="bane">
-  <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-    <g fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="1.4">
-      <path d="M-10 120 C 160 120, 280 150, 420 250"/><path d="M-10 150 C 160 150, 270 180, 420 285"/>
-      <path d="M-10 180 C 160 180, 260 210, 420 320"/><path d="M-10 210 C 160 210, 250 240, 420 355"/>
-      <path d="M-10 240 C 160 240, 240 270, 420 390"/>
-    </g>
-  </svg>
+  <svg viewBox="0 0 260 220" aria-hidden="true"><g fill="none" stroke="#fff"><circle cx="260" cy="0" r="70" stroke-width="22" stroke-opacity=".07"/><circle cx="260" cy="0" r="118" stroke-width="22" stroke-opacity=".06"/><circle cx="260" cy="0" r="166" stroke-width="22" stroke-opacity=".05"/><circle cx="260" cy="0" r="94" stroke-width="1.5" stroke-opacity=".3" stroke-dasharray="2 9"/><circle cx="260" cy="0" r="142" stroke-width="1.5" stroke-opacity=".25" stroke-dasharray="2 9"/></g></svg>
   <div class="inn">
-    <div class="helt">
-      <div>
-        <span class="status">Beta · nye butikker kobles på fortløpende</span>
-        <h1>Løpesko som passer foten din.</h1>
-        <p class="lead">Størrelsen på lappen sier lite. Merkene er store eller små i størrelsen, og noen er smale foran. Fortell oss hvilken løpesko du har og hvordan den passer, så regner Skoop ut riktig størrelse og bredde i andre merker og skooper inn laveste pris i norske nettbutikker.</p>
-      </div>
+    <span class="status">Ny tjeneste · butikker kobles på</span>
+    <h1>Løpesko som passer <em>foten din.</em></h1>
+    <p class="lead">Si hvilken sko du har. Vi finner størrelsen din i andre merker, og laveste pris i norske nettbutikker.</p>
+    <p class="tillit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Laveste pris er laveste pris.</b> Ingen butikk kan betale seg til høyere plassering.</span></p>
+  </div>
+</header>
+<div class="inn overlapp"><div class="helt">
       <form class="pass" id="pass" onsubmit="return false">
         <h2>Hvilken løpesko bruker du nå?</h2>
-        <p class="hjelp">Tre valg. Ingen konto, svaret lagres bare på telefonen din.</p>
+        <p class="hjelp">Ingen konto. Svaret lagres bare på telefonen din.</p>
         <div class="faner" id="p-kjonn" role="group" aria-label="Sko for"></div>
         <div class="felt2">
           <label>Merke<select id="p-merke"></select></label>
@@ -153,16 +141,16 @@
         </div>
         <label id="p-pass-lbl">Hvordan passer den?</label>
         <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
-        <label id="p-plag-lbl" class="plaglbl">Er det noe som plager? <span>Valgfritt, velg flere</span></label>
-        <div class="chips" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div>
-        <p class="plagetips" id="p-tips"></p>
         <div class="svar" id="p-svar" aria-live="polite"></div>
         <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
+        <details class="mer"><summary>Noe som plager? <span>Få et tips til</span></summary>
+        <span id="p-plag-lbl" hidden>Noe som plager</span>
+        <div class="chips" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div>
+        <p class="plagetips" id="p-tips"></p>
+        </details>
         <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
       </form>
-    </div>
-  </div>
-</header>
+</div></div>
 
 <main class="inn">
   <section>
