@@ -41,7 +41,7 @@ dialog.skoop-pop iframe{width:100%;height:calc(100% - 65px);border:0;display:blo
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (a.closest('header, .kort, [data-ikke-pop]') || a.target) return;
+    if (a.closest('header.topp, .toppbar, nav, .kort, [data-ikke-pop]') || a.target) return;
     const url = new URL(a.href, location.href);
     if (!erHjelpeside(url) || !HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
     e.preventDefault();

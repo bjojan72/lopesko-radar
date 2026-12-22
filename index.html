@@ -258,7 +258,7 @@ function tegn() {
     const andre = treff.map(([m, r]) => `${esc(NAVN[m] || m)} ${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}`);
     const anslag = treff.some(([, r]) => r.anslag);
     $('p-svar').innerHTML = `<div>Din størrelse: <span class="str">${esc(visStr(a.str))}</span>${a.bredde ? ' <b>· bred passform</b>' : ''}</div>`
-      + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad)}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '')
+      + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '')
       + (andre.length ? `<p class="merker">I andre merker: ${andre.join(' · ')}</p>` : '')
       + (anslag ? '<p class="merker" style="font-size:13px">«ca.» er et anslag. Asics og New Balance oppgir ikke fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.</p>' : '')
       + '<p class="merker" style="font-size:13px">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>';

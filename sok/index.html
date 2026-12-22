@@ -451,7 +451,7 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     knapper($('ms-plager'), 'fane', PLAGER.map(([v, t]) => [v, t]), (v) => ms.plager.includes(v), (v) => { ms.plager = ms.plager.includes(v) ? ms.plager.filter((x) => x !== v) : [...ms.plager, v]; bruk(); });
     $('ms-tips').textContent = PLAGETIPS;
     const a = valg.minSko && anbefaling(valg.minSko);
-    $('ms-rad').innerHTML = (a?.rad ?? []).map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad)}</li>`).join('')
+    $('ms-rad').innerHTML = (a?.rad ?? []).map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="../guide/haellas/">$&</a>')}</li>`).join('')
       + (a?.rad?.length ? `<li class="lege">${esc(LEGERAD)}</li>` : '');
     $('ms-svar').textContent = a
       ? `Vi viser deg størrelse ${visStr(a.str)}${a.bredde ? ' i bred passform' : ''}. Valget lagres bare i denne nettleseren. Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.`
