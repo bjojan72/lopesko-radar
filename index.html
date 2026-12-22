@@ -24,10 +24,10 @@
 
   .bane { background: var(--bane); color: #fff; position: relative; overflow: hidden; }
   .bane > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .bane .inn { position: relative; padding-top: 18px; padding-bottom: 72px; }
+  .bane .inn { position: relative; padding-top: 6px; padding-bottom: 72px; }
   .logo { font: 800 26px/1 var(--tall); }
   .motto { margin: 6px 0 0; font-size: 14px; font-style: italic; opacity: .9; }
-  .status { display: inline-block; margin-top: 32px; background: #fff; color: var(--bane-mork); font-weight: 600; font-size: 14px; padding: 5px 10px; border-radius: 4px; }
+  .status { display: inline-block; margin-top: 20px; background: #fff; color: var(--bane-mork); font-weight: 600; font-size: 14px; padding: 5px 10px; border-radius: 4px; }
   h1 { font: 800 clamp(44px, 9vw, 76px)/.98 var(--tall); margin: 14px 0 16px; text-wrap: balance; }
   .lead { font-size: 19px; max-width: 34em; margin: 0 0 24px; opacity: .95; }
   .knapp { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; background: #16181D; color: #fff;
@@ -63,11 +63,21 @@
   footer a { color: var(--ink); font-weight: 600; }
 
   /* Toppmeny */
-  .topp { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .tillit { display: flex; align-items: flex-start; line-height: 1.35; font-size: 14px; margin: 6px 0 0; opacity: .95; }
-  .meny { display: flex; gap: 14px; font-weight: 600; font-size: 15px; }
-  .meny a { color: #fff; text-decoration: none; opacity: .92; }
-  .meny a:hover { text-decoration: underline; }
+  .toppbar { background: var(--kort); color: var(--ink); border-bottom: 1px solid var(--linje); }
+  .toppbar .inn { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+  .toppbar .logo { font: 800 38px/1 var(--tall); color: var(--ink); text-decoration: none; letter-spacing: .3px; }
+  .logo .o1 { color: #C9432A; } .logo .o2 { color: #1F7A6B; }
+  .toppbar .motto { margin: 2px 0 0; font-size: 13.5px; font-style: italic; color: var(--soft); opacity: 1; }
+  .meny { display: flex; gap: 8px; flex: 1 1 320px; max-width: 460px; }
+  .meny a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px;
+    border: 1.5px solid var(--linje); border-radius: 10px; background: var(--bg); color: var(--ink); text-decoration: none;
+    font: 600 14px/1 Barlow, system-ui, sans-serif; }
+  .meny a:hover, .meny a:focus-visible { border-color: var(--bane); color: var(--bane); }
+  .meny svg, .tillit svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tillitsstripe { background: #16181D; color: #fff; }
+  .tillitsstripe .inn { padding-top: 9px; padding-bottom: 9px; }
+  .tillit { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; font-size: 14px; margin: 0; }
+  .tillit svg { width: 18px; height: 18px; margin-top: 1px; color: #3DB39C; }
   /* Toppfelt i to kolonner på store skjermer */
   .helt { display: grid; gap: 24px; align-items: start; }
   @media (min-width: 900px) { .helt { grid-template-columns: 1.05fr .95fr; gap: 40px; } .bane .inn { padding-bottom: 56px; } }
@@ -98,6 +108,16 @@
 <script src="/popup.js"></script>
 </head>
 <body>
+<div class="toppbar"><div class="inn">
+  <div class="tb-merke"><a class="logo" href="./" aria-label="Skoop, forsiden">Sk<span class="o1">o</span><span class="o2">o</span>p</a><p class="motto">Vi skooper inn de beste prisene på drømmeskoene dine.</p></div>
+  <nav class="meny" aria-label="Hovedmeny">
+    <a href="sok/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Søk</a>
+    <a href="sko/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></svg>Alle sko</a>
+    <a href="guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19.500"/></svg>Guider</a>
+    <a href="om/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></svg>Om</a>
+  </nav>
+</div></div>
+<div class="tillitsstripe"><div class="inn"><p class="tillit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span><b>Laveste pris er laveste pris.</b> Ingen butikk kan betale seg til høyere plassering.</span></p></div></div>
 <header class="bane">
   <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
     <g fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="1.4">
@@ -107,10 +127,6 @@
     </g>
   </svg>
   <div class="inn">
-    <div class="topp">
-      <div><div class="logo">Skoop</div><p class="motto">Vi skooper inn de beste prisene på drømmeskoene dine.</p><p class="tillit"><svg viewBox="0 0 24 24" aria-hidden="true" style="position:static;width:17px;height:17px;flex:none;margin-right:5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.500-4.500-1.500-7.500-5-7.500-9.500V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>Laveste pris er laveste pris. Ingen butikk kan betale seg til høyere plassering.</p></div>
-      <nav class="meny" aria-label="Hovedmeny"><a href="sok/">Søk</a><a href="sko/">Alle sko</a><a href="guide/">Guider</a><a href="om/">Om</a></nav>
-    </div>
     <div class="helt">
       <div>
         <span class="status">Beta · nye butikker kobles på fortløpende</span>
