@@ -94,7 +94,10 @@
   .faner button, .chips button { min-height: 44px; border: 1px solid var(--linje); background: var(--bg); color: var(--ink);
     border-radius: 6px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
   .faner button { flex: 1; }
-  .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: #16181D; color: #fff; border-color: #16181D; }
+  /* Valgt knapp: blågrønn med hake, synlig i både lys og mørk modus. */
+  .faner button[aria-pressed="true"], .chips button[aria-pressed="true"] { background: #1F7A6B; color: #fff; border-color: #1F7A6B; }
+  .faner button[aria-pressed="true"]::before, .chips button[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
+  .pass .knapp { background: var(--bane); }
   .svar { border-top: 1px solid var(--linje); padding-top: 12px; min-height: 24px; }
   .svar .str { font: 800 34px/1 var(--tall); }
   .svar .merker { color: var(--soft); font-size: 15px; margin: 6px 0 0; }

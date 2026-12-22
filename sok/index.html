@@ -32,7 +32,7 @@
   .bane .tillit { display: flex; align-items: flex-start; line-height: 1.35; font-size: 14px; margin-top: 8px; opacity: .95; }
   .bane .tillit .ikon { width: 17px; height: 17px; flex: none; margin: 1px 5px 0 0; }
   .lapp small { display: block; font: 600 11px/1 Barlow, system-ui, sans-serif; color: var(--soft); margin-top: 2px; }
-  .lapp[aria-pressed="true"] small { color: var(--valgt-tekst); opacity: .8; }
+  .lapp[aria-pressed="true"] small { color: #fff; opacity: .85; }
   .lapp.ingen { opacity: .45; }
   .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
   .brikker:empty { display: none; }
@@ -48,18 +48,19 @@
   .lbl:first-child { margin-top: 0; }
   .rad { display: flex; flex-wrap: wrap; gap: 8px; }
 
-  /* Valg som tekstknapper med understrek, ikke piller */
-  .fane { font: 600 16px/1 Barlow, sans-serif; background: none; border: 0; border-bottom: 3px solid transparent;
-    color: var(--soft); padding: 8px 2px 9px; margin-right: 12px; cursor: pointer; min-height: 40px; }
-  .fane[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--bane); }
+  /* Valg som ordentlige knapper. Valgt knapp er blågrønn med hake, synlig i både lys og mørk modus. */
+  .fane { font: 600 16px/1.15 Barlow, sans-serif; background: var(--bg); border: 1.5px solid var(--linje); border-radius: 8px;
+    color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 44px; }
+  .fane[aria-pressed="true"] { background: #1F7A6B; border-color: #1F7A6B; color: #fff; }
+  .fane[aria-pressed="true"]::before { content: "✓"; font-weight: 800; margin-right: 6px; }
 
   /* Størrelser som startnummer, med sikkerhetsnåler i hjørnene */
   .lapp { position: relative; font: 800 22px/1 var(--tall); width: 52px; height: 52px; padding-top: 6px; border-radius: 3px;
     border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink); cursor: pointer; }
   .lapp::before, .lapp::after { content: ""; position: absolute; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: var(--linje); }
   .lapp::before { left: 5px; } .lapp::after { right: 5px; }
-  .lapp[aria-pressed="true"] { background: var(--valgt); color: var(--valgt-tekst); border-color: var(--valgt); }
-  .lapp[aria-pressed="true"]::before, .lapp[aria-pressed="true"]::after { background: var(--bane); }
+  .lapp[aria-pressed="true"] { background: #1F7A6B; color: #fff; border-color: #1F7A6B; }
+  .lapp[aria-pressed="true"]::before, .lapp[aria-pressed="true"]::after { background: #fff; }
   button:focus-visible { outline: 3px solid var(--bane); outline-offset: 2px; }
 
   .resultat { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 22px 2px 10px; flex-wrap: wrap; }
