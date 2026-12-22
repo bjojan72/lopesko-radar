@@ -22,17 +22,20 @@ export const LENGDE = PASSFORM.slice(0, 3);
 // Steg 2, valgfritt: det som plager selv om lengden stemmer. Flere kan velges.
 // Ingen av dem endrer størrelsen. To modeller i samme merke og størrelse kan passe helt ulikt.
 export const PLAGER = [
-  ['ta', 'Tærne støter foran', 'Blå negler eller negler som faller av er vanlige tegn. Prøv først en modell med romsligere tåboks. Skjer det i flere av skoene dine, gå opp en halv størrelse.'],
-  ['foran', 'Trangt foran', 'Velg bred passform i stedet for å gå opp en størrelse. Da blir ikke skoen for lang.'],
-  ['vrist', 'Trangt over vristen', 'Velg bred passform. Det hjelper også å hoppe over ett hullpar når du knyter.'],
-  ['hael', 'Hælen glipper', 'Størrelsen er trolig riktig. Hællåsknyting i de øverste hullene holder foten på plass.'],
+  ['ta', 'Tærne støter foran', 'Blå negler eller negler som faller av er vanlige tegn, ofte kalt løpetå. Det kan komme av både for kort og for løs sko. Sjekk at du har omtrent en tommelbredde foran den lengste tåen, og hold foten på plass med hællåsknyting. Hjelper ikke det, prøv en modell med romsligere tåboks eller en halv størrelse opp.'],
+  ['foran', 'Trangt foran', 'Tær som sovner, svie under forfoten, liktorn og gnagsår mellom tærne er vanlige tegn. Velg bred passform i stedet for å gå opp en størrelse. Da blir ikke skoen for lang.'],
+  ['vrist', 'Trangt over vristen', 'Trykk eller nummenhet på oversiden av foten er vanlige tegn. Velg bred passform, og prøv å hoppe over ett hullpar når du knyter.'],
+  ['hael', 'Hælen glipper', 'Gnagsår bak på hælen er et vanlig tegn. Størrelsen er trolig riktig. Hællåsknyting i de øverste hullene holder foten på plass.'],
   ['ankel', 'Gnager ved ankelen', 'Det skyldes kragen på modellen, ikke størrelsen. Se etter modeller med lavere eller mykere krage.'],
-  ['romslig', 'For romslig', 'Se etter modeller med smalere lest, i samme størrelse.'],
+  ['romslig', 'For romslig', 'Glir foten frem i skoen, kan det også gi blå negler. Se etter modeller med smalere lest i samme størrelse, og bruk hællåsknyting.'],
 ];
+
+// Vises sammen med rådene. Vi gir skoråd, ikke helseråd.
+export const LEGERAD = 'Mørk flekk under neglen uten at du har slått tåen, sterk smerte eller nummenhet som ikke gir seg? Snakk med lege.';
 
 /** Plagene som er valgt for skoen, også når et gammelt lagret valg bare sier «vrist». */
 // Hjelp til å kjenne seg igjen før man velger.
-export const PLAGETIPS = 'Blå negler, eller mister du negler? Velg «Tærne støter foran».';
+export const PLAGETIPS = 'Blå negler eller løpetå? Velg «Tærne støter foran». Tær som sovner? Velg «Trangt foran».';
 
 export function plagerFor(minSko) {
   const valgt = new Set(Array.isArray(minSko?.plager) ? minSko.plager : []);
