@@ -127,3 +127,9 @@ Senere:
 
 Notater: RunRepeat selger labdata for tåboks («Data licensing»), mulig partner senere. Brooks skriver selv at skoene
 «fit slightly shorter».
+
+## Gjenstår etter 22. desember 2026
+
+- Hællåsguiden: skoen i tegningene ligner fortsatt en skatesko. Tegnes om til tydelig løpesko når det er tid.
+- Søket, guidene og de andre sidene skal få samme hvite topplinje med logo og menyknapper som forsiden.
+- Plagene i steg 2: tåboks og hæl gir foreløpig bare råd i tekst. Filtrering krever data per modell.
