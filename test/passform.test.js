@@ -191,3 +191,13 @@ test('Mizuno, Puma og Salomon fra merkenes egne tabeller', () => {
   assert.equal(storrelseIMerke({ merke: 'adidas', str: 44, passform: 'passe' }, 'Salomon').anslag, false);
   assert.equal(fotlengde('Puma', 44, 'dame'), null);
 });
+
+test('Størrelsesguidene bygges for alle merker med tabell', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { MERKER_MED_TABELL } = await import('../src/passform.js');
+  for (const m of MERKER_MED_TABELL) {
+    const html = await readFile(new URL(`../guide/storrelse/${m.replace(/ /g, '-')}/index.html`, import.meta.url), 'utf8');
+    assert.match(html, /størrelsesguide/);
+    assert.match(html, /rel="canonical"/);
+  }
+});

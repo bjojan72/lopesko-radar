@@ -14,6 +14,7 @@
     "eksport": "node --no-warnings src/eksport.js",
     "demo": "node --no-warnings src/eksport.js --demo",
     "sider": "node --no-warnings src/modellsider.js",
-    "sikring": "bash scripts/sikring.sh"
+    "sikring": "bash scripts/sikring.sh",
+    "merkeguider": "node --no-warnings src/merkeguider.js"
   }
 }
