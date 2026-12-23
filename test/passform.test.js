@@ -35,7 +35,7 @@ test('fotlengde fra offisielle tabeller', () => {
   assert.equal(fotlengde('Hoka', 44), 272);
   assert.equal(fotlengde('Hoka', 42 + 2 / 3), 264);
   assert.equal(fotlengde('Nike', 42.5), 261.9);
-  assert.equal(fotlengde('Brooks', 44), null);
+  assert.equal(fotlengde('Mizuno', 44), null);
 });
 
 test('Hoka 44 blir Nike 44, og Nike 44 blir Hoka 44', () => {
@@ -58,7 +58,7 @@ test('Hoka-modeller som er korte gir en halv størrelse opp', () => {
 });
 
 test('ukjent merke gir ikke noe svar', () => {
-  assert.equal(storrelseIMerke({ merke: 'Brooks', str: 44, passform: 'passe' }, 'Hoka'), null);
+  assert.equal(storrelseIMerke({ merke: 'Mizuno', str: 44, passform: 'passe' }, 'Hoka'), null);
 });
 
 test('tredjedeler vises som brøk', () => {
@@ -166,4 +166,15 @@ test('Forsiden beholder bekreftelsen for Google Search Console', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   // Fjernes denne linjen, mister Skoop eierskapet i Search Console.
   assert.match(html, /<meta name="google-site-verification" content="[\w-]{20,}">/);
+});
+
+test('Brooks og Altra: anslag fra merkenes egne US-størrelser, herre og dame', () => {
+  for (const merke of ['Brooks', 'Altra']) {
+    const r = storrelseIMerke({ merke, str: 44, passform: 'passe' }, 'adidas', { kjonn: 'herre' });
+    assert.equal(r.eu, 44);
+    assert.equal(r.anslag, true);
+    // EU-nummeret er et lengdemål: herre 40 og dame 40 er laget for samme fot, selv om US-tallene er ulike.
+    assert.equal(fotlengde(merke, 40, 'dame'), fotlengde(merke, 40, 'herre'));
+  }
+  assert.equal(storrelseIMerke({ merke: 'adidas', str: 40, passform: 'passe' }, 'Brooks', { kjonn: 'herre' }).eu, 40);
 });

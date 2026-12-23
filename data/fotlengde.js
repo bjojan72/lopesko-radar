@@ -30,6 +30,22 @@ export const FOTLENGDE = {
       48.5: [113, 117, 120], 49: [114, 118, 121], 50: [116, 120, 123], 51: [118, 122, 125],
     },
   },
+  altra: {
+    // Altra oppgir CM, som er den japanske størrelsen (US 9 = 27 cm), ikke foten skoen er laget for.
+    // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1,5 over herre-US.
+    kilde: 'Altra sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    mm: fraUs(STORRELSESTABELLER.altra.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.altra.tilEuDame, 1.5),
+  },
+  brooks: {
+    // Brooks oppgir ikke fotlengde i sin sammenligningstabell. ANSLAG fra merkets egen US-størrelse (se fraUs).
+    // Dame-US ligger 1,5 over herre-US hos Brooks (herre 7 og dame 8,5 er begge EU 40).
+    kilde: 'Brooks sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    mm: fraUs(STORRELSESTABELLER.brooks.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.brooks.tilEuDame, 1.5),
+  },
   asics: {
     // Asics oppgir bare kolonnen CM, som er den japanske størrelsen (US 9 = 27 cm). Asics Australia ber kunden
     // legge 1–1,5 cm til fotmålet før tabellen leses, så CM er ikke fotlengden. Fotlengden er derfor et ANSLAG

@@ -143,7 +143,7 @@ export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
 export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
 
 /** Visningsnavn for merkene i omregneren. */
-export const MERKENAVN = { adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', 'new balance': 'New Balance', nike: 'Nike' };
+export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', 'new balance': 'New Balance', nike: 'Nike' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {
@@ -170,3 +170,10 @@ export function breddeForFot(merke, eu, breddeMm, kjonn) {
   rad.forEach((mm, i) => { if (Math.abs(mm - breddeMm) <= Math.abs(rad[valgt] - breddeMm)) valgt = i; });
   return { bredde: BREDDENAVN[valgt], mm: rad[valgt] };
 }
+
+/** Merkene vi har tabell for, som tekst: «adidas, Altra og Nike». */
+export function merkeliste(bare = () => true) {
+  const n = MERKER_MED_TABELL.filter(bare).map((m) => MERKENAVN[m] ?? m);
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} og ${n.at(-1)}` : (n[0] ?? '');
+}
+export const MERKER_MED_ANSLAG = MERKER_MED_TABELL.filter((m) => FOTLENGDE[m].anslag);

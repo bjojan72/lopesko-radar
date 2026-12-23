@@ -26,6 +26,18 @@ export const STORRELSESTABELLER = {
       10: 42, 10.5: 42.5, 11: 43, 11.5: 44, 12: 44.5, 12.5: 45, 13: 45.5,
     },
   },
+  altra: {
+    system: 'US',
+    // Kilde: altrarunning.com «Size Chart», Men's Shoes Size Chart og Women's Shoes Size Chart, sjekket 23.12.2026.
+    tilEu: {
+      4: 37, 4.5: 37.5, 5: 38, 5.5: 38.5, 6: 39, 6.5: 39.5, 7: 40, 7.5: 40.5, 8: 41, 8.5: 42, 9: 42.5, 9.5: 43,
+      10: 44, 10.5: 44.5, 11: 45, 11.5: 46, 12: 46.5, 12.5: 47, 13: 48, 14: 49, 15: 50, 16: 51.5,
+    },
+    tilEuDame: {
+      4: 34.5, 4.5: 35, 5: 35.5, 5.5: 36, 6: 37, 6.5: 37.5, 7: 38, 7.5: 38.5, 8: 39, 8.5: 40, 9: 40.5, 9.5: 41,
+      10: 42, 10.5: 42.5, 11: 43, 11.5: 44, 12: 44.5, 13: 46,
+    },
+  },
   'new balance': {
     system: 'US',
     // Kilde: newbalance.com «Size & Width Guide», Men's/Unisex og Women's, sjekket 21.12.2026.

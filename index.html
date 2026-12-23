@@ -329,7 +329,7 @@ function tegn() {
       + (sko().flere.length ? `<p class="merker"><b>Regnet fra ${sko().flere.length + 1} sko.</b> Merker med offisiell fotlengde teller mest.</p>` : '')
       + (a.str !== p.str ? `<p class="merker">Siden skoen din er ${a.str > p.str ? 'litt for liten' : 'litt for stor'}, har vi regnet ut fra størrelse <b>${esc(visStr(a.str))}</b>.</p>` : '')
       + (a.bredde ? '<p class="merker"><b>Bred passform</b> anbefales. Vi viser brede modeller først.</p>' : '')
-      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Asics og New Balance oppgir ikke fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
+      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Disse merkene oppgir ikke fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
       + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
