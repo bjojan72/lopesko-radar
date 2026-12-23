@@ -5,3 +5,4 @@ Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git r
 - 2026-12-21 forside-v2: `d795c50`
 - 2026-12-21 passformsprofil: `374ba46`
 - 2026-12-23 forside med felt, sok med nullstilling: `bd5aa9b`
+- 2026-12-23 sok-for-puss: `9845b48`
