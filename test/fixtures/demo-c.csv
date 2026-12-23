@@ -16,3 +16,100 @@ C7_39,Saucony Triumph 23 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,15
 C7_40,Saucony Triumph 23 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1590,0,NOK,yes,https://eksempel.no/c/triumph-w,,,Saucony,2200,0196565000910,female,C7,40,White
 C8_39,ASICS Gel-Kayano 32 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1699,0,NOK,yes,https://eksempel.no/c/kayano-w,,,ASICS,2299,0196565000911,female,C8,39,Blue
 C8_40,ASICS Gel-Kayano 32 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1699,0,NOK,yes,https://eksempel.no/c/kayano-w,,,ASICS,2299,0196565000912,female,C8,40,Blue
+C20_40,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1379,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000000,male,C20,40,Black
+C20_40.5,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000001,male,C20,40.5,Black
+C20_42,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000002,male,C20,42,Black
+C20_42.5,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000003,male,C20,42.5,Black
+C20_43,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000004,male,C20,43,Black
+C20_44,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000005,male,C20,44,Black
+C20_46,Brooks Adrenaline GTS 24 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1379,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-herre,,,Brooks,1899,0209900000006,male,C20,46,Black
+C21_36,Brooks Adrenaline GTS 24 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-dame,,,Brooks,1899,0209900100000,female,C21,36,Black
+C21_37.5,Brooks Adrenaline GTS 24 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-dame,,,Brooks,1899,0209900100001,female,C21,37.5,Black
+C21_38.5,Brooks Adrenaline GTS 24 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-dame,,,Brooks,1899,0209900100002,female,C21,38.5,Black
+C21_41,Brooks Adrenaline GTS 24 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/brooks-adrenaline-gts-24-dame,,,Brooks,1899,0209900100003,female,C21,41,Black
+C23_40-23,Hoka Arahi 8 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-herre,,,Hoka,1999,0209900300000,male,C23,40 2/3,Black
+C23_41-13,Hoka Arahi 8 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1299,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-herre,,,Hoka,1999,0209900300001,male,C23,41 1/3,Black
+C23_42-23,Hoka Arahi 8 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1299,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-herre,,,Hoka,1999,0209900300002,male,C23,42 2/3,Black
+C23_43-13,Hoka Arahi 8 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1299,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-herre,,,Hoka,1999,0209900300003,male,C23,43 1/3,Black
+C23_44-23,Hoka Arahi 8 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-herre,,,Hoka,1999,0209900300004,male,C23,44 2/3,Black
+C24_36,Hoka Arahi 8 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-dame,,,Hoka,1999,0209900400000,female,C24,36,Black
+C24_39-13,Hoka Arahi 8 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-dame,,,Hoka,1999,0209900400001,female,C24,39 1/3,Black
+C24_40,Hoka Arahi 8 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-dame,,,Hoka,1999,0209900400002,female,C24,40,Black
+C24_40-23,Hoka Arahi 8 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-dame,,,Hoka,1999,0209900400003,female,C24,40 2/3,Black
+C24_41-13,Hoka Arahi 8 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/hoka-arahi-8-dame,,,Hoka,1999,0209900400004,female,C24,41 1/3,Black
+C26_37-13,Hoka Bondi 9 Dame,Maksimal demping,- no-no - dame - sko - løpesko,1719,0,NOK,yes,https://eksempel.no/c/hoka-bondi-9-dame,,,Hoka,2299,0209900600000,female,C26,37 1/3,Black
+C26_38,Hoka Bondi 9 Dame,Maksimal demping,- no-no - dame - sko - løpesko,1719,0,NOK,yes,https://eksempel.no/c/hoka-bondi-9-dame,,,Hoka,2299,0209900600001,female,C26,38,Black
+C26_38-23,Hoka Bondi 9 Dame,Maksimal demping,- no-no - dame - sko - løpesko,1769,0,NOK,yes,https://eksempel.no/c/hoka-bondi-9-dame,,,Hoka,2299,0209900600002,female,C26,38 2/3,Black
+C26_40-23,Hoka Bondi 9 Dame,Maksimal demping,- no-no - dame - sko - løpesko,1719,0,NOK,yes,https://eksempel.no/c/hoka-bondi-9-dame,,,Hoka,2299,0209900600003,female,C26,40 2/3,Black
+C27_41-13,Hoka Mach 6 Herre,Lett og rask løpesko,- no-no - herre - sko - løpesko,1499,0,NOK,yes,https://eksempel.no/c/hoka-mach-6-herre,,,Hoka,1999,0209900700000,male,C27,41 1/3,Black
+C27_42-23,Hoka Mach 6 Herre,Lett og rask løpesko,- no-no - herre - sko - løpesko,1549,0,NOK,yes,https://eksempel.no/c/hoka-mach-6-herre,,,Hoka,1999,0209900700001,male,C27,42 2/3,Black
+C27_43-13,Hoka Mach 6 Herre,Lett og rask løpesko,- no-no - herre - sko - løpesko,1549,0,NOK,yes,https://eksempel.no/c/hoka-mach-6-herre,,,Hoka,1999,0209900700002,male,C27,43 1/3,Black
+C27_44,Hoka Mach 6 Herre,Lett og rask løpesko,- no-no - herre - sko - løpesko,1549,0,NOK,yes,https://eksempel.no/c/hoka-mach-6-herre,,,Hoka,1999,0209900700003,male,C27,44,Black
+C27_45-13,Hoka Mach 6 Herre,Lett og rask løpesko,- no-no - herre - sko - løpesko,1549,0,NOK,yes,https://eksempel.no/c/hoka-mach-6-herre,,,Hoka,1999,0209900700004,male,C27,45 1/3,Black
+C27_46,Hoka Mach 6 Herre,Lett og rask løpesko,- no-no - herre - sko - løpesko,1549,0,NOK,yes,https://eksempel.no/c/hoka-mach-6-herre,,,Hoka,1999,0209900700005,male,C27,46,Black
+C30_36,Nike Pegasus 41 Dame,Allsidig løpesko,- no-no - dame - sko - løpesko,1169,0,NOK,yes,https://eksempel.no/c/nike-pegasus-41-dame,,,Nike,1799,0209901000000,female,C30,36,Black
+C30_38.5,Nike Pegasus 41 Dame,Allsidig løpesko,- no-no - dame - sko - løpesko,1169,0,NOK,yes,https://eksempel.no/c/nike-pegasus-41-dame,,,Nike,1799,0209901000001,female,C30,38.5,Black
+C30_39,Nike Pegasus 41 Dame,Allsidig løpesko,- no-no - dame - sko - løpesko,1169,0,NOK,yes,https://eksempel.no/c/nike-pegasus-41-dame,,,Nike,1799,0209901000002,female,C30,39,Black
+C30_41,Nike Pegasus 41 Dame,Allsidig løpesko,- no-no - dame - sko - løpesko,1169,0,NOK,yes,https://eksempel.no/c/nike-pegasus-41-dame,,,Nike,1799,0209901000003,female,C30,41,Black
+C31_40.5,Nike Vomero 18 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1399,0,NOK,yes,https://eksempel.no/c/nike-vomero-18-herre,,,Nike,1999,0209901100000,male,C31,40.5,Black
+C31_42,Nike Vomero 18 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1449,0,NOK,yes,https://eksempel.no/c/nike-vomero-18-herre,,,Nike,1999,0209901100001,male,C31,42,Black
+C31_44,Nike Vomero 18 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1399,0,NOK,yes,https://eksempel.no/c/nike-vomero-18-herre,,,Nike,1999,0209901100002,male,C31,44,Black
+C31_44.5,Nike Vomero 18 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1399,0,NOK,yes,https://eksempel.no/c/nike-vomero-18-herre,,,Nike,1999,0209901100003,male,C31,44.5,Black
+C31_45,Nike Vomero 18 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1399,0,NOK,yes,https://eksempel.no/c/nike-vomero-18-herre,,,Nike,1999,0209901100004,male,C31,45,Black
+C31_46,Nike Vomero 18 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1399,0,NOK,yes,https://eksempel.no/c/nike-vomero-18-herre,,,Nike,1999,0209901100005,male,C31,46,Black
+C32_40,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1849,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200000,male,C32,40,Black
+C32_42,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1799,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200001,male,C32,42,Black
+C32_42.5,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1799,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200002,male,C32,42.5,Black
+C32_43,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1799,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200003,male,C32,43,Black
+C32_44.5,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1849,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200004,male,C32,44.5,Black
+C32_45,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1799,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200005,male,C32,45,Black
+C32_46.5,New Balance Fresh Foam X 1080 v14 Herre,Dempet løpesko,- no-no - herre - sko - løpesko,1849,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-herre,,,New Balance,2199,0209901200006,male,C32,46.5,Black
+C33_36,New Balance Fresh Foam X 1080 v14 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1649,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-dame,,,New Balance,2199,0209901300000,female,C33,36,Black
+C33_36.5,New Balance Fresh Foam X 1080 v14 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1649,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-dame,,,New Balance,2199,0209901300001,female,C33,36.5,Black
+C33_37.5,New Balance Fresh Foam X 1080 v14 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1649,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-dame,,,New Balance,2199,0209901300002,female,C33,37.5,Black
+C33_40,New Balance Fresh Foam X 1080 v14 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1649,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-dame,,,New Balance,2199,0209901300003,female,C33,40,Black
+C33_40.5,New Balance Fresh Foam X 1080 v14 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1699,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-dame,,,New Balance,2199,0209901300004,female,C33,40.5,Black
+C33_41,New Balance Fresh Foam X 1080 v14 Dame,Dempet løpesko,- no-no - dame - sko - løpesko,1649,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-1080-v14-dame,,,New Balance,2199,0209901300005,female,C33,41,Black
+C34_41.5,New Balance Fresh Foam X 880 v15 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-880-v15-herre,,,New Balance,1899,0209901400000,male,C34,41.5,Black
+C34_42,New Balance Fresh Foam X 880 v15 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-880-v15-herre,,,New Balance,1899,0209901400001,male,C34,42,Black
+C34_42.5,New Balance Fresh Foam X 880 v15 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-880-v15-herre,,,New Balance,1899,0209901400002,male,C34,42.5,Black
+C34_43,New Balance Fresh Foam X 880 v15 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-880-v15-herre,,,New Balance,1899,0209901400003,male,C34,43,Black
+C34_45,New Balance Fresh Foam X 880 v15 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-880-v15-herre,,,New Balance,1899,0209901400004,male,C34,45,Black
+C34_46.5,New Balance Fresh Foam X 880 v15 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/new-balance-fresh-foam-x-880-v15-herre,,,New Balance,1899,0209901400005,male,C34,46.5,Black
+C35_40,Saucony Ride 18 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/saucony-ride-18-herre,,,Saucony,1899,0209901500000,male,C35,40,Black
+C35_41,Saucony Ride 18 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/saucony-ride-18-herre,,,Saucony,1899,0209901500001,male,C35,41,Black
+C35_44,Saucony Ride 18 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1329,0,NOK,yes,https://eksempel.no/c/saucony-ride-18-herre,,,Saucony,1899,0209901500002,male,C35,44,Black
+C35_44.5,Saucony Ride 18 Herre,Allsidig løpesko,- no-no - herre - sko - løpesko,1379,0,NOK,yes,https://eksempel.no/c/saucony-ride-18-herre,,,Saucony,1899,0209901500003,male,C35,44.5,Black
+C37_36.5,Saucony Guide 18 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1229,0,NOK,yes,https://eksempel.no/c/saucony-guide-18-dame,,,Saucony,1899,0209901700000,female,C37,36.5,Black
+C37_37.5,Saucony Guide 18 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1279,0,NOK,yes,https://eksempel.no/c/saucony-guide-18-dame,,,Saucony,1899,0209901700001,female,C37,37.5,Black
+C37_38.5,Saucony Guide 18 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1229,0,NOK,yes,https://eksempel.no/c/saucony-guide-18-dame,,,Saucony,1899,0209901700002,female,C37,38.5,Black
+C37_40,Saucony Guide 18 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1279,0,NOK,yes,https://eksempel.no/c/saucony-guide-18-dame,,,Saucony,1899,0209901700003,female,C37,40,Black
+C37_40.5,Saucony Guide 18 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1229,0,NOK,yes,https://eksempel.no/c/saucony-guide-18-dame,,,Saucony,1899,0209901700004,female,C37,40.5,Black
+C37_41,Saucony Guide 18 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1279,0,NOK,yes,https://eksempel.no/c/saucony-guide-18-dame,,,Saucony,1899,0209901700005,female,C37,41,Black
+C38_40,adidas Adizero Boston 13 Herre,Rask løpesko med plate,- no-no - herre - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/adidas-adizero-boston-13-herre,,,adidas,1900,0209901800000,male,C38,40,Black
+C38_41-13,adidas Adizero Boston 13 Herre,Rask løpesko med plate,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/adidas-adizero-boston-13-herre,,,adidas,1900,0209901800001,male,C38,41 1/3,Black
+C38_42,adidas Adizero Boston 13 Herre,Rask løpesko med plate,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/adidas-adizero-boston-13-herre,,,adidas,1900,0209901800002,male,C38,42,Black
+C38_43-13,adidas Adizero Boston 13 Herre,Rask løpesko med plate,- no-no - herre - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/adidas-adizero-boston-13-herre,,,adidas,1900,0209901800003,male,C38,43 1/3,Black
+C38_44-23,adidas Adizero Boston 13 Herre,Rask løpesko med plate,- no-no - herre - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/adidas-adizero-boston-13-herre,,,adidas,1900,0209901800004,male,C38,44 2/3,Black
+C38_45-13,adidas Adizero Boston 13 Herre,Rask løpesko med plate,- no-no - herre - sko - løpesko,1609,0,NOK,yes,https://eksempel.no/c/adidas-adizero-boston-13-herre,,,adidas,1900,0209901800005,male,C38,45 1/3,Black
+C39_36,adidas Adizero Evo SL Dame,Lett og rask løpesko,- no-no - dame - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/adidas-adizero-evo-sl-dame,,,adidas,1800,0209901900000,female,C39,36,Black
+C39_36-23,adidas Adizero Evo SL Dame,Lett og rask løpesko,- no-no - dame - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/adidas-adizero-evo-sl-dame,,,adidas,1800,0209901900001,female,C39,36 2/3,Black
+C39_38-23,adidas Adizero Evo SL Dame,Lett og rask løpesko,- no-no - dame - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/adidas-adizero-evo-sl-dame,,,adidas,1800,0209901900002,female,C39,38 2/3,Black
+C39_39-13,adidas Adizero Evo SL Dame,Lett og rask løpesko,- no-no - dame - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/adidas-adizero-evo-sl-dame,,,adidas,1800,0209901900003,female,C39,39 1/3,Black
+C39_40-23,adidas Adizero Evo SL Dame,Lett og rask løpesko,- no-no - dame - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/adidas-adizero-evo-sl-dame,,,adidas,1800,0209901900004,female,C39,40 2/3,Black
+C39_41-13,adidas Adizero Evo SL Dame,Lett og rask løpesko,- no-no - dame - sko - løpesko,1349,0,NOK,yes,https://eksempel.no/c/adidas-adizero-evo-sl-dame,,,adidas,1800,0209901900005,female,C39,41 1/3,Black
+C40_40.5,ASICS GT-2000 13 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1479,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-herre,,,ASICS,1899,0209902000000,male,C40,40.5,Black
+C40_42.5,ASICS GT-2000 13 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1479,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-herre,,,ASICS,1899,0209902000001,male,C40,42.5,Black
+C40_45,ASICS GT-2000 13 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1479,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-herre,,,ASICS,1899,0209902000002,male,C40,45,Black
+C40_46,ASICS GT-2000 13 Herre,Stabil løpesko,- no-no - herre - sko - løpesko,1479,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-herre,,,ASICS,1899,0209902000003,male,C40,46,Black
+C41_37,ASICS GT-2000 13 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-dame,,,ASICS,1899,0209902100000,female,C41,37,Black
+C41_37.5,ASICS GT-2000 13 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-dame,,,ASICS,1899,0209902100001,female,C41,37.5,Black
+C41_38,ASICS GT-2000 13 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-dame,,,ASICS,1899,0209902100002,female,C41,38,Black
+C41_39,ASICS GT-2000 13 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-dame,,,ASICS,1899,0209902100003,female,C41,39,Black
+C41_40.5,ASICS GT-2000 13 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-dame,,,ASICS,1899,0209902100004,female,C41,40.5,Black
+C41_41.5,ASICS GT-2000 13 Dame,Stabil løpesko,- no-no - dame - sko - løpesko,1559,0,NOK,yes,https://eksempel.no/c/asics-gt-2000-13-dame,,,ASICS,1899,0209902100005,female,C41,41.5,Black
+C43_40,ASICS Gel-Nimbus 27 Wide Herre,Maksimal demping i bred utgave,- no-no - herre - sko - løpesko,1869,0,NOK,yes,https://eksempel.no/c/asics-gel-nimbus-27-wide-herre,,,ASICS,2399,0209902300000,male,C43,40,Black
+C43_40.5,ASICS Gel-Nimbus 27 Wide Herre,Maksimal demping i bred utgave,- no-no - herre - sko - løpesko,1869,0,NOK,yes,https://eksempel.no/c/asics-gel-nimbus-27-wide-herre,,,ASICS,2399,0209902300001,male,C43,40.5,Black
+C43_41.5,ASICS Gel-Nimbus 27 Wide Herre,Maksimal demping i bred utgave,- no-no - herre - sko - løpesko,1869,0,NOK,yes,https://eksempel.no/c/asics-gel-nimbus-27-wide-herre,,,ASICS,2399,0209902300002,male,C43,41.5,Black
+C43_43.5,ASICS Gel-Nimbus 27 Wide Herre,Maksimal demping i bred utgave,- no-no - herre - sko - løpesko,1919,0,NOK,yes,https://eksempel.no/c/asics-gel-nimbus-27-wide-herre,,,ASICS,2399,0209902300003,male,C43,43.5,Black
+C43_44,ASICS Gel-Nimbus 27 Wide Herre,Maksimal demping i bred utgave,- no-no - herre - sko - løpesko,1869,0,NOK,yes,https://eksempel.no/c/asics-gel-nimbus-27-wide-herre,,,ASICS,2399,0209902300004,male,C43,44,Black
