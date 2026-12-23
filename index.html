@@ -100,6 +100,25 @@
   .leggtil { width: 100%; min-height: 48px; margin-top: 10px; border: 1.5px dashed light-dark(#1F7A6B, #4CC3AC); border-radius: 12px; background: none; color: light-dark(#155C50, #7FDCC8); font: 600 15.5px Barlow, sans-serif; cursor: pointer; }
   .leggtil span { font-weight: 500; color: var(--soft); }
   #p-flere { margin-bottom: 14px; }
+  .band { padding: 56px 0; } .band:first-child { padding-top: 34px; }
+  .band section { padding-top: 0; }
+  .band.hvit { background: var(--kort); }
+  .band.sand { background: light-dark(#ECE8DF, #1B1D20); }
+  .band.mork { background: #16181D; color: #F1F0EC; padding-bottom: 0; }
+  .band h2 { margin-top: 0; }
+  .over { font: 600 12.5px/1 Barlow, sans-serif; letter-spacing: .8px; text-transform: uppercase; color: light-dark(#C9432A, #F0765A); margin: 0 0 8px; }
+  .band.hvit .etappe { background: var(--bg); border-radius: 20px; padding: 22px 20px; }
+  .ik { width: 48px; height: 48px; fill: none; stroke: light-dark(#1F7A6B, #4CC3AC); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .band.sand .sitat { background: none; border: 0; padding: 0; max-width: 34em; margin: 0 auto; }
+  .band.sand .sitat p { font-size: 22px; line-height: 1.4; }
+  .guider { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .guider a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; background: var(--kort); border: 1px solid var(--linje); border-radius: 16px; padding: 14px 16px; color: inherit; text-decoration: none; min-height: 64px; }
+  .guider a::after { content: "→"; grid-row: 1 / span 2; grid-column: 2; font-size: 20px; color: light-dark(#C9432A, #F0765A); }
+  .guider a b { font-size: 17px; } .guider a span { color: var(--soft); font-size: 14.5px; grid-column: 1; }
+  .guider a:hover, .guider a:focus-visible { border-color: light-dark(#C9432A, #F0765A); }
+  .band.mork h3 { margin: 0 0 6px; font-size: 19px; } .band.mork p { margin: 0; color: #B9BCC2; }
+  .band.mork a { color: #F1F0EC; text-decoration-color: #F0765A; }
+  .band.mork footer { border-top-color: #2E3136; color: #A7AAB0; margin-top: 40px; }
   .svartittel { font: 800 24px/1.1 var(--tall); margin: 4px 0 10px; }
   .fliser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .flis { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 6px 9px; text-align: center; display: flex; flex-direction: column; gap: 2px; animation: opp .28s ease both; }
@@ -177,8 +196,9 @@
       </form>
 </div></div>
 
-<main class="inn">
-  <section class="enfot" style="margin-top:28px">
+<main>
+<div class="band"><div class="inn">
+  <section class="enfot">
     <div>
       <h2>Én fot. Tre ulike tall.</h2>
       <p>En fot på 26,2 cm er 42 i Hoka, 42,5 i Nike og 42 2/3 i adidas. Velger du samme tall som sist, kan skoen bli en halv størrelse feil. Skoop regner det om for deg.</p>
@@ -196,60 +216,50 @@
       </g>
     </svg>
   </section>
-  <section>
-    <h2>Derfor Skoop</h2>
-    <div class="etapper">
-      <div class="etappe"><div class="nr">1</div><b>Størrelse ut fra skoen du har</b><p>En 44 er ikke en 44 i alle merker. Vi tar utgangspunkt i en sko du vet hvordan passer, og regner om med merkenes egne størrelsestabeller.</p></div>
-      <div class="etappe"><div class="nr">2</div><b>Bred fot eller bred vrist?</b><p>Er skoen trang over vristen, viser vi deg modeller i bred passform, i stedet for å sende deg opp en størrelse.</p></div>
-      <div class="etappe"><div class="nr">3</div><b>Laveste pris i din størrelse</b><p>Vi viser bare tilbud i størrelsen din, sortert etter pris. Butikkene kobles på nå, og da hentes prisene hver natt, med prishistorikk så du ser om tilbudet er ekte.</p></div>
-    </div>
-  </section>
+</div></div>
 
-  <section>
-    <blockquote class="sitat">
-      <p>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Med Skoop ser jeg bare sko som passer min fot, i riktig størrelse beregnet ut fra skoene jeg allerede løper i.»</p>
-      <cite>Grunnleggeren av Skoop · <a href="om/">Les mer om Skoop</a></cite>
-    </blockquote>
-  </section>
+<div class="band hvit"><div class="inn">
+  <p class="over">Derfor Skoop</p>
+  <h2>Riktig sko, før du bestiller</h2>
+  <div class="etapper">
+    <div class="etappe"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6c5 0 8 5 8 12 0 5-1 8-1 13 0 6-3 11-7 11s-7-5-7-11c0-5-1-8-1-13 0-7 3-12 8-12z"/><path d="M35 12c4 0 6 4 6 10 0 4-1 6-1 10 0 5-2 9-5 9s-5-4-5-9c0-4-1-6-1-10 0-6 2-10 6-10z"/></svg><b>Størrelse ut fra skoen du har</b><p>En 44 er ikke en 44 i alle merker. Vi regner om med merkenes egne størrelsestabeller, fra en eller flere sko du kjenner.</p></div>
+    <div class="etappe"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c8 0 12 7 12 16 0 6-2 9-2 14 0 5-4 8-10 8s-10-3-10-8c0-5-2-8-2-14 0-9 4-16 12-16z"/><path d="M4 22h7M4 22l3-3M4 22l3 3M44 22h-7M44 22l-3-3M44 22l-3 3"/></svg><b>Bred fot, bred vrist og steget ditt</b><p>Er skoen trang, viser vi bred passform i stedet for å sende deg opp en størrelse. Kjenner du pronasjonen din, filtrerer du på den.</p></div>
+    <div class="etappe"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h16l20 20-14 14L8 22z"/><circle cx="15" cy="17" r="2.5"/><path d="M22 30l4-4 4 3 5-6"/></svg><b>Laveste pris i din størrelse</b><p>Bare tilbud i størrelsen din, sortert etter pris. Butikkene kobles på nå, og da hentes prisene hver natt, med prishistorikk.</p></div>
+  </div>
+</div></div>
 
-  <section>
-    <h2>Løpeguider</h2>
-    <div class="etapper">
-      <a class="etappe lenke" href="guide/mal-foten/"><b>Slik måler du foten</b><p>Fem minutter med papir og linjal.</p></a>
-      <a class="etappe lenke" href="guide/bred-fot/"><b>Løpesko for bred fot</b><p>Breddekodene forklart, og sko som ikke klemmer.</p></a>
-      <a class="etappe lenke" href="guide/velg-lopesko/"><b>Slik velger du riktig løpesko</b><p>Demping, dropp, passform og størrelse.</p></a>
-      <a class="etappe lenke" href="guide/vinterlop/"><b>Løpesko for vinteren</b><p>Piggsko, grovt mønster eller vanntett?</p></a>
-      <a class="etappe lenke" href="guide/bytte-lopesko/"><b>Når bør du bytte løpesko?</b><p>Tegnene på at skoene er slitt ut.</p></a>
-    </div>
-  </section>
+<div class="band sand"><div class="inn">
+  <blockquote class="sitat">
+    <p>«Som løper med bred vrist har jeg flere ganger bestilt løpesko på nett som ikke passet da jeg fikk dem hjem. Med Skoop ser jeg bare sko som passer min fot, i riktig størrelse beregnet ut fra skoene jeg allerede løper i.»</p>
+    <cite>Grunnleggeren av Skoop · <a href="om/">Les mer om Skoop</a></cite>
+  </blockquote>
+</div></div>
 
-  <section>
-    <h2>For butikker</h2>
-    <div class="to">
-      <div class="tekst"><h3>Vi sender løpere rett til varen hos dere</h3>
-        <ul>
-          <li>Løperne som kommer fra Skoop har allerede funnet riktig størrelse og bredde. Det betyr færre feilkjøp og returer.</li>
-          <li>Produktdata hentes fra produktfeeds via affiliatenettverk som Adtraction og Awin.</li>
-          <li>Rekkefølgen avgjøres bare av pris og besparelse i kroner. Plassering kan ikke kjøpes.</li>
-          <li>Feil pris, størrelse eller bilde rettes raskt når dere sier fra.</li>
-        </ul>
-      </div>
-      <div class="tekst"><h3>Åpenhet om lenker</h3>
-        <p>Lenkene til butikkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon fra butikken. Det koster deg ingenting, og det påvirker aldri rekkefølgen.</p>
-      </div>
-    </div>
-  </section>
+<div class="band"><div class="inn">
+  <p class="over">Løpeguider</p>
+  <h2>Kort og nyttig</h2>
+  <div class="guider">
+    <a href="guide/mal-foten/"><b>Slik måler du foten</b><span>Fem minutter med papir og linjal.</span></a>
+    <a href="guide/haellas/"><b>Hællås: slik knyter du</b><span>Fire steg med tegninger.</span></a>
+    <a href="guide/pronasjon/"><b>Nøytral, overpronasjon eller supinasjon?</b><span>Tre typer steg og hvilken sko som passer.</span></a>
+    <a href="guide/bred-fot/"><b>Løpesko for bred fot</b><span>Breddekodene forklart.</span></a>
+    <a href="guide/velg-lopesko/"><b>Slik velger du riktig løpesko</b><span>Demping, dropp, passform og størrelse.</span></a>
+    <a href="guide/vinterlop/"><b>Løpesko for vinteren</b><span>Piggsko, grovt mønster eller vanntett?</span></a>
+    <a href="guide/bytte-lopesko/"><b>Når bør du bytte løpesko?</b><span>Tegnene på at skoene er slitt ut.</span></a>
+  </div>
+</div></div>
 
-  <section>
-    <h2>Personvern</h2>
-    <div class="tekst"><p>Ingen konto, ingen informasjonskapsler for sporing og ingen reklame. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
-  </section>
-
+<div class="band mork"><div class="inn">
+  <div class="to">
+    <div><h3>Åpent om penger</h3><p>Kjøper du via en lenke hos oss, kan Skoop få en liten provisjon fra butikken. Det koster deg ingenting, og det påvirker aldri rekkefølgen.</p></div>
+    <div><h3>Personvern</h3><p>Ingen konto, ingen sporing og ingen reklame. Skoen din og størrelsen din ligger bare i nettleseren din.</p></div>
+  </div>
   <footer>
     Skoop er et uavhengig prosjekt laget av en løper i Norge.
-    <a href="om/">Om Skoop</a> · <a href="sko/">Alle sko</a> · <a href="guide/">Guider</a> · <a href="personvern/">Personvern</a> ·
+    <a href="om/">Om Skoop</a> · <a href="sko/">Alle sko</a> · <a href="guide/">Guider</a> · <a href="butikker/">For butikker</a> · <a href="personvern/">Personvern</a> ·
     Spørsmål eller innspill: <a href="mailto:hei@skooper.no">hei@skooper.no</a>.
   <div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
+</div></div>
 </main>
 <script type="module">
 import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
