@@ -560,12 +560,15 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       return b ? b.bredde[0].toUpperCase() + b.bredde.slice(1) : '';
     };
     const visBredde = rader?.some(([m, r]) => bredde(m, r));
-    $('ms-merker').innerHTML = rader?.length
+    const ekstra = fotMm ? [] : (valg.minSko?.flere ?? []).filter((x) => x.merke);
+    const ekstraLinje = ekstra.length ? `<p class="kilde" id="ms-ekstra">Regnet også fra ${ekstra.map((x) => `${esc(navn(x.merke.toLowerCase()))} ${esc(visStr(x.str))}`).join(' og ')}, som du la inn på forsiden.${ms.merke && !MERKER_MED_TABELL.includes(ms.merke.toLowerCase()) ? ` Vi har ikke tabellen til ${esc(ms.merke)} ennå, så svaret bygger bare på ${ekstra.length === 1 ? 'den skoen' : 'de skoene'}.` : ''} <button type="button" class="skjul" id="ms-ekstra-fjern">Fjern</button></p>` : '';
+    $('ms-merker').innerHTML = ekstraLinje + (rader?.length
       ? `<table><caption class="lbl" style="text-align:left">Din størrelse i andre merker</caption>
          <tr><th>Merke</th><th>Størrelse</th><th>Laget for fot</th>${visBredde ? '<th>Bredde</th>' : ''}</tr>
          ${rader.map(([m, r]) => `<tr><td>${esc(navn(m))}</td><td class="str">${r.anslag ? 'ca. ' : ''}${esc(visEu(r.eu))}</td><td>${(r.mm / 10).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} cm</td>${visBredde ? `<td>${esc(bredde(m, r) || 'Mangler tabell')}</td>` : ''}</tr>`).join('')}</table>
          <p class="kilde">${fotMm ? `For en fot på ${valg.fotCm.toLocaleString('nb-NO')} cm` : 'Justert for hvordan skoene dine passer'}, fra merkenes offisielle størrelsestabeller.${rader.some(([, r]) => r.anslag) ? ' «ca.» er et anslag: Asics og New Balance oppgir ikke fotlengde selv, så vi regner fra US-størrelsen. Det kan avvike med en halv størrelse.' : ''} Flere merker kommer.</p>`
-      : (valg.minSko && ms.merke ? '<p class="kilde">Vi har foreløpig tabeller for adidas, Asics, Hoka, New Balance og Nike. Flere merker kommer.</p>' : '');
+      : (valg.minSko && ms.merke ? `<p class="kilde">Vi har ikke størrelsestabellen til ${esc(ms.merke)} ennå, så vi kan ikke regne om til andre merker. Vi har adidas, Asics, Hoka, New Balance og Nike. Har du en sko fra et av dem, velg den i stedet.</p>` : ''));
+    if ($('ms-ekstra-fjern')) $('ms-ekstra-fjern').onclick = () => { ms.flere = []; if (valg.minSko) valg.minSko.flere = []; lagre(); tegn(); };
   }
   function bruk() {
     if (!ms.passform) return;
@@ -582,8 +585,9 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     const cm = Number(String(e.target.value).replace(',', '.'));
     valg.breddeCm = cm >= 7 && cm <= 14 ? cm : null; lagre(); tegnMinSko();
   };
-  $('ms-merke').onchange = (e) => { ms.merke = e.target.value; if (ms.passform) { bruk(); lagre(); tegn(); } };
-  $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); if (ms.passform) { bruk(); lagre(); tegn(); } };
+  // Ekstra sko fra forsiden vises ikke i dette skjemaet. Bytter brukeren sko her, skal de ikke styre svaret i det skjulte.
+  $('ms-merke').onchange = (e) => { ms.merke = e.target.value; ms.flere = []; if (ms.passform) { bruk(); lagre(); tegn(); } };
+  $('ms-str').onchange = (e) => { ms.str = Number(e.target.value); ms.flere = []; if (ms.passform) { bruk(); lagre(); tegn(); } };
 
   fetch('tilbud.json').then((r) => r.json()).then((d) => { data = d; $('demo').hidden = !d.demo; tegn(); })
     .catch(() => { $('grid').innerHTML = '<div class="tom">Klarte ikke å hente tilbudene. Prøv igjen litt senere.</div>'; });
