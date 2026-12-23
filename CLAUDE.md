@@ -1,6 +1,6 @@
 # Skoop
 
-Tidligere arbeidsnavn: Løpesko radar. Domene: skooper.no (registrert 20. desember 2026). Repoet heter fortsatt lopesko-radar.
+Domene: skooper.no (registrert 20. desember 2026). Navnet er Skoop overalt. Kodelageret het tidligere lopesko-radar.
 
 Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er Skoop. Alt innhold og all kommunikasjon er på norsk.
 
