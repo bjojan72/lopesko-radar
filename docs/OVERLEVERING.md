@@ -50,8 +50,9 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 
 ## Størrelsesmotoren
 
-- Fotlengde i millimeter hentes fra merkenes egne tabeller. adidas, Hoka og Nike er offisielle.
-  Asics og New Balance er anslag fra US-størrelsen og vises med «ca.».
+- Fotlengde i millimeter hentes fra merkenes egne tabeller. adidas, Hoka, Nike og Salomon er offisielle.
+  Altra, Asics, Brooks, Mizuno, New Balance og Puma er anslag fra US-størrelsen og vises med «ca.».
+  Saucony og On mangler (Sauconys side stenger roboter ute, On har ingen tabell vi har funnet).
 - Asics oppgir en CM-kolonne, men tallene oppfører seg som eskemerking og ikke som fotlengde. Derfor «ca.».
 - Brukeren kan legge inn flere sko. Sko fra merker med offisiell fotlengde styrer svaret, anslag teller bare alene.
 - Søket bruker brukerens størrelse i hvert merke, ikke samme tall overalt.
@@ -59,19 +60,18 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 ## Status 23. desember 2026
 
 Ferdig og ute: ny forside med felt og ikoner, felles topplinje, størrelsesverktøy med flere sko, søk med filtre,
-sortering og nullstilling, «Steget ditt» med pronasjonsguide, sju guider med teasere, eksempelbutikk, siden For butikker,
+sortering og nullstilling, «Steget ditt» med pronasjonsguide, sju guider med teasere, ti størrelsesguider per merke
+(bygges med `npm run merkeguider` fra tabellene, aldri for hånd), 36 eksempelsko, eksempelbutikk, siden For butikker,
 åpnet for søkemotorer med nettkart, ikon, delingskort og strukturerte data.
 
 Ingen ekte butikker er koblet på ennå. Alle priser er eksempler, og modellsidene i `sko/` er derfor skjult for søkemotorer.
 
 ## Neste steg, i rekkefølge
 
-1. Søkesiden: slå sammen de tre «Endre»-knappene, la filtervinduet lukkes med tilbakeknappen, trykkflater på minst 44 punkter,
-   bedre kontrast på oransje tekst i mørk modus, ny stil på valgte knapper og kort.
-2. Modellsiden: brukerens størrelse og pris øverst.
-3. Modellkatalog fra merkenes egne sider: bruksområde, vekt, dropp og støtte, som merkelapper og filtre.
-4. En størrelsesguide per merke, for eksempel «Hoka størrelsesguide». Det er den beste kilden til søketrafikk nå.
-5. Tegning med tre størrelser side om side, og sjekkliste «slik skal en løpesko sitte».
-6. Når butikkene er koblet på: ekte feeds, og modellsidene åpnes for søkemotorer.
-7. Senere: prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort, flere merker i tabellene,
+1. Modellsiden: brukerens størrelse og pris øverst.
+2. Modellkatalog fra merkenes egne sider: bruksområde, vekt, dropp og støtte, som merkelapper og filtre.
+3. Tabeller for Saucony og On, og dametabeller for Asics og Puma. Nye merker får guide automatisk.
+4. Tegning med tre størrelser side om side, og sjekkliste «slik skal en løpesko sitte».
+5. Når butikkene er koblet på: ekte feeds, og modellsidene åpnes for søkemotorer.
+6. Senere: prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort, flere merker i tabellene,
    selvhostede skrifter.
