@@ -4,9 +4,18 @@ Tidligere arbeidsnavn: Løpesko radar. Domene: skooper.no (registrert 20. desemb
 
 Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er Skoop. Alt innhold og all kommunikasjon er på norsk.
 
+## Kodeord: «Skoop videre»
+Skriver Jan Rune «Skoop videre», eller starter en ny samtale uten annen beskjed, gjør du dette uten å spørre:
+1. Les `docs/OVERLEVERING.md` og `docs/PLAN.md`.
+2. Les Notion-siden «Skoop | Overlevering (privat)» hvis Notion er koblet til.
+3. Kjør `npm test`.
+4. Svar med tre korte linjer: hva som er ferdig, hva som er neste steg, og ett spørsmål om han vil at du starter på det.
+Når noe større er ferdig, oppdaterer du `docs/OVERLEVERING.md` uten å bli bedt om det.
+
 ## Arbeidsflyt
 - `npm test` etter hver endring. Ingen avhengigheter, bare Node 22.5 eller nyere.
 - `npm run hent` og `npm run sok -- 44 --kjonn herre` for å prøve hele flyten.
+- `npm run demo` bygger søkedata og sidene i `sko/` fra eksempeldata. Rediger aldri `sko/` for hånd.
 
 ## Regler
 - Feed URL med nøkler ligger i miljøvariabler, aldri i koden eller i git.
