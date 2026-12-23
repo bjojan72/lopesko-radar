@@ -278,6 +278,9 @@ function topp(demo, rot, innhold) {
 const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/ikon-180.png">
+<meta name="theme-color" content="#C9432A">
 <link rel="stylesheet" href="/topp.css">
 <style>
   :root {
