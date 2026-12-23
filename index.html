@@ -326,10 +326,11 @@ function tegn() {
     const flis = (navn, str, ca, min) => `<div class="flis${min ? ' min' : ''}"><span>${esc(navn)}</span><b>${ca ? '<i>ca.</i> ' : ''}${esc(str)}</b>${min ? '<em>Skoen din</em>' : ''}</div>`;
     $('p-svar').innerHTML = `<h3 class="svartittel">Din størrelse i andre merker</h3>`
       + `<div class="fliser">${flis(NAVN[p.merke.toLowerCase()] || p.merke, visStr(p.str), false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
+      + (!treff.length && MERKER_MED_TABELL.includes(p.merke.toLowerCase()) ? `<p class="merker"><b>${esc(NAVN[p.merke.toLowerCase()] || p.merke)} lager ikke størrelse ${esc(visStr(a.str))}</b> i følge merkets egen tabell. Velg nærmeste størrelse over eller under, så regner vi om.</p>` : '')
       + (sko().flere.length ? `<p class="merker"><b>Regnet fra ${sko().flere.length + 1} sko.</b> Merker med offisiell fotlengde teller mest.</p>` : '')
       + (a.str !== p.str ? `<p class="merker">Siden skoen din er ${a.str > p.str ? 'litt for liten' : 'litt for stor'}, har vi regnet ut fra størrelse <b>${esc(visStr(a.str))}</b>.</p>` : '')
       + (a.bredde ? '<p class="merker"><b>Bred passform</b> anbefales. Vi viser brede modeller først.</p>' : '')
-      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Disse merkene oppgir ikke fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
+      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Ikke alle merker oppgir fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '')
       + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');

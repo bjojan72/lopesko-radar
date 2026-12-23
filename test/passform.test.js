@@ -35,7 +35,7 @@ test('fotlengde fra offisielle tabeller', () => {
   assert.equal(fotlengde('Hoka', 44), 272);
   assert.equal(fotlengde('Hoka', 42 + 2 / 3), 264);
   assert.equal(fotlengde('Nike', 42.5), 261.9);
-  assert.equal(fotlengde('Mizuno', 44), null);
+  assert.equal(fotlengde('Saucony', 44), null);
 });
 
 test('Hoka 44 blir Nike 44, og Nike 44 blir Hoka 44', () => {
@@ -58,7 +58,7 @@ test('Hoka-modeller som er korte gir en halv størrelse opp', () => {
 });
 
 test('ukjent merke gir ikke noe svar', () => {
-  assert.equal(storrelseIMerke({ merke: 'Mizuno', str: 44, passform: 'passe' }, 'Hoka'), null);
+  assert.equal(storrelseIMerke({ merke: 'Saucony', str: 44, passform: 'passe' }, 'Hoka'), null);
 });
 
 test('tredjedeler vises som brøk', () => {
@@ -177,4 +177,17 @@ test('Brooks og Altra: anslag fra merkenes egne US-størrelser, herre og dame', 
     assert.equal(fotlengde(merke, 40, 'dame'), fotlengde(merke, 40, 'herre'));
   }
   assert.equal(storrelseIMerke({ merke: 'adidas', str: 40, passform: 'passe' }, 'Brooks', { kjonn: 'herre' }).eu, 40);
+});
+
+test('Mizuno, Puma og Salomon fra merkenes egne tabeller', () => {
+  // Mizuno 43 er US 10, samme fot som adidas 44.
+  const m = storrelseIMerke({ merke: 'Mizuno', str: 43, passform: 'passe' }, 'adidas', { kjonn: 'herre' });
+  assert.equal(m.eu, 44);
+  assert.equal(m.anslag, true);
+  // Mizuno har ingen 43,5. Da gjetter vi ikke.
+  assert.equal(fotlengde('Mizuno', 43.5, 'herre'), null);
+  // Salomon oppgir fotlengde selv: 44 er laget for 27,5 cm.
+  assert.equal(fotlengde('Salomon', 44), 275);
+  assert.equal(storrelseIMerke({ merke: 'adidas', str: 44, passform: 'passe' }, 'Salomon').anslag, false);
+  assert.equal(fotlengde('Puma', 44, 'dame'), null);
 });

@@ -143,7 +143,7 @@ export function storrelseForFot(mm, malMerke, { modell, kjonn } = {}) {
 export const MERKER_MED_TABELL = Object.keys(FOTLENGDE).sort();
 
 /** Visningsnavn for merkene i omregneren. */
-export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', 'new balance': 'New Balance', nike: 'Nike' };
+export const MERKENAVN = { altra: 'Altra', brooks: 'Brooks', mizuno: 'Mizuno', puma: 'Puma', salomon: 'Salomon', adidas: 'adidas', asics: 'Asics', hoka: 'Hoka', 'new balance': 'New Balance', nike: 'Nike' };
 
 /** Viser tredjedeler som 42 2/3, slik merkene selv skriver dem. */
 export function visEu(n) {

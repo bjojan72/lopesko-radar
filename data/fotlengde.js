@@ -56,6 +56,32 @@ export const FOTLENGDE = {
     bareHerre: true,
     mm: fraUs(STORRELSESTABELLER.asics.tilEu, 0),
   },
+  mizuno: {
+    // Mizuno oppgir «Japan (CM)», som er den japanske størrelsen (US 9 = 27 cm), ikke foten skoen er laget for.
+    // Fotlengden er derfor et ANSLAG fra merkets egen US-størrelse (se fraUs). Dame-US ligger 1,5 over herre-US.
+    kilde: 'Mizuno sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    mm: fraUs(STORRELSESTABELLER.mizuno.tilEu, 0),
+    dame: fraUs(STORRELSESTABELLER.mizuno.tilEuDame, 1.5),
+  },
+  puma: {
+    // Puma oppgir ikke fotlengde i størrelsesguiden. ANSLAG fra merkets egen US-størrelse (se fraUs). Bare herre.
+    kilde: 'Puma sin US-størrelse og Brannock-standarden',
+    anslag: true,
+    bareHerre: true,
+    mm: fraUs(STORRELSESTABELLER.puma.tilEu, 0),
+  },
+  salomon: {
+    // Kilde: Salomons egen «Footwear Sizing Guide» (sg.salomon.com), kolonnen «Foot length (cm)». Sjekket 23.12.2026.
+    // Samme EU-størrelse og fotlengde for herre og dame. JP-kolonnen ligger 5 mm over og brukes ikke.
+    kilde: 'Salomons offisielle størrelsestabell',
+    mm: {
+      36: 215, [36 + 2 / 3]: 220, [37 + 1 / 3]: 225, 38: 230, [38 + 2 / 3]: 235, [39 + 1 / 3]: 240, 40: 245,
+      [40 + 2 / 3]: 250, [41 + 1 / 3]: 255, 42: 260, [42 + 2 / 3]: 265, [43 + 1 / 3]: 270, 44: 275, [44 + 2 / 3]: 280,
+      [45 + 1 / 3]: 285, 46: 290, [46 + 2 / 3]: 295, [47 + 1 / 3]: 300, 48: 305, [48 + 2 / 3]: 310, [49 + 1 / 3]: 315,
+      50: 320, [50 + 2 / 3]: 325,
+    },
+  },
   adidas: {
     // Kilde: adidas.com «Size Guide», Men's and women's adidas footwear sizing, «Heel-toe» i cm. Sjekket 21.12.2026.
     // Samme tabell for herre og dame. JP-raden er skostørrelse, ikke fotlengde, og brukes ikke.

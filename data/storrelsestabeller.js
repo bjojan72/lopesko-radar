@@ -38,6 +38,28 @@ export const STORRELSESTABELLER = {
       10: 42, 10.5: 42.5, 11: 43, 11.5: 44, 12: 44.5, 13: 46,
     },
   },
+  mizuno: {
+    system: 'US',
+    // Kilde: Mizunos egen «Footwear Size Guide» (nzl.mizuno.com), kolonnene Men's US, Women's US og EU. Sjekket 23.12.2026.
+    // Mizuno har ikke halve EU-størrelser overalt: 43,5 finnes ikke, det går fra 43 til 44.
+    tilEu: {
+      4.5: 36, 5: 36.5, 5.5: 37, 6: 38, 6.5: 38.5, 7: 39, 7.5: 40, 8: 40.5, 8.5: 41, 9: 42, 9.5: 42.5, 10: 43,
+      10.5: 44, 11: 44.5, 11.5: 45, 12: 46, 12.5: 46.5, 13: 47, 14: 48.5,
+    },
+    tilEuDame: {
+      6: 36, 6.5: 36.5, 7: 37, 7.5: 38, 8: 38.5, 8.5: 39, 9: 40, 9.5: 40.5, 10: 41, 10.5: 42, 11: 42.5, 11.5: 43,
+      12: 44, 12.5: 44.5, 13: 45, 13.5: 46, 14: 46.5, 14.5: 47, 15.5: 48.5,
+    },
+  },
+  puma: {
+    system: 'US',
+    // Kilde: Pumas egen «PUMA Size Guide» (eu.puma.com), Men's shoes, kolonnene US og DE. Sjekket 23.12.2026.
+    // Dametabellen der er uregelmessig mot herretabellen (1,5 til 2 størrelser forskjell) og er ikke tatt med.
+    tilEu: {
+      6: 38, 6.5: 38.5, 7: 39, 7.5: 40, 8.5: 41, 9: 42, 9.5: 42.5, 10: 43, 10.5: 44, 11: 44.5, 11.5: 45, 12: 46,
+      12.5: 46.5, 13: 47, 14: 48.5, 15: 49.5, 16: 51,
+    },
+  },
   'new balance': {
     system: 'US',
     // Kilde: newbalance.com «Size & Width Guide», Men's/Unisex og Women's, sjekket 21.12.2026.
