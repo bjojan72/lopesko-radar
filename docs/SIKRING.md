@@ -9,3 +9,4 @@ Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git r
 - 2026-12-23 for-flere-merker: `f9165c7`
 - 2026-12-23 for-flere-eksempler: `c751d26`
 - 2026-12-23 for-din-storrelse: `e68b9ae`
+- 2026-12-23 for-apenhet: `1b24081`
