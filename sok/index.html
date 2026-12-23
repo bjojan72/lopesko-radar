@@ -170,6 +170,41 @@
     .arkvis { display: block; position: sticky; bottom: 0; width: 100%; margin-top: 18px; min-height: 52px; border: 0; border-radius: 6px;
       background: var(--ink); color: var(--kort); font: 800 20px/1 var(--tall); cursor: pointer; box-shadow: 0 -10px 12px var(--kort); }
   }
+
+  /* Felles uttrykk med forsiden: rundere flater, valgt som blågrønn tone med ramme, og trykkflater på minst 44 punkter. */
+  :root { --aksent: light-dark(#C9432A, #F0765A); --tone: light-dark(#E4F1EE, #17352F); --tone-tekst: light-dark(#155C50, #7FDCC8); --gronn: light-dark(#1F7A6B, #4CC3AC); }
+  .fane { border-radius: 12px; }
+  .fane[aria-pressed="true"], .lapp[aria-pressed="true"] { background: var(--tone); border: 2px solid var(--gronn); color: var(--tone-tekst); }
+  .lapp { border-radius: 12px; }
+  .lapp::before, .lapp::after { display: none; }
+  .lapp { padding-top: 0; }
+  .lapp[aria-pressed="true"] small { color: var(--tone-tekst); }
+  .velger, .minsko, .profil, .tom { border-radius: 16px; }
+  .minsko { border-left: 0; }
+  .minsko summary { min-height: 44px; display: flex; align-items: center; }
+  .minsko input, .minsko select, .sorter select { border-radius: 12px; border-width: 1.5px; }
+  .profil button { min-height: 44px; border-radius: 12px; }
+  .brikke { min-height: 44px; border-radius: 22px; padding: 0 12px 0 14px; }
+  .kort { border-left: 0; border-radius: 16px; padding: 16px 14px 16px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 18px rgba(0,0,0,.05); }
+  .str span { border-radius: 8px; padding: 5px 7px; }
+  .tag, .flere summary, .skjulte button { color: var(--aksent); }
+  .modell:hover { text-decoration-color: var(--aksent); }
+  .pris .spar { background: var(--tone); color: var(--tone-tekst); border-radius: 8px; padding: 5px 8px; }
+  .pris .tilbutikk { min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--bane); color: #fff; }
+  .pris:hover .tilbutikk { color: #fff; background: var(--bane-mork); }
+  .flere summary { min-height: 44px; }
+  .kjop { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; }
+  .skjul { min-height: 44px; padding: 0 8px; }
+  .skjulte button { min-height: 44px; }
+  button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--gronn); outline-offset: 2px; }
+  @media (max-width: 699px) {
+    .filterknapp { border-radius: 16px; }
+    .filterknapp .fe { color: var(--soft); display: inline-flex; }
+    .filterknapp .fe .ikon { margin: 0; width: 22px; height: 22px; }
+    .arktopp button { color: var(--aksent); }
+    .velger { border-radius: 20px 20px 0 0; }
+    .arkvis { border-radius: 14px; background: var(--bane); color: #fff; box-shadow: 0 -12px 14px var(--kort), 0 18px 0 var(--kort); }
+  }
 </style>
 <script src="/popup.js"></script>
 <link rel="stylesheet" href="/topp.css">
@@ -236,7 +271,7 @@
   </details>
 
   <button type="button" class="filterknapp" id="filterknapp" aria-controls="velger" aria-expanded="false">
-    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg><span class="ft"><b>Filtre</b><span id="filter-opps"></span></span><span class="fe" aria-hidden="true">Endre</span>
+    <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2.6"/><circle cx="16" cy="12" r="2.6"/><circle cx="10" cy="18" r="2.6"/></svg><span class="ft"><b>Filtre</b><span id="filter-opps"></span></span><span class="fe" aria-hidden="true"><svg class="ikon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
   </button>
   <div class="brikker" id="brikker" aria-label="Aktive filtre"></div>
   <div class="skygge" id="skygge"></div>
@@ -463,12 +498,22 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
   $('sorter').onchange = (e) => { valg.sorter = e.target.value; lagre(); tegn(); };
 
   // Filterarket på mobil. Fokus flyttes inn når det åpnes og tilbake til knappen når det lukkes.
-  function ark(apen) {
+  // Arket er en dialog mens det er åpent, og tilbakeknappen på telefonen lukker det i stedet for å forlate siden.
+  function ark(apen, fraHistorikk = false) {
+    const var_apen = $('velger').classList.contains('apen');
+    if (apen === var_apen) return;
     $('velger').classList.toggle('apen', apen); $('skygge').classList.toggle('apen', apen);
     $('filterknapp').setAttribute('aria-expanded', String(apen));
+    if (apen) { $('velger').setAttribute('role', 'dialog'); $('velger').setAttribute('aria-modal', 'true'); }
+    else { $('velger').removeAttribute('role'); $('velger').removeAttribute('aria-modal'); }
     document.body.style.overflow = apen ? 'hidden' : '';
     (apen ? $('ark-lukk') : $('filterknapp')).focus();
+    try {
+      if (apen) history.pushState({ ark: true }, '');
+      else if (!fraHistorikk && history.state?.ark) history.back();
+    } catch {}
   }
+  addEventListener('popstate', () => ark(false, true));
   $('filterknapp').onclick = () => ark(true);
   for (const id of ['ark-lukk', 'ark-vis', 'skygge']) $(id).onclick = () => ark(false);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('velger').classList.contains('apen')) ark(false); });
