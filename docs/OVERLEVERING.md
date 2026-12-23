@@ -1,34 +1,77 @@
-# Overlevering fra første økt (19. og 20. desember 2026)
+# Overlevering for Skoop
 
-Les denne først hvis du starter en ny samtale om prosjektet.
+Sist oppdatert 23. desember 2026. Les denne først hvis du starter en ny samtale om prosjektet.
+Arbeidsform, kontoer og søknadsstatus står ikke her, siden kodelageret er offentlig. Eieren har dem i egne notater.
 
-## Hvordan det startet
-Jan Rune så Ånden (norwaydeals.no) via en Facebook annonse og spurte hvordan den var laget.
-Vi undersøkte den offentlige siden, personvernsiden, «For butikker» og robots.txt.
+## Hva Skoop er
 
-Det vi lærte av Ånden:
-- Laget av én person. Kjører på Google Cloud i Finland. Server rendret HTML og én stor JavaScript fil.
-- Leser offentlige priser fra 115 butikker hver dag, uten avtaler og uten provisjon.
-- Profilen (størrelser, «Skoene mine», passform) ligger bare i nettleseren. Ingen konto.
-- «Skoene mine»: merke og størrelse du har, regnes om til andre merker med størrelsestabeller.
-- Bredde gjettes fra modellnavnet («Wide», «2E»).
-- Prishistorikk gir «Lavest på 30 dager» og «Prisen falt».
-- Siste 30 dager: 12 500 besøk, 1 100 klikk til butikk, 10 som følger en pris.
+Prissammenligning for løpesko på skooper.no. Motto: «Vi skooper inn de beste prisene på drømmeskoene dine.»
+Egenarten er passform: brukeren sier hvilken sko de har, og Skoop regner størrelsen i andre merker og viser
+laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvides, og «skoope» brukes som verb.
 
-## Beslutninger
-- Nisje: løpesko. Ånden dekker alt, vi skal være best på én ting.
-- Feeds fra affiliatenettverk (Adtraction, Awin) før skraping. Lovlig, stabilt og gir provisjon.
-- Strava er en bonus, ikke fundamentet. Kilometer per sko er upålitelig fordi folk glemmer å bytte sko,
-  og Strava API er begrenset (10 brukere uten godkjenning, data kan bare vises til brukeren selv,
-  forbudt å bruke dataene i KI modeller). Merke og modell fra Strava kan brukes til å følge prisen
-  på favorittskoene.
-- Prosjektet holdes helt atskilt fra Leave Only Bubbles og Idétanken.
-- Navnet er Skoop (tidligere arbeidsnavn «Løpesko radar»). Domene: skooper.no.
+## Teknikk
 
-## Status
-- Fase 1 motor ferdig med eksempeldata og 11 grønne tester (se README).
-- Ingen ekte butikker koblet til ennå.
+- Node 22 med `node:sqlite`, ESM, ingen avhengigheter. `npm test` skal være grønn før alt som publiseres (53 tester).
+- `npm run demo` bygger `sok/tilbud.json` og modellsidene i `sko/` fra eksempeldata i `test/fixtures`.
+  Rediger aldri filene i `sko/` for hånd. Malene ligger i `src/modellsider.js`.
+- Publisering: GitHub Pages fra `main`, med `CNAME` skooper.no. Et push er ute etter ett til tre minutter.
+- Feed-adresser med nøkler skal bare ligge i GitHub secrets. Aldri i kode.
+- Sikringspunkter står i `docs/SIKRING.md`. Hele historikken ligger i git, så alt kan angres.
 
-## Neste steg
-Konto hos Adtraction og Awin er laget. Adtraction-kanalen venter på godkjenning, og deretter søkes Løpeshop, Sportshopen, Piggsko og Icebug. Hos Awin er det søkt om Outnorth NO og adidas NO, og Awin er ellers gjennomsøkt.
-Feed URL med nøkkel limes aldri inn i chat eller kode, de legges i miljøvariabler.
+## Kart over filene
+
+| Sti | Innhold |
+| --- | --- |
+| `index.html` | Forsiden: størrelsesverktøyet, «Én fot. Tre ulike tall.», feltene nedover |
+| `sok/index.html` | Søket med filtre, sortering og «Steget ditt» |
+| `sko/` | Bygde modellsider og oversikten Alle sko |
+| `guide/` | Sju guider med felles `guide.css` og teasere til verktøyet |
+| `butikker/`, `om/`, `personvern/` | Faste sider |
+| `eksempelbutikk/` | Dit «Til butikk» fører så lenge prisene er eksempler |
+| `topp.css`, `popup.js` | Felles topplinje, og hjelpesider som åpnes i vindu |
+| `src/passform.js` | Størrelsesmotoren |
+| `src/data/modeller.js` | Hvilke modeller som er stabile og nøytrale |
+| `src/eksport.js`, `src/modellsider.js` | Bygger søkedata og modellsider |
+| `robots.txt`, `sitemap.xml`, `ikon.svg`, `delebilde.png` | Søkemotorer og deling |
+
+## Regler for innholdet
+
+1. Alt på siden skal være sant. Ingen oppdiktede tall, anmeldelser eller hastverk. Eksempeldata vises, men merkes som eksempel.
+2. Tillitslinjen står ordrett: «Laveste pris er faktisk laveste pris. Ingen butikk kan betale seg til høyere plassering.»
+   Teksten om angrerett på forsiden endres heller ikke uten eieren.
+3. Opplysningen om provisjon skal alltid stå, men kan være kort.
+4. Bare skoråd, aldri diagnoser eller medisinske påstander.
+5. Ingen butikk navngis på siden før det er avtalt med butikken. Merkenavn skrives som tekst, logoer brukes ikke.
+6. Tegninger lages selv. Data kopieres ikke fra andre nettsteder. Respekter robots.txt.
+7. Linjen `google-site-verification` på forsiden skal aldri fjernes. En test vokter den.
+8. Farger: rød `#C9432A` er handling, blågrønn `#1F7A6B` er valgt og tillit. Radius 12 på kontroller, 14 på hovedknapp, 20 på kort.
+9. Hjelpesider (guider, Om, Personvern) åpnes som vindu man lukker. Søk, Alle sko og skosider er vanlige sider.
+10. Endringer vises som skjermbilde på mobilbredde og godkjennes av eieren før de publiseres.
+
+## Størrelsesmotoren
+
+- Fotlengde i millimeter hentes fra merkenes egne tabeller. adidas, Hoka og Nike er offisielle.
+  Asics og New Balance er anslag fra US-størrelsen og vises med «ca.».
+- Asics oppgir en CM-kolonne, men tallene oppfører seg som eskemerking og ikke som fotlengde. Derfor «ca.».
+- Brukeren kan legge inn flere sko. Sko fra merker med offisiell fotlengde styrer svaret, anslag teller bare alene.
+- Søket bruker brukerens størrelse i hvert merke, ikke samme tall overalt.
+
+## Status 23. desember 2026
+
+Ferdig og ute: ny forside med felt og ikoner, felles topplinje, størrelsesverktøy med flere sko, søk med filtre,
+sortering og nullstilling, «Steget ditt» med pronasjonsguide, sju guider med teasere, eksempelbutikk, siden For butikker,
+åpnet for søkemotorer med nettkart, ikon, delingskort og strukturerte data.
+
+Ingen ekte butikker er koblet på ennå. Alle priser er eksempler, og modellsidene i `sko/` er derfor skjult for søkemotorer.
+
+## Neste steg, i rekkefølge
+
+1. Søkesiden: slå sammen de tre «Endre»-knappene, la filtervinduet lukkes med tilbakeknappen, trykkflater på minst 44 punkter,
+   bedre kontrast på oransje tekst i mørk modus, ny stil på valgte knapper og kort.
+2. Modellsiden: brukerens størrelse og pris øverst.
+3. Modellkatalog fra merkenes egne sider: bruksområde, vekt, dropp og støtte, som merkelapper og filtre.
+4. En størrelsesguide per merke, for eksempel «Hoka størrelsesguide». Det er den beste kilden til søketrafikk nå.
+5. Tegning med tre størrelser side om side, og sjekkliste «slik skal en løpesko sitte».
+6. Når butikkene er koblet på: ekte feeds, og modellsidene åpnes for søkemotorer.
+7. Senere: prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort, flere merker i tabellene,
+   selvhostede skrifter.
