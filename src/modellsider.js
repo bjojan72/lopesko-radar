@@ -120,17 +120,19 @@ ${LANSERT && !demo ? `<link rel="canonical" href="${url}">` : '<meta name="robot
 ${STIL}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/popup.js"></script>
+<script type="module" src="/din-storrelse.js"></script>
 </head>
 <body>
 ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
     <p>Fra <b>${kr(m.lavest)}</b>${spart > 0 ? ` · spar opptil ${kr(spart)}` : ''} · ${m.butikker.length} ${m.butikker.length === 1 ? 'butikk' : 'butikker'}</p>`)}
-<main class="inn2">
+<main class="inn2" data-merke="${esc(m.merke.toLowerCase())}" data-kjonn="${esc(m.kjonn ?? '')}" data-navn="${esc(m.merke)}">
+  <section class="boks din" id="din" hidden></section>
   <section class="boks">
     <h2>Laveste pris i hver størrelse</h2>
     <table class="tabell">
       <thead><tr><th>Str.</th><th>Pris</th><th>Butikk</th><th></th></tr></thead>
       <tbody>${m.storrelser.map((s) => `
-        <tr><td class="nr">${esc(s.t)}</td>
+        <tr id="str-${esc(String(s.eu).replace('.', '-'))}" data-eu="${s.eu}" data-t="${esc(s.t)}" data-pris="${s.pris}" data-butikk="${esc(s.butikk)}" data-frakt="${s.frakt ?? ''}"><td class="nr">${esc(s.t)}</td>
           <td><b>${kr(s.pris)}</b>${s.forpris > s.pris ? ` <s>${kr(s.forpris)}</s>` : ''}${s.bredde === 'bred' ? ' <span class="tag">Bred</span>' : ''}${frakt(s.frakt)}</td>
           <td>${esc(s.butikk)}</td>
           <td><a class="til" href="${esc(s.lenke)}" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>`).join('')}
@@ -336,6 +338,20 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .tabell .nr { font: 800 20px/1 var(--tall); white-space: nowrap; }
   .tabell s { color: var(--soft); font-size: 13px; }
   .frakt { display: block; color: var(--soft); font-size: 12px; }
+  .din { border: 2px solid light-dark(#1F7A6B, #4CC3AC); background: light-dark(#E4F1EE, #17352F); border-radius: 16px; padding: 18px; }
+  .din p { margin: 0; }
+  .din-etikett { font-weight: 600; color: light-dark(#155C50, #7FDCC8); }
+  .din-linje { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px 0 14px; }
+  .din-str { font: 800 52px/1 var(--tall); white-space: nowrap; } .din-str small { font: 600 18px/1 Barlow, sans-serif; color: var(--soft); }
+  .din-pris { text-align: right; } .din-pris b { display: block; font: 800 28px/1.1 var(--tall); } .din-pris small { color: var(--soft); font-size: 14px; }
+  .din-knapp { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 14px; background: #C9432A; color: #fff; font: 800 22px/1 var(--tall); text-decoration: none; }
+  .din-knapp.lys { background: var(--kort); color: var(--ink); border: 1.5px solid light-dark(#1F7A6B, #4CC3AC); font-size: 19px; min-height: 48px; }
+  .din-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 4px; }
+  .din-liten { font-size: 14px; color: var(--soft); margin-top: 10px !important; } .din-liten a { color: inherit; font-weight: 600; }
+  .din-etikett + .din-liten { margin: 4px 0 12px !important; }
+  tr.din-rad td { background: light-dark(#E4F1EE, #17352F); }
+  .din-merke { display: block; margin-top: 4px; font: 600 11px/1 Barlow, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: light-dark(#155C50, #7FDCC8); }
+  tr[id^="str-"] { scroll-margin-top: 90px; }
   .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
   .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
     font: 800 15px/1 var(--tall); padding: 8px 10px; border-radius: 3px; }

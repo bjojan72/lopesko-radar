@@ -49,6 +49,20 @@
   .tabell .nr { font: 800 20px/1 var(--tall); white-space: nowrap; }
   .tabell s { color: var(--soft); font-size: 13px; }
   .frakt { display: block; color: var(--soft); font-size: 12px; }
+  .din { border: 2px solid light-dark(#1F7A6B, #4CC3AC); background: light-dark(#E4F1EE, #17352F); border-radius: 16px; padding: 18px; }
+  .din p { margin: 0; }
+  .din-etikett { font-weight: 600; color: light-dark(#155C50, #7FDCC8); }
+  .din-linje { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px 0 14px; }
+  .din-str { font: 800 52px/1 var(--tall); white-space: nowrap; } .din-str small { font: 600 18px/1 Barlow, sans-serif; color: var(--soft); }
+  .din-pris { text-align: right; } .din-pris b { display: block; font: 800 28px/1.1 var(--tall); } .din-pris small { color: var(--soft); font-size: 14px; }
+  .din-knapp { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 14px; background: #C9432A; color: #fff; font: 800 22px/1 var(--tall); text-decoration: none; }
+  .din-knapp.lys { background: var(--kort); color: var(--ink); border: 1.5px solid light-dark(#1F7A6B, #4CC3AC); font-size: 19px; min-height: 48px; }
+  .din-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 4px; }
+  .din-liten { font-size: 14px; color: var(--soft); margin-top: 10px !important; } .din-liten a { color: inherit; font-weight: 600; }
+  .din-etikett + .din-liten { margin: 4px 0 12px !important; }
+  tr.din-rad td { background: light-dark(#E4F1EE, #17352F); }
+  .din-merke { display: block; margin-top: 4px; font: 600 11px/1 Barlow, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: light-dark(#155C50, #7FDCC8); }
+  tr[id^="str-"] { scroll-margin-top: 90px; }
   .tag { font-size: 12px; font-weight: 600; color: var(--bane); }
   .til { display: inline-block; white-space: nowrap; background: var(--ink); color: var(--kort); text-decoration: none;
     font: 800 15px/1 var(--tall); padding: 8px 10px; border-radius: 3px; }
@@ -78,6 +92,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Saucony Endorphin Speed 5 herre","brand":{"@type":"Brand","name":"Saucony"},"offers":{"@type":"AggregateOffer","priceCurrency":"NOK","lowPrice":1749,"highPrice":1749,"offerCount":1}}</script>
 <script src="/popup.js"></script>
+<script type="module" src="/din-storrelse.js"></script>
 </head>
 <body>
 <div class="toppbar kompakt"><div class="inn">
@@ -104,13 +119,14 @@
     <p>Fra <b>1 749 kr</b> · spar opptil 750 kr · 1 butikk</p>
   </div>
 </header>
-<main class="inn2">
+<main class="inn2" data-merke="saucony" data-kjonn="herre" data-navn="Saucony">
+  <section class="boks din" id="din" hidden></section>
   <section class="boks">
     <h2>Laveste pris i hver størrelse</h2>
     <table class="tabell">
       <thead><tr><th>Str.</th><th>Pris</th><th>Butikk</th><th></th></tr></thead>
       <tbody>
-        <tr><td class="nr">44</td>
+        <tr id="str-44" data-eu="44" data-t="44" data-pris="1749" data-butikk="Eksempelbutikk A" data-frakt="0"><td class="nr">44</td>
           <td><b>1 749 kr</b> <s>2 499 kr</s><span class="frakt">Fri frakt</span></td>
           <td>Eksempelbutikk A</td>
           <td><a class="til" href="/eksempelbutikk/?sko=Saucony+Endorphin+Speed+5+Herre&amp;str=44&amp;pris=1749&amp;butikk=Eksempelbutikk+A" target="_blank" rel="noopener sponsored">Til butikk</a></td></tr>
