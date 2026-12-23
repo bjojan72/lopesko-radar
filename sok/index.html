@@ -37,6 +37,9 @@
   .lapp.ingen { opacity: .45; }
   .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
   .brikker:empty { display: none; }
+  .nullstill { display: block; width: 100%; min-height: 46px; margin: 16px 0 0; border: 1.5px solid var(--linje); border-radius: 12px; background: none; color: var(--ink); font: 600 15.5px Barlow, system-ui, sans-serif; cursor: pointer; }
+  .nullstill[hidden] { display: none; }
+  .brikke:last-child:not(:first-child) { border-style: dashed; }
   .brikke { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 12px; border-radius: 18px; border: 1.5px solid var(--linje);
     background: var(--kort); color: var(--ink); font: 600 14px Barlow, system-ui, sans-serif; cursor: pointer; }
   .brikke .ikon { width: 14px; height: 14px; margin: 0; stroke-width: 2.6; color: var(--soft); }
@@ -250,6 +253,7 @@
     <p class="plagetips" id="stegtekst" style="margin:6px 0 0"></p>
     <div class="lbl">Pris</div>
     <div class="rad" id="frakt"></div>
+    <button type="button" class="nullstill" id="nullstill" hidden>Nullstill filtre</button>
     <button type="button" class="arkvis" id="ark-vis">Vis sko</button>
   </section>
 
@@ -436,6 +440,10 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       ...(valg.steg ? [[STEG.find(([v]) => v === valg.steg)[1], () => { valg.steg = ''; }]] : []),
       ...(valg.frakt ? [['Med frakt', () => { valg.frakt = false; }]] : []),
     ];
+    const nullstill = () => { valg.str = []; valg.bredde = ''; valg.steg = ''; valg.frakt = false; };
+    if (brikker.length > 1) brikker.push(['Nullstill alle', nullstill]);
+    $('nullstill').hidden = !brikker.length;
+    $('nullstill').onclick = () => { nullstill(); lagre(); tegn(); };
     $('brikker').innerHTML = brikker.map(([t], i) => `<button type="button" class="brikke" data-i="${i}" aria-label="Fjern filteret ${esc(t)}">${esc(t)}<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`).join('');
     $('brikker').querySelectorAll('button').forEach((b) => b.onclick = () => { brikker[b.dataset.i][1](); lagre(); tegn(); });
     $('ark-vis').textContent = `Vis ${liste.length} sko`;

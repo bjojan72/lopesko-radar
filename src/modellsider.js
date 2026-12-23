@@ -175,13 +175,31 @@ ${STIL}
 <body>
 ${topp(demo, '../', `<h1>Alle løpesko</h1><p>${modeller.length} modeller · priser fra ${datoTekst(dato)}</p>`)}
 <main class="inn2">
-  ${[...perMerke].map(([merke, liste]) => `<section class="boks">
+  <label class="sorter">Sorter<select id="sorter">
+    <option value="merke">Merke A til Å</option><option value="lav">Laveste pris</option><option value="hoy">Høyeste pris</option><option value="spart">Mest spart i kroner</option><option value="navn">Navn A til Å</option>
+  </select></label>
+  <section class="boks" id="flat" hidden><ul class="butikker">${modeller.map((m) => `
+      <li data-pris="${m.lavest}" data-spart="${Math.max(0, m.forpris - m.lavest)}" data-navn="${esc(tittelFor(m))}"><a class="modell" href="${m.nokkel}/">${esc(tittelFor(m))}</a><span class="fra">${m.forpris > m.lavest ? `<small>spar ${kr(m.forpris - m.lavest)}</small> ` : ''}fra <b>${kr(m.lavest)}</b></span></li>`).join('')}
+  </ul></section>
+  ${[...perMerke].map(([merke, liste]) => `<section class="boks merkegruppe">
     <h2>${esc(merke)}</h2>
     <ul class="butikker">${liste.map((m) => `
       <li><a class="modell" href="${m.nokkel}/">${esc(tittelFor(m))}</a><span class="fra">fra <b>${kr(m.lavest)}</b></span></li>`).join('')}
     </ul>
   </section>`).join('\n  ')}
 </main>
+<script>
+  const velg = document.getElementById('sorter'), flat = document.getElementById('flat'), ul = flat.querySelector('ul');
+  const regler = { lav: (a, b) => a.dataset.pris - b.dataset.pris, hoy: (a, b) => b.dataset.pris - a.dataset.pris, spart: (a, b) => b.dataset.spart - a.dataset.spart, navn: (a, b) => a.dataset.navn.localeCompare(b.dataset.navn, 'nb') };
+  function sorter() {
+    const v = velg.value, gruppert = v === 'merke';
+    flat.hidden = gruppert; document.querySelectorAll('.merkegruppe').forEach((el) => el.hidden = !gruppert);
+    if (!gruppert) [...ul.children].sort(regler[v]).forEach((li) => ul.appendChild(li));
+    try { localStorage.setItem('skoop:sorter-alle', v); } catch {}
+  }
+  try { const v = localStorage.getItem('skoop:sorter-alle'); if (v && (v === 'merke' || regler[v])) velg.value = v; } catch {}
+  velg.onchange = sorter; sorter();
+</script>
 </body>
 </html>
 `;
@@ -299,6 +317,10 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .bane .inn { position: relative; max-width: 900px; margin: 0 auto; padding: 14px 16px 22px; }
   .topplinje { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .logo { font: 800 24px/1 var(--tall); text-decoration: none; }
+  .sorter { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 0 0 14px; }
+  .sorter select { flex: 1; max-width: 280px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 500 16px Barlow, system-ui, sans-serif; }
+  .fra small { display: block; text-align: right; color: light-dark(#1F7A6B, #4CC3AC); font-weight: 600; font-size: 14px; }
+  #flat .fra { text-align: right; flex: none; }
   .lenker { display: flex; gap: 12px; align-items: center; font-weight: 600; font-size: 14px; }
   .demo { background: #fff; color: var(--bane-mork); padding: 5px 9px; border-radius: 4px; font-size: 13px; }
   .bane h1 { font: 800 clamp(32px, 8vw, 52px)/1.02 var(--tall); margin: 22px 0 6px; }

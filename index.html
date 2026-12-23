@@ -119,6 +119,8 @@
   .band.mork h3 { margin: 0 0 6px; font-size: 19px; } .band.mork p { margin: 0; color: #B9BCC2; }
   .band.mork a { color: #F1F0EC; text-decoration-color: #F0765A; }
   .band.mork footer { border-top-color: #2E3136; color: #A7AAB0; margin-top: 40px; }
+  .startpany { display: block; margin: 12px auto 0; border: 0; background: none; color: var(--soft); font: 600 14.5px Barlow, sans-serif; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; cursor: pointer; }
+  .startpany[hidden] { display: none; }
   .svartittel { font: 800 24px/1.1 var(--tall); margin: 4px 0 10px; }
   .fliser { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .flis { border: 1.5px solid var(--linje); border-radius: 14px; padding: 10px 6px 9px; text-align: center; display: flex; flex-direction: column; gap: 2px; animation: opp .28s ease both; }
@@ -203,6 +205,7 @@
         <div class="chips" id="p-plager" role="group" aria-labelledby="p-plag-lbl"></div>
         <p class="plagetips" id="p-tips"></p>
         </details>
+        <button type="button" class="startpany" id="p-nullstill" hidden>Start på nytt</button>
         <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
         <p class="liten" style="text-align:left">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>
       </form>
@@ -329,10 +332,12 @@ function tegn() {
       + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
+  $('p-nullstill').hidden = !(p.merke || p.passform || p.plager.length || p.flere.length);
 }
 $('p-tips').textContent = PLAGETIPS;
 fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
 fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
+$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', str: 44, passform: '', plager: [], flere: [] }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
 $('p-merke').onchange = (e) => { p.merke = e.target.value; tegn(); };
 $('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
 $('p-ga').onclick = () => {
