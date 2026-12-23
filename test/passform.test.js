@@ -160,3 +160,10 @@ test('Flere sko: merker med offisiell fotlengde styrer, anslag teller bare alene
   assert.equal(snitt.mm, 271.5);
   assert.ok(fotFraSko({ merke: 'adidas', str: 44, passform: 'liten' }).mm > 271);
 });
+
+test('Forsiden beholder bekreftelsen for Google Search Console', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  // Fjernes denne linjen, mister Skoop eierskapet i Search Console.
+  assert.match(html, /<meta name="google-site-verification" content="[\w-]{20,}">/);
+});
