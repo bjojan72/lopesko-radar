@@ -1,10 +1,12 @@
 // Viser brukerens egen størrelse øverst på modellsiden, regnet fra skoen de la inn på forsiden eller i søket.
 // Leser bare det som ligger lagret i nettleseren. Ingenting sendes noe sted.
-import { storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, visStr } from '/src/passform.js';
+import { storrelseIMerke, storrelseForFot, storrelserFor, storrelseFraSvar, MERKER_MED_TABELL, MERKENAVN, visEu, visStr } from '/src/passform.js';
 
 const boks = document.getElementById('din');
 const hoved = document.querySelector('main[data-merke]');
-if (boks && hoved) {
+if (boks && hoved) { const tegn = () => {
+  document.querySelectorAll('tr.din-rad').forEach((tr) => tr.classList.remove('din-rad'));
+  document.querySelectorAll('.din-merke').forEach((x) => x.remove());
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const merke = hoved.dataset.merke, kjonn = hoved.dataset.kjonn, navn = MERKENAVN[hoved.dataset.merke] || hoved.dataset.navn;
   let valg = {};
@@ -14,7 +16,17 @@ if (boks && hoved) {
   const harTabell = MERKER_MED_TABELL.includes(merke);
 
   let r = null, grunn = '', etikett = `Din størrelse i ${navn}`;
-  if (harTabell && valg.fotCm) { r = storrelseForFot(valg.fotCm * 10, merke, { kjonn }); grunn = `Regnet fra foten din på ${valg.fotCm.toLocaleString('nb-NO')} cm.`; }
+  // Har løperen selv sagt hvordan akkurat denne skoen sitter, er det det beste vi vet.
+  let sitter = null;
+  try { sitter = (JSON.parse(localStorage.getItem('skoop:sitter')) || {})[hoved.dataset.slug] || null; } catch {}
+  if (sitter) {
+    const eu = storrelseFraSvar(sitter, storrelserFor(merke, kjonn));
+    if (eu) {
+      r = { eu }; etikett = 'Din størrelse i denne skoen';
+      grunn = `Du har sagt at denne skoen i ${visEu(sitter.str)} ${{ liten: 'er for liten', stor: 'er for stor' }[sitter.svar] || 'passer'}.`;
+    }
+  }
+  if (!r && harTabell && valg.fotCm) { r = storrelseForFot(valg.fotCm * 10, merke, { kjonn }); grunn = `Regnet fra foten din på ${valg.fotCm.toLocaleString('nb-NO')} cm.`; }
   if (!r && harTabell && sko) {
     r = storrelseIMerke(sko, merke, { kjonn });
     const pass = { liten: 'er litt for liten', stor: 'er litt for stor' }[sko.passform] || 'passer';
@@ -22,7 +34,7 @@ if (boks && hoved) {
   }
   if (!r && Array.isArray(valg.str) && valg.str.length === 1 && !sko && !valg.fotCm) { r = { eu: Number(valg.str[0]) }; grunn = 'Størrelsen du valgte i søket.'; etikett = `Størrelsen du søkte på, i ${navn}`; }
 
-  const endre = '<a href="/">Endre</a>';
+  const endre = sitter && r ? '<a href="#sitter">Endre</a>' : '<a href="/">Endre</a>';
   if (!r && sko && !harTabell) {
     boks.innerHTML = `<p class="din-liten"><b>Vi har ikke størrelsestabellen til ${esc(navn)} ennå,</b> så vi kan ikke regne ut størrelsen din her. Velg størrelse i listen under.</p>`;
   } else if (!r) {
@@ -48,4 +60,4 @@ if (boks && hoved) {
     }
   }
   boks.hidden = false;
-}
+}; tegn(); addEventListener('skoop:sitter', tegn); }

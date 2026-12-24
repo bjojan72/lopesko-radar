@@ -177,3 +177,22 @@ export function merkeliste(bare = () => true) {
   return n.length > 1 ? `${n.slice(0, -1).join(', ')} og ${n.at(-1)}` : (n[0] ?? '');
 }
 export const MERKER_MED_ANSLAG = MERKER_MED_TABELL.filter((m) => FOTLENGDE[m].anslag);
+
+/** Størrelsene et merke lager, stigende. Merker uten tabell får hele og halve fra 35 til 50. */
+export function storrelserFor(merke, kjonn) {
+  const t = FOTLENGDE[String(merke || '').toLowerCase()];
+  const kilde = t && ((kjonn === 'dame' && t.dame) || t.mm);
+  if (kilde) return Object.keys(kilde).map(Number).sort((a, b) => a - b);
+  return Array.from({ length: 31 }, (_, i) => 35 + i / 2);
+}
+
+/**
+ * Størrelsen løperen bør ha i en modell de selv har prøvd: samme når den passer,
+ * ett trinn opp når den er for liten, ett trinn ned når den er for stor.
+ */
+export function storrelseFraSvar({ str, svar }, liste) {
+  const i = liste.findIndex((x) => Math.abs(x - str) < 0.05);
+  if (i < 0) return null;
+  const j = svar === 'liten' ? i + 1 : svar === 'stor' ? i - 1 : i;
+  return liste[j] ?? null;
+}

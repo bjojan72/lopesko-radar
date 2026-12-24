@@ -121,11 +121,12 @@ ${STIL}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <script src="/popup.js"></script>
 <script type="module" src="/din-storrelse.js"></script>
+<script type="module" src="/sitter.js"></script>
 </head>
 <body>
 ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
     <p>Fra <b>${kr(m.lavest)}</b>${spart > 0 ? ` · spar opptil ${kr(spart)}` : ''} · ${m.butikker.length} ${m.butikker.length === 1 ? 'butikk' : 'butikker'}</p>`)}
-<main class="inn2" data-merke="${esc(m.merke.toLowerCase())}" data-kjonn="${esc(m.kjonn ?? '')}" data-navn="${esc(m.merke)}">
+<main class="inn2" data-merke="${esc(m.merke.toLowerCase())}" data-kjonn="${esc(m.kjonn ?? '')}" data-navn="${esc(m.merke)}" data-slug="${esc(m.nokkel)}">
   <section class="boks din" id="din" hidden></section>
   <section class="boks">
     <h2>Laveste pris i hver størrelse</h2>
@@ -153,6 +154,7 @@ ${topp(demo, '../../', `<h1>${esc(tittel)}</h1>
         <a class="til" href="${esc(b.lenke)}" target="_blank" rel="noopener sponsored">Fra ${kr(b.pris)}</a></li>`).join('')}
     </ul>
   </section>
+  <section class="boks sitter" id="sitter" hidden></section>
   <footer>Prisene er hentet ${datoTekst(dato)} og kan ha endret seg. Lenkene kan være affiliatelenker. Kjøper du noe, kan Skoop få en liten provisjon. Det koster deg ingenting og påvirker aldri rekkefølgen.<div style="margin-top:.6em;opacity:.75">© 2026 Skoop · skooper.no</div></footer>
 </main>
 </body>
@@ -349,6 +351,16 @@ const STIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
   .din-valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 4px; }
   .din-liten { font-size: 14px; color: var(--soft); margin-top: 10px !important; } .din-liten a { color: inherit; font-weight: 600; }
   .din-etikett + .din-liten { margin: 4px 0 12px !important; }
+  .sitter h2 { margin: 0 0 4px; } .sitter p { margin: 0 0 12px; color: var(--soft); font-size: 15px; }
+  .sitter label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .sitter select { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--linje); background: var(--bg); color: var(--ink); font: 600 17px Barlow, sans-serif; margin-bottom: 14px; }
+  .sitter-valg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sitter-valg button, .sitter-apne { min-height: 48px; border-radius: 12px; border: 1.5px solid var(--linje); background: var(--bg); color: var(--ink); font: 600 16px Barlow, sans-serif; cursor: pointer; }
+  .sitter-apne { width: 100%; }
+  .sitter-valg button[aria-pressed="true"] { border-color: light-dark(#1F7A6B, #4CC3AC); background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); }
+  .sitter-valg button:disabled { opacity: .45; cursor: default; }
+  .sitter .takk { margin: 12px 0 0; color: light-dark(#155C50, #7FDCC8); font-weight: 600; }
+  .sitter .fjern { background: none; border: 0; padding: 0; color: var(--soft); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
   tr.din-rad td { background: light-dark(#E4F1EE, #17352F); }
   .din-merke { display: block; margin-top: 4px; font: 600 11px/1 Barlow, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: light-dark(#155C50, #7FDCC8); }
   tr[id^="str-"] { scroll-margin-top: 90px; }

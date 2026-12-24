@@ -213,3 +213,14 @@ test('Underlag og bruk kommer fra katalogen, og ukjente modeller får ingen merk
     assert.ok(e.underlag.every((x) => u.has(x)) && e.bruk.every((x) => b.has(x)), tittel);
   }
 });
+
+test('Eget svar om en sko gir samme størrelse, ett trinn opp eller ett trinn ned', async () => {
+  const { storrelserFor, storrelseFraSvar } = await import('../src/passform.js');
+  const adidas = storrelserFor('adidas', 'herre');
+  assert.ok(adidas.includes(44) && adidas.some((x) => Math.abs(x - 44.67) < 0.05));
+  assert.equal(storrelseFraSvar({ str: 44, svar: 'passe' }, adidas), 44);
+  assert.ok(Math.abs(storrelseFraSvar({ str: 44, svar: 'liten' }, adidas) - 44.67) < 0.05);
+  assert.ok(Math.abs(storrelseFraSvar({ str: 44, svar: 'stor' }, adidas) - 43.33) < 0.05);
+  assert.deepEqual(storrelserFor('ukjent merke').slice(0, 3), [35, 35.5, 36]);
+  assert.equal(storrelseFraSvar({ str: 12, svar: 'passe' }, adidas), null);
+});

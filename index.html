@@ -80,7 +80,9 @@
   .faner { display: flex; gap: 6px; margin-bottom: 14px; }
   .faner.modus { margin-bottom: 8px; }
   #p-fot input { width: 100%; min-height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 800 24px/1 var(--tall); }
-  #p-fot label { display: block; font-weight: 600; }
+  #p-fot label, #p-direkte label { display: block; font-weight: 600; }
+  #p-direkte select { width: 100%; margin-top: 6px; }
+  .faner.modus button { padding-left: 6px; padding-right: 6px; font-size: 15px; }
   .fothjelp { font-size: 14px; color: var(--soft); margin: 8px 0 4px; }
   .kryss { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 14.5px; line-height: 1.4; }
   .brukSko { display: inline-block; margin-top: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 600 15px Barlow, sans-serif; cursor: pointer; }
@@ -206,6 +208,10 @@
           <label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="for eksempel 27,1"></label>
           <p class="fothjelp">Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten</a></p>
         </div>
+        <div id="p-direkte" hidden>
+          <label>Størrelse<select id="p-dstr"></select></label>
+          <p class="fothjelp">Du får sko i denne størrelsen i alle merker. Merkene er ulike i størrelsen, så svaret blir sikrere fra en sko du har eller fra foten.</p>
+        </div>
         <div id="p-sko">
         <div class="felt2">
           <label>Merke<select id="p-merke"></select></label>
@@ -309,7 +315,8 @@ if (!Array.isArray(p.plager)) p.plager = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
 if (!Array.isArray(p.flere)) p.flere = [];
 p.fotCm = valg.fotCm || null;
-p.modus = valg.fotCm ? 'fot' : 'sko';
+p.dstr = Array.isArray(valg.str) && valg.str.length === 1 ? Number(valg.str[0]) : 44;
+p.modus = valg.fotCm ? 'fot' : !valg.minSko && Array.isArray(valg.str) && valg.str.length === 1 ? 'str' : 'sko';
 const sko = () => ({ merke: p.merke, str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
 if (valg.kjonn) p.kjonn = valg.kjonn;
 const NAVN = MERKENAVN;
@@ -322,16 +329,17 @@ function fyll(el, liste, valgt) {
   el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join('');
 }
 function tegn() {
-  knapper($('p-modus'), [['sko', 'Fra en sko jeg har'], ['fot', 'Fra foten min']], (v) => p.modus === v, (v) => p.modus = v);
+  knapper($('p-modus'), [['sko', 'En sko jeg har'], ['fot', 'Foten min'], ['str', 'Vet størrelsen']], (v) => p.modus === v, (v) => p.modus = v);
   knapper($('p-kjonn'), [['herre', 'Herre'], ['dame', 'Dame']], (v) => p.kjonn === v, (v) => p.kjonn = v);
   const fot = p.modus === 'fot';
-  $('p-fot').hidden = !fot; $('p-sko').hidden = fot;
-  $('p-tittel').textContent = fot ? 'Hvor lang er foten din?' : 'Hvilken løpesko bruker du nå?';
+  const direkte = p.modus === 'str';
+  $('p-fot').hidden = !fot; $('p-sko').hidden = fot || direkte; $('p-direkte').hidden = !direkte;
+  $('p-tittel').textContent = fot ? 'Hvor lang er foten din?' : direkte ? 'Hvilken størrelse bruker du?' : 'Hvilken løpesko bruker du nå?';
   if (fot && document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ?? '';
   knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
   knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
   const harSko = p.merke && p.passform;
-  const klar = fot ? Boolean(p.fotCm) : harSko;
+  const klar = direkte ? true : fot ? Boolean(p.fotCm) : harSko;
   // Flere sko gir sikrere svar: vi regner fra alle, og stoler mest på merkene med offisiell fotlengde.
   $('p-flere').innerHTML = !harSko ? '' : p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div>
       <div class="felt3"><select data-i="${i}" data-felt="merke" aria-label="Merke">${[['', 'Velg merke'], ...MERKER.filter((m) => NAVN[m.toLowerCase()]).map((m) => [m, m])].map(([v, t]) => `<option value="${esc(v)}"${v === x.merke ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
@@ -341,8 +349,10 @@ function tegn() {
   $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; tegn(); });
   $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
   if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', str: p.str, passform: 'passe' }); tegn(); };
-  const a = !fot && klar && anbefaling(sko());
-  if (fot && !klar) {
+  const a = !fot && !direkte && klar && anbefaling(sko());
+  if (direkte) {
+    $('p-svar').innerHTML = '';
+  } else if (fot && !klar) {
     $('p-svar').innerHTML = '<p class="merker" style="margin:0">Skriv inn fotlengden, så regner vi ut størrelsen din i hvert merke.</p>';
   } else if (fot) {
     const mm = p.fotCm * 10;
@@ -388,6 +398,8 @@ function tegn() {
 $('p-tips').textContent = PLAGETIPS;
 fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
 fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
+fyll($('p-dstr'), STR.map((n) => [n, visStr(n)]), p.dstr);
+$('p-dstr').onchange = (e) => { p.dstr = Number(e.target.value); tegn(); };
 $('p-nullstill').onclick = () => { Object.assign(p, { merke: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko' }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
 $('p-merke').onchange = (e) => { p.merke = e.target.value; tegn(); };
 $('p-fotcm').oninput = (e) => { const cm = Number(String(e.target.value).replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; tegn(); };
@@ -395,6 +407,10 @@ $('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
 $('p-ga').onclick = () => {
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
+  if (p.modus === 'str') {
+    try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, str: [p.dstr], minSko: null, fotCm: null, bredde: '' })); } catch {}
+    return;
+  }
   if (p.modus === 'fot') {
     if (!p.fotCm) return;
     try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, fotCm: p.fotCm })); } catch {}
