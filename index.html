@@ -78,6 +78,14 @@
     background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; min-height: 50px; }
   .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
   .faner { display: flex; gap: 6px; margin-bottom: 14px; }
+  .faner.modus { margin-bottom: 8px; }
+  #p-fot input { width: 100%; min-height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 800 24px/1 var(--tall); }
+  #p-fot label { display: block; font-weight: 600; }
+  .fothjelp { font-size: 14px; color: var(--soft); margin: 8px 0 4px; }
+  .kryss { border-radius: 12px; padding: 10px 12px; margin: 10px 0 0; font-size: 14.5px; line-height: 1.4; }
+  .brukSko { display: inline-block; margin-top: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 12px; background: none; color: inherit; font: 600 15px Barlow, sans-serif; cursor: pointer; }
+  .kryss.ok { background: light-dark(#E4F1EE, #17352F); color: light-dark(#155C50, #7FDCC8); }
+  .kryss.obs { background: light-dark(#FBEDE9, #3A1F18); color: light-dark(#8A2A18, #F6B3A3); }
   .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 14px; }
   .faner button, .chips button { min-height: 48px; border: 1.5px solid var(--linje); background: var(--kort); color: var(--ink);
     border-radius: 12px; font: 600 15px Barlow, system-ui, sans-serif; cursor: pointer; padding: 6px 10px; }
@@ -190,9 +198,15 @@
 </header>
 <div class="inn overlapp"><div class="helt">
       <form class="pass" id="pass" onsubmit="return false">
-        <h2>Hvilken løpesko bruker du nå?</h2>
+        <h2 id="p-tittel">Hvilken løpesko bruker du nå?</h2>
         <p class="hjelp">Ingen konto. Svaret lagres bare på telefonen din.</p>
+        <div class="faner modus" id="p-modus" role="group" aria-label="Regn fra"></div>
         <div class="faner" id="p-kjonn" role="group" aria-label="Sko for"></div>
+        <div id="p-fot" hidden>
+          <label>Fotlengde i cm<input id="p-fotcm" type="text" inputmode="decimal" autocomplete="off" placeholder="for eksempel 27,1"></label>
+          <p class="fothjelp">Mål den lengste foten, stående, om kvelden. <a href="guide/mal-foten/">Slik måler du foten</a></p>
+        </div>
+        <div id="p-sko">
         <div class="felt2">
           <label>Merke<select id="p-merke"></select></label>
           <label>Størrelse<select id="p-str"></select></label>
@@ -200,6 +214,7 @@
         <label id="p-pass-lbl">Hvordan passer den?</label>
         <div class="chips tre" id="p-pass" role="group" aria-labelledby="p-pass-lbl"></div>
         <div id="p-flere"></div>
+        </div>
         <div class="svar" id="p-svar" aria-live="polite"></div>
         <a class="knapp" id="p-ga" href="sok/" aria-disabled="true"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px;margin-right:8px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Vis sko som passer meg</a>
         <details class="mer"><summary>Noe som plager? <span>Få et tips til</span></summary>
@@ -208,7 +223,6 @@
         <p class="plagetips" id="p-tips"></p>
         </details>
         <button type="button" class="startpany" id="p-nullstill" hidden>Start på nytt</button>
-        <p class="liten">Har du målt foten? <a href="guide/mal-foten/">Slik måler du foten</a></p>
         <p class="liten" style="text-align:left">Anbefalingen bygger på merkenes egne størrelsestabeller og gir deg større sjanse for riktig passform. Passer skoen likevel ikke, har du 14 dagers angrerett etter angrerettloven når du handler på nett. Vi anbefaler at du også sjekker butikkens egne regler for retur.</p>
       </form>
 </div></div>
@@ -282,7 +296,7 @@
 </div></div>
 </main>
 <script type="module">
-import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
+import { LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu } from './src/passform.js';
 const LAGRING = 'skoop:valg';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -294,6 +308,8 @@ const p = { kjonn: valg.kjonn || 'herre', merke: '', str: 44, passform: '', plag
 if (!Array.isArray(p.plager)) p.plager = [];
 if (p.passform === 'vrist') { p.passform = 'passe'; if (!p.plager.includes('vrist')) p.plager.push('vrist'); }
 if (!Array.isArray(p.flere)) p.flere = [];
+p.fotCm = valg.fotCm || null;
+p.modus = valg.fotCm ? 'fot' : 'sko';
 const sko = () => ({ merke: p.merke, str: p.str, passform: p.passform, plager: p.plager, flere: p.flere.filter((x) => x.merke && x.passform) });
 if (valg.kjonn) p.kjonn = valg.kjonn;
 const NAVN = MERKENAVN;
@@ -306,12 +322,18 @@ function fyll(el, liste, valgt) {
   el.innerHTML = liste.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(valgt) ? ' selected' : ''}>${esc(t)}</option>`).join('');
 }
 function tegn() {
+  knapper($('p-modus'), [['sko', 'Fra en sko jeg har'], ['fot', 'Fra foten min']], (v) => p.modus === v, (v) => p.modus = v);
   knapper($('p-kjonn'), [['herre', 'Herre'], ['dame', 'Dame']], (v) => p.kjonn === v, (v) => p.kjonn = v);
+  const fot = p.modus === 'fot';
+  $('p-fot').hidden = !fot; $('p-sko').hidden = fot;
+  $('p-tittel').textContent = fot ? 'Hvor lang er foten din?' : 'Hvilken løpesko bruker du nå?';
+  if (fot && document.activeElement !== $('p-fotcm')) $('p-fotcm').value = p.fotCm ?? '';
   knapper($('p-pass'), LENGDE, (v) => p.passform === v, (v) => p.passform = v);
   knapper($('p-plager'), PLAGER, (v) => p.plager.includes(v), (v) => { p.plager = p.plager.includes(v) ? p.plager.filter((x) => x !== v) : [...p.plager, v]; });
-  const klar = p.merke && p.passform;
+  const harSko = p.merke && p.passform;
+  const klar = fot ? Boolean(p.fotCm) : harSko;
   // Flere sko gir sikrere svar: vi regner fra alle, og stoler mest på merkene med offisiell fotlengde.
-  $('p-flere').innerHTML = !klar ? '' : p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div>
+  $('p-flere').innerHTML = !harSko ? '' : p.flere.map((x, i) => `<div class="ekstra"><div class="ekstrahode"><b>Sko ${i + 2}</b><button type="button" class="fjern" data-fjern="${i}" aria-label="Fjern sko ${i + 2}">Fjern</button></div>
       <div class="felt3"><select data-i="${i}" data-felt="merke" aria-label="Merke">${[['', 'Velg merke'], ...MERKER.filter((m) => NAVN[m.toLowerCase()]).map((m) => [m, m])].map(([v, t]) => `<option value="${esc(v)}"${v === x.merke ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>
       <select data-i="${i}" data-felt="str" aria-label="Størrelse">${STR.map((n) => `<option value="${n}"${n === x.str ? ' selected' : ''}>${esc(visStr(n))}</option>`).join('')}</select>
       <select data-i="${i}" data-felt="passform" aria-label="Hvordan passer den?">${LENGDE.map(([v, t]) => `<option value="${esc(v)}"${v === x.passform ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`).join('')
@@ -319,8 +341,31 @@ function tegn() {
   $('p-flere').querySelectorAll('select').forEach((el) => el.onchange = () => { const x = p.flere[el.dataset.i]; x[el.dataset.felt] = el.dataset.felt === 'str' ? Number(el.value) : el.value; tegn(); });
   $('p-flere').querySelectorAll('[data-fjern]').forEach((el) => el.onclick = () => { p.flere.splice(Number(el.dataset.fjern), 1); tegn(); });
   if ($('p-leggtil')) $('p-leggtil').onclick = () => { p.flere.push({ merke: '', str: p.str, passform: 'passe' }); tegn(); };
-  const a = klar && anbefaling(sko());
-  if (!a) {
+  const a = !fot && klar && anbefaling(sko());
+  if (fot && !klar) {
+    $('p-svar').innerHTML = '<p class="merker" style="margin:0">Skriv inn fotlengden, så regner vi ut størrelsen din i hvert merke.</p>';
+  } else if (fot) {
+    const mm = p.fotCm * 10;
+    const treff = MERKER_MED_TABELL.map((m) => [m, storrelseForFot(mm, m, { kjonn: p.kjonn })]).filter(([, r]) => r);
+    const anslag = treff.some(([, r]) => r.anslag);
+    // Kryssjekk: har brukeren også lagt inn en sko, skal målingen og skoen gi omtrent samme størrelse i det merket.
+    let kryss = '';
+    const m0 = harSko && p.merke.toLowerCase();
+    const fraFot = m0 && MERKER_MED_TABELL.includes(m0) && storrelseForFot(mm, m0, { kjonn: p.kjonn });
+    if (fraFot) {
+      const fraSko = anbefaling(sko()).str, d = fraFot.eu - fraSko, n = NAVN[m0] || p.merke;
+      kryss = Math.abs(d) <= 0.7
+        ? `<p class="kryss ok"><b>Stemmer.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(n)}, og det passer med skoen du la inn.</p>`
+        : `<p class="kryss obs"><b>Målingen og skoen din gir ulike svar.</b> Målingen gir ${esc(visEu(fraFot.eu))} i ${esc(n)}, skoen du la inn tilsier ${esc(visStr(fraSko))}. Mål gjerne en gang til. ${d > 0 ? 'Liker du at skoene sitter tett, er skoen din det beste målet.' : 'Liker du god plass, er skoen din det beste målet.'} <button type="button" class="brukSko" id="p-bruksko">Regn fra skoen min</button></p>`;
+    }
+    const flis = (navn, str, ca, min) => `<div class="flis${min ? ' min' : ''}"><span>${esc(navn)}</span><b>${ca ? '<i>ca.</i> ' : ''}${esc(str)}</b>${min ? '<em>Foten din</em>' : ''}</div>`;
+    $('p-svar').innerHTML = `<h3 class="svartittel">Din størrelse i hvert merke</h3>`
+      + `<div class="fliser">${flis('Fotlengde', p.fotCm.toLocaleString('nb-NO') + ' cm', false, true)}${treff.map(([m, r]) => flis(NAVN[m] || m, visEu(r.eu), r.anslag)).join('')}</div>`
+      + kryss
+      + '<p class="merker">Størrelsen er den merket selv lager for en fot på denne lengden. Tåplassen er allerede regnet inn.</p>'
+      + (anslag ? '<p class="merker" style="font-size:13.5px"><i>ca.</i> betyr anslag. Ikke alle merker oppgir fotlengde selv, så svaret kan avvike med en halv størrelse.</p>' : '');
+    if ($('p-bruksko')) $('p-bruksko').onclick = () => { p.modus = 'sko'; tegn(); };
+  } else if (!a) {
     $('p-svar').innerHTML = '<p class="merker" style="margin:0">Velg merke, størrelse og hvordan skoen passer.</p>';
   } else {
     const treff = MERKER_MED_TABELL
@@ -338,21 +383,27 @@ function tegn() {
       + (a.rad.length ? `<ul class="radliste">${a.rad.map((r) => `<li><b>${esc(r.navn)}:</b> ${esc(r.rad).replace(/hællåsknyting/gi, '<a href="guide/haellas/">$&</a>')}</li>`).join('')}<li class="lege">${esc(LEGERAD)}</li></ul>` : '');
   }
   $('p-ga').setAttribute('aria-disabled', klar ? 'false' : 'true');
-  $('p-nullstill').hidden = !(p.merke || p.passform || p.plager.length || p.flere.length);
+  $('p-nullstill').hidden = !(p.merke || p.passform || p.plager.length || p.flere.length || p.fotCm);
 }
 $('p-tips').textContent = PLAGETIPS;
 fyll($('p-merke'), [['', 'Velg merke'], ...MERKER.map((m) => [m, m]), ['annet', 'Annet merke']], p.merke);
 fyll($('p-str'), STR.map((n) => [n, visStr(n)]), p.str);
-$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', str: 44, passform: '', plager: [], flere: [] }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
+$('p-nullstill').onclick = () => { Object.assign(p, { merke: '', str: 44, passform: '', plager: [], flere: [], fotCm: null, modus: 'sko' }); $('p-merke').value = ''; $('p-str').value = '44'; tegn(); };
 $('p-merke').onchange = (e) => { p.merke = e.target.value; tegn(); };
+$('p-fotcm').oninput = (e) => { const cm = Number(String(e.target.value).replace(',', '.')); p.fotCm = cm >= 18 && cm <= 34 ? Math.round(cm * 10) / 10 : null; tegn(); };
 $('p-str').onchange = (e) => { p.str = Number(e.target.value); tegn(); };
 $('p-ga').onclick = () => {
-  if (!(p.merke && p.passform)) return;
   // Legger til ved siden av det som er lagret fra før, sletter aldri gamle valg.
   let lagret = {}; try { lagret = JSON.parse(localStorage.getItem(LAGRING)) || {}; } catch {}
+  if (p.modus === 'fot') {
+    if (!p.fotCm) return;
+    try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, fotCm: p.fotCm })); } catch {}
+    return;
+  }
+  if (!(p.merke && p.passform)) return;
   const minSko = sko();
   const a = anbefaling(minSko);
-  try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, minSko, str: [a.str], bredde: a.bredde })); } catch {}
+  try { localStorage.setItem(LAGRING, JSON.stringify({ ...lagret, kjonn: p.kjonn, minSko, str: [a.str], bredde: a.bredde, fotCm: null })); } catch {}
 };
 tegn();
 </script>
