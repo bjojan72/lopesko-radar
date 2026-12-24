@@ -70,17 +70,17 @@
   .helt { display: grid; gap: 24px; align-items: start; }
   @media (min-width: 900px) { .helt { grid-template-columns: 1.05fr .95fr; gap: 40px; } .overlapp .helt { grid-template-columns: 1fr; max-width: 560px; } }
   /* Passformskortet */
-  .pass { background: var(--kort); color: var(--ink); border-radius: 20px; padding: 20px 18px; border: 1px solid var(--linje); box-shadow: 0 1px 2px rgba(22,24,29,.06), 0 18px 40px -18px rgba(22,24,29,.35); }
-  .pass h2 { font-size: 28px; margin: 0 0 4px; }
+  .pass { background: var(--kort); color: var(--ink); border-radius: 20px; padding: 20px 18px; border: 1px solid var(--linje); border-top: 5px solid #C9432A; box-shadow: 0 1px 2px rgba(22,24,29,.06), 0 18px 40px -18px rgba(22,24,29,.35); }
+  .pass h2 { font-size: 36px; line-height: 1.02; margin: 0 0 8px; text-wrap: balance; }
+  .pass .merkelapp { display: inline-block; margin: 0 0 10px; padding: 5px 10px; border-radius: 999px; background: light-dark(#FBEDE9,#3A1F18); color: light-dark(#A5321C,#F6B3A3); font: 700 12.5px/1 Barlow, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
   .pass .hjelp { color: var(--soft); font-size: 15px; margin: 0 0 14px; }
   .pass label { display: block; font-weight: 600; font-size: 14px; color: var(--soft); }
   .pass select { width: 100%; min-height: 48px; margin-top: 4px; font: 500 17px Barlow, system-ui, sans-serif; color: var(--ink);
     background: var(--kort); border: 1.5px solid var(--linje); border-radius: 12px; padding: 0 12px; min-height: 50px; }
   .felt2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .snarveier { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
-  .snarveier a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 60px; padding: 8px 14px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.55); background: rgba(255,255,255,.1); color: #fff; text-decoration: none; }
-  .snarveier a.hoved { background: #fff; border-color: #fff; color: #1A1C20; }
-  .snarveier b { font-size: 16.5px; } .snarveier span { font-size: 13.5px; line-height: 1.3; opacity: .85; }
+  .snarveier { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .snarveier a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.45); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .snarveier a::after { content: "→"; opacity: .8; }
   .faner { display: flex; gap: 6px; margin-bottom: 14px; }
   .faner.modus { margin-bottom: 8px; }
   #p-fot input { width: 100%; min-height: 52px; margin-top: 6px; padding: 0 14px; border: 1.5px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--ink); font: 800 24px/1 var(--tall); }
@@ -201,13 +201,14 @@
     <p class="lead">Si hvilken sko du har, mål foten eller velg størrelse. Vi finner størrelsen din i hvert merke og laveste pris i norske nettbutikker.</p>
     <p class="tillit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Laveste pris er faktisk laveste pris.</b> Ingen butikk kan betale seg til høyere plassering.</span></p>
     <nav class="snarveier" aria-label="Andre veier inn">
-      <a class="hoved" href="sko/?sorter=spart"><b>Se tilbudene nå</b><span>Størst rabatt først</span></a>
-      <a href="guide/velg-lopesko/"><b>Første løpesko?</b><span>Slik velger du riktig</span></a>
+      <a href="sko/?sorter=spart">Se tilbudene</a>
+      <a href="guide/velg-lopesko/">Første løpesko?</a>
     </nav>
   </div>
 </header>
 <div class="inn overlapp"><div class="helt">
       <form class="pass" id="pass" onsubmit="return false">
+        <span class="merkelapp">Finn størrelsen din</span>
         <h2 id="p-tittel">Hvilken løpesko bruker du nå?</h2>
         <p class="hjelp">Ingen konto. Svaret lagres bare på telefonen din.</p>
         <div class="faner modus" id="p-modus" role="group" aria-label="Regn fra"></div>
