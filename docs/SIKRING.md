@@ -14,3 +14,4 @@ Hver linje er en commit vi kan gå tilbake til. Angre alt etter et punkt: `git r
 - 2026-12-24 for-underlag-bruk: `b50a79d`
 - 2026-12-24 for-sitter: `879b42a`
 - 2026-12-24 for-snarveier: `9711407`
+- 2026-12-24 for-modellkatalog: `92c5d6f`
