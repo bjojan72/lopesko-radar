@@ -57,21 +57,30 @@ laveste pris i den størrelsen. Nisjen er løpesko først. Senere kan den utvide
 - Brukeren kan legge inn flere sko. Sko fra merker med offisiell fotlengde styrer svaret, anslag teller bare alene.
 - Søket bruker brukerens størrelse i hvert merke, ikke samme tall overalt.
 
-## Status 23. desember 2026
+## Status 24. desember 2026
 
-Ferdig og ute: ny forside med felt og ikoner, felles topplinje, størrelsesverktøy med flere sko, søk med filtre,
-sortering og nullstilling, «Steget ditt» med pronasjonsguide, sju guider med teasere, ti størrelsesguider per merke
-(bygges med `npm run merkeguider` fra tabellene, aldri for hånd), 36 eksempelsko, eksempelbutikk, siden For butikker,
-åpnet for søkemotorer med nettkart, ikon, delingskort og strukturerte data.
+Ferdig og ute: forside med tre innganger i skjemaet (en sko jeg har, foten min, vet størrelsen), størrelsesverktøy med
+flere sko, fotmåling med varsom kryssjekk mot skoen, søk med filtre for størrelse, passform, steg, underlag og bruk,
+sortering og nullstilling, pronasjonsguide, åtte guider med teasere (nyest: «Slik skal en løpesko sitte»), ti
+størrelsesguider per merke (bygges med `npm run merkeguider` fra tabellene, aldri for hånd), 40 eksempelsko,
+modellsider med egen størrelse og pris øverst og boksen «Har du denne skoen?», eksempelbutikk, siden For butikker,
+personvernside og Om-side med ansvarlig person, åpnet for søkemotorer med nettkart, ikon, delingskort og strukturerte data.
+
+Underlag og bruk per modell ligger i `KATALOG` i `src/data/modeller.js`. Modeller som ikke står der, faller ut når
+noen filtrerer. Katalogen må gås gjennom mot merkenes egne sider og utvides før ekte butikker kobles på.
+
+Svaret i «Har du denne skoen?» lagres bare i nettleseren (`skoop:sitter`) og styrer størrelsen øverst på samme
+modellside. Ingenting sendes. Skal svar samles anonymt senere, må personvernsiden oppdateres først.
 
 Ingen ekte butikker er koblet på ennå. Alle priser er eksempler, og modellsidene i `sko/` er derfor skjult for søkemotorer.
 
+Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoubler (nettstedet) og TradeTracker (kontoen).
+
 ## Neste steg, i rekkefølge
 
-1. Modellsiden: brukerens størrelse og pris øverst.
-2. Modellkatalog fra merkenes egne sider: bruksområde, vekt, dropp og støtte, som merkelapper og filtre.
-3. Tabeller for Saucony og On, og dametabeller for Asics og Puma. Nye merker får guide automatisk.
-4. Tegning med tre størrelser side om side, og sjekkliste «slik skal en løpesko sitte».
-5. Når butikkene er koblet på: ekte feeds, og modellsidene åpnes for søkemotorer.
-6. Senere: prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort, flere merker i tabellene,
-   selvhostede skrifter.
+1. Modellkatalogen: kontroller underlag og bruk mot merkenes sider, og utvid den til modellene butikkene fører.
+2. Tabeller for Saucony, On og Icebug, og dametabeller for Asics og Puma. Nye merker får guide automatisk.
+3. Når butikkene er koblet på: ekte feeds, og modellsidene åpnes for søkemotorer.
+4. Anonym innsamling av svar fra «Har du denne skoen?», når det er trafikk og et sted å samle dem.
+5. Senere: guide om piggsko, prisvarsel på e-post, hilsen til den som kommer tilbake, delbart størrelseskort,
+   tegning med tre størrelser side om side, selvhostede skrifter.
