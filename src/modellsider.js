@@ -202,6 +202,7 @@ ${topp(demo, '../', `<h1>Alle løpesko</h1><p>${modeller.length} modeller · pri
     try { localStorage.setItem('skoop:sorter-alle', v); } catch {}
   }
   try { const v = localStorage.getItem('skoop:sorter-alle'); if (v && (v === 'merke' || regler[v])) velg.value = v; } catch {}
+  { const v = new URLSearchParams(location.search).get('sorter'); if (v && (v === 'merke' || regler[v])) velg.value = v; }
   velg.onchange = sorter; sorter();
 </script>
 </body>
