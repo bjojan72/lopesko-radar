@@ -33,6 +33,8 @@
   .bane .tillit { display: flex; align-items: flex-start; line-height: 1.35; font-size: 14px; margin-top: 8px; opacity: .95; }
   .bane .tillit .ikon { width: 17px; height: 17px; flex: none; margin: 1px 5px 0 0; }
   .lapp small { display: block; font: 600 11px/1 Barlow, system-ui, sans-serif; color: var(--soft); margin-top: 2px; }
+  .fane small { margin-left: 7px; font: 500 13px Barlow, sans-serif; color: var(--soft); }
+  .fane[aria-pressed="true"] small { color: inherit; opacity: .8; }
   .lapp[aria-pressed="true"] small { color: #fff; opacity: .85; }
   .lapp.ingen { opacity: .45; }
   .brikker { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
@@ -286,6 +288,10 @@
     <div class="lbl">Steget ditt <span style="font-weight:500;opacity:.8">For deg som kjenner pronasjonen din.</span> <a href="../guide/pronasjon/" style="font-weight:600;white-space:nowrap">Hva betyr ordene?</a></div>
     <div class="rad" id="steg"></div>
     <p class="plagetips" id="stegtekst" style="margin:6px 0 0"></p>
+    <div class="lbl">Underlag</div>
+    <div class="rad" id="underlag"></div>
+    <div class="lbl">Hva skal du bruke dem til?</div>
+    <div class="rad" id="bruk"></div>
     <div class="lbl">Pris</div>
     <div class="rad" id="frakt"></div>
     <button type="button" class="nullstill" id="nullstill" hidden>Nullstill filtre</button>
@@ -305,7 +311,7 @@
 
 <script type="module">
 import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storrelseIMerke, storrelseForFot, MERKER_MED_TABELL, MERKENAVN, visEu, breddeForFot, merkeliste } from '../src/passform.js';
-  import { STEG, STOTTE_FOR_STEG, STEGTEKST } from '../src/data/modeller.js';
+  import { STEG, STOTTE_FOR_STEG, STEGTEKST, UNDERLAG, BRUK } from '../src/data/modeller.js';
 {
   const LAGRING = 'skoop:valg';
   // Tidligere navn: valg lagret under det gamle navnet flyttes over.
@@ -376,6 +382,8 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       .filter((t) => !valg.kjonn || [valg.kjonn, 'unisex', 'ukjent'].includes(t.kjonn))
       .filter((t) => !valg.bredde || t.bredde === valg.bredde)
       .filter((t) => !valg.steg || t.stotte === STOTTE_FOR_STEG[valg.steg])
+      .filter((t) => !valg.underlag || t.underlag?.includes(valg.underlag))
+      .filter((t) => !valg.bruk || t.bruk?.includes(valg.bruk))
       .map((t) => {
         const str = valg.str.length ? t.str.filter((s) => passer(s.eu, t)) : t.str;
         if (!str.length) return null;
@@ -455,6 +463,14 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
     knapper($('bredde'), 'fane', BREDDE, (v) => valg.bredde === v, (v) => { valg.bredde = v; });
     knapper($('steg'), 'fane', STEG, (v) => (valg.steg || '') === v, (v) => { valg.steg = v; });
     $('stegtekst').textContent = STEGTEKST[valg.steg] || '';
+    // Viser bare valg som faktisk har sko, med antall. Da vokser listen av seg selv når butikkene kommer på.
+    const medAntall = (liste, felt) => liste.map(([v, t]) => {
+      if (!v) return [v, t];
+      const lagret = valg[felt]; valg[felt] = v;
+      try { return [v, t, treff().length]; } finally { valg[felt] = lagret; }
+    }).filter(([v, , n]) => !v || n > 0 || valg[felt] === v);
+    knapper($('underlag'), 'fane', medAntall(UNDERLAG, 'underlag'), (v) => (valg.underlag || '') === v, (v) => { valg.underlag = v; });
+    knapper($('bruk'), 'fane', medAntall(BRUK, 'bruk'), (v) => (valg.bruk || '') === v, (v) => { valg.bruk = v; });
     knapper($('frakt'), 'fane', FRAKT, (v) => valg.frakt === v, (v) => { valg.frakt = v; });
 
     let liste = treff(), utvidet = false;
@@ -473,9 +489,11 @@ import { PASSFORM, LENGDE, PLAGER, PLAGETIPS, LEGERAD, anbefaling, visStr, storr
       ...valg.str.map((v) => [`Str. ${visStr(v)}`, () => { valg.str = valg.str.filter((x) => x !== v); }]),
       ...(valg.bredde ? [[`${BREDDE.find(([v]) => v === valg.bredde)[1]} passform`, () => { valg.bredde = ''; }]] : []),
       ...(valg.steg ? [[STEG.find(([v]) => v === valg.steg)[1], () => { valg.steg = ''; }]] : []),
+      ...(valg.underlag ? [[UNDERLAG.find(([v]) => v === valg.underlag)[1], () => { valg.underlag = ''; }]] : []),
+      ...(valg.bruk ? [[BRUK.find(([v]) => v === valg.bruk)[1], () => { valg.bruk = ''; }]] : []),
       ...(valg.frakt ? [['Med frakt', () => { valg.frakt = false; }]] : []),
     ];
-    const nullstill = () => { valg.str = []; valg.bredde = ''; valg.steg = ''; valg.frakt = false; };
+    const nullstill = () => { valg.str = []; valg.bredde = ''; valg.steg = ''; valg.underlag = ''; valg.bruk = ''; valg.frakt = false; };
     if (brikker.length > 1) brikker.push(['Nullstill alle', nullstill]);
     $('nullstill').hidden = !brikker.length;
     $('nullstill').onclick = () => { nullstill(); lagre(); tegn(); };

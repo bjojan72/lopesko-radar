@@ -201,3 +201,15 @@ test('Størrelsesguidene bygges for alle merker med tabell', async () => {
     assert.match(html, /rel="canonical"/);
   }
 });
+
+test('Underlag og bruk kommer fra katalogen, og ukjente modeller får ingen merking', async () => {
+  const { egenskaperFor, UNDERLAG, BRUK } = await import('../src/data/modeller.js');
+  assert.deepEqual(egenskaperFor('HOKA Speedgoat 6 GTX herre').underlag, ['sti', 'fjell']);
+  assert.ok(egenskaperFor('ASICS Novablast 5 dame').bruk.includes('tempo'));
+  assert.equal(egenskaperFor('Ukjent Modell 3 herre'), null);
+  const u = new Set(UNDERLAG.map(([v]) => v)), b = new Set(BRUK.map(([v]) => v));
+  for (const tittel of ['HOKA Clifton 10', 'Saucony Endorphin Speed 5', 'Nike Vomero 18', 'New Balance Fresh Foam X 880 v15']) {
+    const e = egenskaperFor(tittel);
+    assert.ok(e.underlag.every((x) => u.has(x)) && e.bruk.every((x) => b.has(x)), tittel);
+  }
+});
