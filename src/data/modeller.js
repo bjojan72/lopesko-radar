@@ -55,7 +55,7 @@ const V = ['vei'];
 const KATALOG = [
   // Hoka
   [/speedgoat/, ['sti', 'fjell'], ['daglig', 'lang', 'ultra']],
-  [/clifton/, V, ['daglig', 'rolig', 'lang', 'hverdag']],
+  [/clifton/, V, ['daglig', 'rolig', 'hverdag']],
   [/bondi/, V, ['daglig', 'rolig', 'hverdag']],
   [/\bmach\b/, V, ['daglig', 'tempo']],
   [/arahi/, V, ['daglig', 'hverdag']],

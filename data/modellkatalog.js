@@ -2,7 +2,8 @@
 // Hver rad har kilden den er lest fra. Tomme felt betyr at siden ikke sa det tydelig, og da gjetter vi ikke.
 // Hentet 24. desember 2026 fra merkenes egne sider. Asics, Brooks, adidas, New Balance og Salomon
 // slipper ikke roboter inn og mangler derfor her. Hoka (vei og terreng, herre) er lest 25. desember 2026 fra «Best For» på
-// hoka.com/en/no: Road Running = vei og daglig, Everyday Run = daglig, Walking = hverdag, Race = konk, Recovery = rolig, Trail = sti.
+// hoka.com/en/no: Road Running = vei, Trail = sti, Race = konk, Recovery = rolig. Oversiktssiden er for grov til å avgjøre bruk:
+// «Road Running» sier hvor skoen løpes, ikke til hva. Modeller som står i den håndskrevne listen har derfor tom bruk her.
 // Hiking er ikke løping og gir ingen merking. Rene tursko (Transport, Speedgoat Hike) er utelatt.
 // Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
 // håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
@@ -29,15 +30,15 @@ export const MODELLKATALOG = [
   {"merke": "Altra", "modell": "Vanish Pulse", "underlag": ["vei", "bane"], "bruk": ["tempo", "konk"], "stotte": null, "kilde": "https://www.altrarunning.com/en-us/products/mens-vanish-pulse-al0a85sj"},
   {"merke": "Altra", "modell": "Vanish Tempo 2", "underlag": ["vei"], "bruk": ["tempo", "konk"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-vanish-tempo-2-al0a85p1"},
   {"merke": "Altra", "modell": "VIA Olympus 2", "underlag": ["vei"], "bruk": ["rolig", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-via-olympus-2-al0a85na"},
-  {"merke": "Hoka", "modell": "Arahi 9", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/arahi-9/1176531.html"},
-  {"merke": "Hoka", "modell": "Bondi 10", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/coming-soon/bondi-10/1181350.html"},
-  {"merke": "Hoka", "modell": "Bondi 9", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/bondi-9/1162011SS.html"},
+  {"merke": "Hoka", "modell": "Arahi 9", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/arahi-9/1176531.html"},
+  {"merke": "Hoka", "modell": "Bondi 10", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/coming-soon/bondi-10/1181350.html"},
+  {"merke": "Hoka", "modell": "Bondi 9", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/bondi-9/1162011SS.html"},
   {"merke": "Hoka", "modell": "Cielo X1 3.0", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.hoka.com/en/no/race/cielo-x1-3.0/1171927.html"},
-  {"merke": "Hoka", "modell": "Clifton 11", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/men-road/clifton-11/1176572.html"},
-  {"merke": "Hoka", "modell": "Clifton 11 GTX", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/clifton-11-gore-tex%C2%AE/1176574.html"},
-  {"merke": "Hoka", "modell": "Clifton PRO", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/clifton-pro/1176510.html"},
+  {"merke": "Hoka", "modell": "Clifton 11", "underlag": ["vei"], "bruk": [], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/men-road/clifton-11/1176572.html"},
+  {"merke": "Hoka", "modell": "Clifton 11 GTX", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/clifton-11-gore-tex%C2%AE/1176574.html"},
+  {"merke": "Hoka", "modell": "Clifton PRO", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/clifton-pro/1176510.html"},
   {"merke": "Hoka", "modell": "Gaviota 6", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/gaviota-6/1171932.html"},
-  {"merke": "Hoka", "modell": "Mach 7", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/mach-7/1171904.html"},
+  {"merke": "Hoka", "modell": "Mach 7", "underlag": ["vei"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/mach-7/1171904.html"},
   {"merke": "Hoka", "modell": "Rincon 5", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/rincon-5/1176630.html"},
   {"merke": "Hoka", "modell": "Rocket X 3", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.hoka.com/en/no/race/rocket-x-3/1168724.html"},
   {"merke": "Hoka", "modell": "Skyward X 2", "underlag": ["vei"], "bruk": ["daglig", "rolig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/skyward-x-2/1171925.html"},
