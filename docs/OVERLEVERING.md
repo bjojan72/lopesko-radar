@@ -76,6 +76,19 @@ Ingen ekte butikker er koblet på ennå. Alle priser er eksempler, og modellside
 
 Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoubler (nettstedet) og TradeTracker (kontoen).
 
+## Status 25. desember 2026
+
+- **Forsiden:** tre veier inn i skjemaet (en sko jeg har, foten min, vet størrelsen), snarveiene «Se tilbudene» og «Første løpesko?», og skjemaet er fremhevet.
+- **Søket:** filtre for underlag og bruk. Merkelappene kommer fra `data/modellkatalog.js` (107 modeller fra merkenes egne sider: Altra, Mizuno, Nike, Saucony, On, Puma). Hoka, Asics, Brooks, adidas, New Balance og Salomon slipper ikke roboter inn og mangler.
+- **Modellsidene:** boksen «Har du denne skoen?» (`sitter.js`). Svaret lagres bare i nettleseren.
+- **Personvernsiden:** tydeligere om affiliatelenker og informasjonskapsler fra nettverkene. TradeTracker er nevnt. Tradedoubler ba om dette før lenker tas i bruk.
+- **E-post:** det finnes nå en ekte postkasse på domenet hos Domeneshop, i tillegg til videresendingen. Den brukes som avsender og kontaktadresse mot nettverkene. Webhotellet som fulgte med skal ikke overta DNS: nettstedet skal fortsatt svare fra GitHub Pages.
+- **Tradedoubler:** avslått om morgenen (eierskap ikke bevist), snudd etter e-post fra adressen på domenet. De skrev at godkjenning kommer.
+- **Adtraction:** kontaktadressen er byttet til adressen på domenet. Kanalen venter fortsatt.
+- **Awin:** profilen pekte på den gamle github.io-adressen, som ga 404 etter navnebyttet. Rettet til https://skooper.no tre steder (Contact Details, Site Information, Promotional Spaces), ny logo og beskrivelse. adidas NO og Outnorth NO venter fortsatt. Lærdom: ved navne- eller adressebytte må hver nettverksprofil sjekkes med skjermbilde, koblingen kan ikke lese profilen.
+- **TradeTracker:** kontoen venter. Melding sendt via kontaktskjemaet med ønske om adressen på domenet som kontakt.
+- **MasterTag fra Awin** er valgt bort: den laster skript for alle besøkende og strider mot personvernsiden.
+
 ## Neste steg, i rekkefølge
 
 1. Modellkatalogen: kontroller underlag og bruk mot merkenes sider, og utvid den til modellene butikkene fører.
