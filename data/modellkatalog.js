@@ -1,8 +1,11 @@
 // Underlag, bruk og støtte per modell, slik merket selv beskriver skoen på sin egen produktside.
 // Hver rad har kilden den er lest fra. Tomme felt betyr at siden ikke sa det tydelig, og da gjetter vi ikke.
 // Hentet 24. desember 2026 fra merkenes egne sider. Asics, Brooks, adidas, New Balance og Salomon
-// slipper ikke roboter inn og mangler derfor her. Hoka (vei, herre) er lest 25. desember 2026 fra «Best For» på
-// hoka.com/en/no: Road Running = vei og daglig, Everyday Run = daglig, Walking = hverdag, Race = konk, Recovery = rolig. For dem gjelder den håndskrevne listen i src/data/modeller.js.
+// slipper ikke roboter inn og mangler derfor her. Hoka (vei og terreng, herre) er lest 25. desember 2026 fra «Best For» på
+// hoka.com/en/no: Road Running = vei og daglig, Everyday Run = daglig, Walking = hverdag, Race = konk, Recovery = rolig, Trail = sti.
+// Hiking er ikke løping og gir ingen merking. Rene tursko (Transport, Speedgoat Hike) er utelatt.
+// Oversiktssiden skiller ikke sti fra teknisk terreng. Speedgoat står derfor uten underlag her og bruker den
+// håndskrevne listen (sti og fjell) til produktsiden er lest. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
   {"merke": "Altra", "modell": "Escalante 5", "underlag": ["vei"], "bruk": ["daglig", "tempo", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-5-al0a85t2"},
   {"merke": "Altra", "modell": "Escalante Racer 2", "underlag": ["vei"], "bruk": ["tempo", "konk"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-racer-2-al0a85ng"},
@@ -38,6 +41,14 @@ export const MODELLKATALOG = [
   {"merke": "Hoka", "modell": "Rincon 5", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/rincon-5/1176630.html"},
   {"merke": "Hoka", "modell": "Rocket X 3", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.hoka.com/en/no/race/rocket-x-3/1168724.html"},
   {"merke": "Hoka", "modell": "Skyward X 2", "underlag": ["vei"], "bruk": ["daglig", "rolig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/skyward-x-2/1171925.html"},
+  {"merke": "Hoka", "modell": "Challenger 8", "underlag": ["vei", "sti"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/challenger-8/1168716.html"},
+  {"merke": "Hoka", "modell": "Challenger 8 GTX", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/challenger-8-gore-tex/1171958.html"},
+  {"merke": "Hoka", "modell": "Mafate 5", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/mafate-5/1168722.html"},
+  {"merke": "Hoka", "modell": "Speedgoat 7", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/speedgoat-7/1171928.html"},
+  {"merke": "Hoka", "modell": "Speedgoat 7 GTX", "underlag": [], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/speedgoat-7-gore-tex%C2%AE/1176674.html"},
+  {"merke": "Hoka", "modell": "Stinson 8", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/stinson-8/1176637.html"},
+  {"merke": "Hoka", "modell": "Tecton X 4", "underlag": ["sti"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/tecton-x-4/1176632.html"},
+  {"merke": "Hoka", "modell": "Torrent 5", "underlag": ["sti"], "bruk": [], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-trail/torrent-5/1176650.html"},
   {"merke": "Mizuno", "modell": "Hyperwarp Elite 2", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/hyperwarp-elite-2"},
   {"merke": "Mizuno", "modell": "Hyperwarp Pro", "underlag": ["vei"], "bruk": ["tempo"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/hyperwarp-pro-unisex-tsukiakari"},
   {"merke": "Mizuno", "modell": "Hyperwarp Pure 2", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/hyperwarp-pure-2"},
