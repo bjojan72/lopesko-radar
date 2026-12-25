@@ -1,7 +1,8 @@
 // Underlag, bruk og støtte per modell, slik merket selv beskriver skoen på sin egen produktside.
 // Hver rad har kilden den er lest fra. Tomme felt betyr at siden ikke sa det tydelig, og da gjetter vi ikke.
-// Hentet 24. desember 2026 fra merkenes egne sider. Hoka, Asics, Brooks, adidas, New Balance og Salomon
-// slipper ikke roboter inn og mangler derfor her. For dem gjelder den håndskrevne listen i src/data/modeller.js.
+// Hentet 24. desember 2026 fra merkenes egne sider. Asics, Brooks, adidas, New Balance og Salomon
+// slipper ikke roboter inn og mangler derfor her. Hoka (vei, herre) er lest 25. desember 2026 fra «Best For» på
+// hoka.com/en/no: Road Running = vei og daglig, Everyday Run = daglig, Walking = hverdag, Race = konk, Recovery = rolig. For dem gjelder den håndskrevne listen i src/data/modeller.js.
 export const MODELLKATALOG = [
   {"merke": "Altra", "modell": "Escalante 5", "underlag": ["vei"], "bruk": ["daglig", "tempo", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-5-al0a85t2"},
   {"merke": "Altra", "modell": "Escalante Racer 2", "underlag": ["vei"], "bruk": ["tempo", "konk"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-escalante-racer-2-al0a85ng"},
@@ -25,6 +26,18 @@ export const MODELLKATALOG = [
   {"merke": "Altra", "modell": "Vanish Pulse", "underlag": ["vei", "bane"], "bruk": ["tempo", "konk"], "stotte": null, "kilde": "https://www.altrarunning.com/en-us/products/mens-vanish-pulse-al0a85sj"},
   {"merke": "Altra", "modell": "Vanish Tempo 2", "underlag": ["vei"], "bruk": ["tempo", "konk"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-vanish-tempo-2-al0a85p1"},
   {"merke": "Altra", "modell": "VIA Olympus 2", "underlag": ["vei"], "bruk": ["rolig", "hverdag"], "stotte": "noytral", "kilde": "https://www.altrarunning.com/en-us/products/mens-via-olympus-2-al0a85na"},
+  {"merke": "Hoka", "modell": "Arahi 9", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/arahi-9/1176531.html"},
+  {"merke": "Hoka", "modell": "Bondi 10", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/coming-soon/bondi-10/1181350.html"},
+  {"merke": "Hoka", "modell": "Bondi 9", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/bondi-9/1162011SS.html"},
+  {"merke": "Hoka", "modell": "Cielo X1 3.0", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.hoka.com/en/no/race/cielo-x1-3.0/1171927.html"},
+  {"merke": "Hoka", "modell": "Clifton 11", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": "noytral", "kilde": "https://www.hoka.com/en/no/men-road/clifton-11/1176572.html"},
+  {"merke": "Hoka", "modell": "Clifton 11 GTX", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/clifton-11-gore-tex%C2%AE/1176574.html"},
+  {"merke": "Hoka", "modell": "Clifton PRO", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/clifton-pro/1176510.html"},
+  {"merke": "Hoka", "modell": "Gaviota 6", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/gaviota-6/1171932.html"},
+  {"merke": "Hoka", "modell": "Mach 7", "underlag": ["vei"], "bruk": ["daglig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/mach-7/1171904.html"},
+  {"merke": "Hoka", "modell": "Rincon 5", "underlag": ["vei"], "bruk": ["daglig", "hverdag"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/rincon-5/1176630.html"},
+  {"merke": "Hoka", "modell": "Rocket X 3", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://www.hoka.com/en/no/race/rocket-x-3/1168724.html"},
+  {"merke": "Hoka", "modell": "Skyward X 2", "underlag": ["vei"], "bruk": ["daglig", "rolig"], "stotte": null, "kilde": "https://www.hoka.com/en/no/men-road/skyward-x-2/1171925.html"},
   {"merke": "Mizuno", "modell": "Hyperwarp Elite 2", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/hyperwarp-elite-2"},
   {"merke": "Mizuno", "modell": "Hyperwarp Pro", "underlag": ["vei"], "bruk": ["tempo"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/hyperwarp-pro-unisex-tsukiakari"},
   {"merke": "Mizuno", "modell": "Hyperwarp Pure 2", "underlag": ["vei"], "bruk": ["konk"], "stotte": null, "kilde": "https://nzl.mizuno.com/products/hyperwarp-pure-2"},
