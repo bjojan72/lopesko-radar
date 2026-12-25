@@ -74,7 +74,7 @@ modellside. Ingenting sendes. Skal svar samles anonymt senere, må personvernsid
 
 Ingen ekte butikker er koblet på ennå. Alle priser er eksempler, og modellsidene i `sko/` er derfor skjult for søkemotorer.
 
-Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoubler (nettstedet) og TradeTracker (kontoen).
+Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoubler (fire programmer, se under) og TradeTracker (kontoen).
 
 ## Status 25. desember 2026
 
@@ -83,7 +83,9 @@ Søknader som venter: Adtraction (kanalen), Awin (adidas og Outnorth), Tradedoub
 - **Modellsidene:** boksen «Har du denne skoen?» (`sitter.js`). Svaret lagres bare i nettleseren.
 - **Personvernsiden:** tydeligere om affiliatelenker og informasjonskapsler fra nettverkene. TradeTracker er nevnt. Tradedoubler ba om dette før lenker tas i bruk.
 - **E-post:** det finnes nå en ekte postkasse på domenet hos Domeneshop, i tillegg til videresendingen. Den brukes som avsender og kontaktadresse mot nettverkene. Webhotellet som fulgte med skal ikke overta DNS: nettstedet skal fortsatt svare fra GitHub Pages.
-- **Tradedoubler:** avslått om morgenen (eierskap ikke bevist), snudd etter e-post fra adressen på domenet. De skrev at godkjenning kommer.
+- **Tradedoubler:** avslått om morgenen (eierskap ikke bevist), snudd etter e-post fra adressen på domenet. Nettstedet ble godkjent samme dag (id 3516694). Søkt på Boozt (227665), Booztlet (320131), Viking Footwear (336878) og Care of Carl (283499). Puma, Sportamore og XXL finnes ikke blant de 104 norske programmene. Ventende søknader vises ikke under My Programs, bare på programmets egen side. Feltet «username» ved innlogging tar e-postadressen.
+- **Vilkår å huske:** Boozt og Booztlet forbyr e-postmarkedsføring, så et prisvarsel på e-post kan ikke inneholde lenker til dem. Care of Carl ønsker ikke aktiv markedsføring av salg og rabatterte varer; spør kontaktpersonen før lenker legges ut, og navnet deres må ikke stå i adressene våre. Feeden deres må bestilles.
+- **Adtraction:** e-post om den ventende kanalen sendt fra adressen på domenet til den norske kontaktadressen deres 25. desember.
 - **Adtraction:** kontaktadressen er byttet til adressen på domenet. Kanalen venter fortsatt.
 - **Awin:** profilen pekte på den gamle github.io-adressen, som ga 404 etter navnebyttet. Rettet til https://skooper.no tre steder (Contact Details, Site Information, Promotional Spaces), ny logo og beskrivelse. adidas NO og Outnorth NO venter fortsatt. Lærdom: ved navne- eller adressebytte må hver nettverksprofil sjekkes med skjermbilde, koblingen kan ikke lese profilen.
 - **TradeTracker:** kontoen venter. Melding sendt via kontaktskjemaet med ønske om adressen på domenet som kontakt.
