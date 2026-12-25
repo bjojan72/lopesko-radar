@@ -10,6 +10,7 @@
   "scripts": {
     "hent": "node --no-warnings src/hent.js",
     "sok": "node --no-warnings src/sok.js",
+    "feedsjekk": "node --no-warnings src/feedsjekk.js",
     "test": "node --no-warnings --test test/*.test.js",
     "eksport": "node --no-warnings src/eksport.js",
     "demo": "node --no-warnings src/eksport.js --demo",

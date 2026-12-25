@@ -19,6 +19,8 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
   const dato = db.prepare('SELECT MAX(dato) AS d FROM priser').get().d;
   if (!dato) return { dato: null, tilbud: [] };
   const navn = Object.fromEntries(butikker.map((b) => [b.id, b.navn]));
+  // Butikker som ikke tillater lenker i e-post. Merkes i tilbud.json så varseltjenesten ser det.
+  const utenEpost = new Set(butikker.filter((b) => b.epostLenker === false).map((b) => b.id));
 
   const rader = db.prepare(`
     SELECT v.*, p.pris, p.forpris,
@@ -49,7 +51,7 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
     }
     // Alle butikkene med sine priser per størrelse, så brukeren kan velge butikk selv.
     let b = g.butikker.get(r.butikk);
-    if (!b) g.butikker.set(r.butikk, b = { navn: navn[r.butikk] ?? r.butikk, lenke: r.lenke, str: [] });
+    if (!b) g.butikker.set(r.butikk, b = { navn: navn[r.butikk] ?? r.butikk, lenke: r.lenke, str: [], ...(utenEpost.has(r.butikk) ? { epost: false } : {}) });
     b.str.push({ eu: r.storrelse_eu, t: r.storrelse_raa, pris: r.pris, forpris: r.forpris, frakt: r.frakt, lenke: r.lenke });
     if (r.bredde === 'bred') g.bredde = 'bred';
     const s = g.str.get(r.storrelse_eu);

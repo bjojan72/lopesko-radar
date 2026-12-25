@@ -47,3 +47,7 @@ Før store endringer på nettsiden (ny forside, ny navigasjon, flytting av sider
 Lagrede valg i nettleseren (størrelse, passform) skal aldri slettes av en endring. Nye felter legges til ved siden av de gamle.
 
 Aldri lenker til skooper.no eller private prosjekter som Jan Rune kan komme til å åpne på jobben, uten tydelig merking «mobildata eller hjemme».
+
+## Ny butikkfeed
+
+Last ned feeden til en fil utenfor kodelageret og kjør `npm run feedsjekk -- <fil>`. Den viser format, kolonner, antall løpesko og størrelser vi ikke forstår. Ukjent format (JSON eller annen XML) listes felt for felt, og trenger en ny leser i `src/feeds`. Butikker med `epostLenker: false` i `config/butikker.js` får aldri direkte lenke i prisvarsel på e-post.

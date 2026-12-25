@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { butikker as alleButikker } from '../config/butikker.js';
 import { lesGoogleXml } from './feeds/google-xml.js';
 import { lesCsv } from './feeds/csv.js';
+import { gjettFormat } from './feeds/format.js';
 import { normaliserVare } from './normaliser/vare.js';
 import { apneDb, lagreVarer } from './db.js';
 
@@ -16,7 +17,10 @@ export async function hentAlle({ db, butikker = alleButikker, dato = iDag(), log
   for (const butikk of butikker) {
     try {
       const tekst = await lesKilde(butikk.kilde);
-      const raa = LESERE[butikk.format](tekst);
+      // «auto» lar feeden selv vise formatet. Nyttig før vi har sett en butikks feed.
+      const format = butikk.format === 'auto' ? gjettFormat(tekst) : butikk.format;
+      if (!LESERE[format]) throw new Error(`formatet ${format} har ingen leser ennå (kjør npm run feedsjekk)`);
+      const raa = LESERE[format](tekst);
       const varer = raa
         .map((r) => normaliserVare(r, butikk))
         .filter((v) => v.erLopesko && v.pris);
