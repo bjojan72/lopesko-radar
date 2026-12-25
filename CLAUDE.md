@@ -1,6 +1,6 @@
 # Skoop
 
-Domene: skooper.no (registrert 20. desember 2026). Navnet er Skoop overalt. Kodelageret heter bjojan72/skoop (het lopesko-radar frem til 23. desember 2026, gamle adresser videresendes).
+Domene: skooper.no (registrert 20. desember 2026). Navnet er Skoop overalt. Kodelageret heter bjojan72/skoop (het lopesko-radar frem til 23. desember 2026, GitHub videresender den gamle kodelageradressen, men den gamle sideadressen bjojan72.github.io/lopesko-radar gir 404, så ingen ekstern profil må peke dit).
 
 Prissammenligning for løpesko i din størrelse. Eier: Jan Rune. Navnet er Skoop. Alt innhold og all kommunikasjon er på norsk.
 
