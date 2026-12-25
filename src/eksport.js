@@ -62,7 +62,7 @@ export function lagTilbud(db, { butikker = alleButikker, dager = 30 } = {}) {
     g.falt ||= r.forrige != null && r.pris < r.forrige;
   }
   const tilbud = [...grupper.values()].map(({ butikker: b, str, laveste, nokHistorikk, ...g }) => ({
-    ...g, stotte: stotteFor(g.tittel), underlag: egenskaperFor(g.tittel)?.underlag ?? null, bruk: egenskaperFor(g.tittel)?.bruk ?? null, lavest30: Boolean(nokHistorikk) && g.pris <= laveste,
+    ...g, stotte: stotteFor(g.tittel), ...(egenskaperFor(g.tittel) ?? { underlag: null, bruk: null }), lavest30: Boolean(nokHistorikk) && g.pris <= laveste,
     antallButikker: b.size, str: [...str.values()].sort((a, c) => a.eu - c.eu),
     butikker: [...b.values()].map((x) => ({ ...x, str: x.str.sort((a, c) => a.eu - c.eu) })),
   }));

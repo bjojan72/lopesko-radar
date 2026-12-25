@@ -224,3 +224,18 @@ test('Eget svar om en sko gir samme størrelse, ett trinn opp eller ett trinn ne
   assert.deepEqual(storrelserFor('ukjent merke').slice(0, 3), [35, 35.5, 36]);
   assert.equal(storrelseFraSvar({ str: 12, svar: 'passe' }, adidas), null);
 });
+
+test('Merkets egen beskrivelse går foran, og lengste modellnavn vinner', async () => {
+  const { egenskaperFor, katalograd, UNDERLAG, BRUK } = await import('../src/data/modeller.js');
+  const { MODELLKATALOG } = await import('../data/modellkatalog.js');
+  assert.equal(katalograd('Nike Pegasus 42 herre').modell, 'Pegasus 42');
+  assert.equal(katalograd('Nike Pegasus 41 dame').modell.startsWith('Pegasus'), true);
+  assert.equal(katalograd('Ukjent Modell 3 herre'), null);
+  assert.deepEqual(egenskaperFor('HOKA Speedgoat 6 GTX herre').underlag, ['sti', 'fjell']);
+  const u = new Set(UNDERLAG.map(([v]) => v)), b = new Set(BRUK.map(([v]) => v));
+  for (const r of MODELLKATALOG) {
+    assert.ok(r.kilde.startsWith('https://'), r.modell);
+    assert.ok(r.underlag.every((x) => u.has(x)) && r.bruk.every((x) => b.has(x)), r.modell);
+    assert.equal(katalograd(`${r.merke} ${r.modell} herre`).modell, r.modell);
+  }
+});

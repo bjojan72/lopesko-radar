@@ -1,3 +1,4 @@
+import { MODELLKATALOG } from '../../data/modellkatalog.js';
 // Støtte per modell: nøytral eller stabil, slik merkene selv plasserer skoen.
 // Stabile sko er laget for løpere som overpronerer. Løpere som underpronerer (supinerer)
 // eller har nøytralt steg bruker nøytrale sko. Modeller vi ikke kjenner får ingen merking,
@@ -86,9 +87,26 @@ const KATALOG = [
   [/cloudmonster/, V, ['daglig', 'rolig', 'lang']],
 ];
 
-/** { underlag: [...], bruk: [...] } eller null når vi ikke kjenner modellen. */
+const norm = (t) => ` ${String(t).toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim()} `;
+const utenVersjon = (m) => m.replace(/\s+v?\d+(\.\d+)?$/i, '');
+const RADER = MODELLKATALOG.map((r) => ({ ...r, hel: norm(`${r.merke} ${r.modell}`), familie: norm(`${r.merke} ${utenVersjon(r.modell)}`) }));
+
+/**
+ * Raden i merkekatalogen for en tittel. Nøyaktig modell og versjon går foran. Finnes ikke versjonen,
+ * brukes samme modellfamilie, for merkene flytter sjelden en modell mellom underlag og bruk.
+ * Lengste treff vinner, så «Pegasus Trail» ikke blir til «Pegasus».
+ */
+export function katalograd(tittel = '') {
+  const t = norm(tittel);
+  const lengst = (felt) => RADER.filter((r) => t.includes(r[felt])).sort((a, b) => b[felt].length - a[felt].length)[0];
+  return lengst('hel') || lengst('familie') || null;
+}
+
+/** { underlag: [...], bruk: [...] } eller null når vi ikke kjenner modellen. Merkets egne ord går foran vår liste. */
 export function egenskaperFor(tittel = '') {
   const t = tittel.toLowerCase();
   const rad = KATALOG.find(([r]) => r.test(t));
-  return rad ? { underlag: rad[1], bruk: rad[2] } : null;
+  const k = katalograd(tittel);
+  const underlag = k?.underlag.length ? k.underlag : rad?.[1], bruk = k?.bruk.length ? k.bruk : rad?.[2];
+  return underlag || bruk ? { underlag: underlag ?? null, bruk: bruk ?? null } : null;
 }
